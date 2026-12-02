@@ -2840,6 +2840,26 @@
     "top_tier": true
   },
   {
+    "category": "Hypercar",
+    "bike": false,
+    "brand": "Gordon Murray Automobile",
+    "model": "T.33 Spider",
+    "year": 2024,
+    "country": "england",
+    "era": "modern",
+    "top_tier": true
+  },
+  {
+    "category": "Hypercar",
+    "bike": false,
+    "brand": "Gordon Murray Automobile",
+    "model": "T.33",
+    "year": 2024,
+    "country": "england",
+    "era": "modern",
+    "top_tier": true
+  },
+  {
     "category": "Street Tier 1",
     "bike": true,
     "brand": "Harley Davidson",
