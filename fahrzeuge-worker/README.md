@@ -134,6 +134,26 @@ Seite öffnen → *Mit Discord anmelden* → mit einem Account mit Rolle muss
 | Secret | `GITHUB_TOKEN` | legt Vorschlags-PRs an |
 | `wrangler.toml` | KV `FAHRZEUGE` | Rate-Limit-Zähler |
 
+## Discord-Meldung (optional)
+
+Nach jedem übernommenen Vorschlag kann die Action eine Nachricht in einen
+Discord-Kanal schicken: „🆕 Neues Fahrzeug“ bzw. „✏️ Fahrzeug geändert“ mit
+Marke, Modell, Kategorie, den Feldern bzw. Änderungen, dem Discord-Namen des
+Einreichers und einem Link zum PR. Der Farbstreifen hat die Akzentfarbe der
+Kategorie (`src/kategorien.json`, dieselbe Datei wie für die Seite).
+
+Einrichten:
+1. Discord: Kanal-Einstellungen → Integrationen → Webhooks → *Neuer Webhook*
+   → *Webhook-URL kopieren* (braucht die Berechtigung „Webhooks verwalten“).
+2. GitHub: Repo → Settings → Secrets and variables → Actions →
+   *New repository secret* `DISCORD_WEBHOOK_URL` mit der kopierten URL.
+
+Ohne Secret gibt es keine Meldung. Nachrichten erwähnen niemanden
+(`allowed_mentions` leer), Markdown aus Namen und Modellen wird entschärft. Ein
+Fehler bei Discord blockiert nichts – das Fahrzeug ist dann trotzdem
+übernommen, im Action-Log steht eine Warnung. Abgelehnte Vorschläge werden
+nicht gemeldet; der Grund steht im geschlossenen PR.
+
 ## Sperrliste
 
 `cars/vorschlaege/sperrliste.txt` im Repo. Jeder Vorschlags-PR nennt eine

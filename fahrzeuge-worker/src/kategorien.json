@@ -1,0 +1,12 @@
+{
+  "AGP": { "akzent": "#8d6bf0", "icon": "#24134d", "logo": "AGP" },
+  "Drift": { "akzent": "#f5c400", "icon": null, "logo": null, "kurz": "DR" },
+  "Hypercar": { "akzent": "#f1af36", "icon": "#e99d10", "logo": "Hypercar" },
+  "Monster Truck": { "akzent": "#e0577c", "icon": "#d22c56", "logo": "Monster_Truck" },
+  "Motocross": { "akzent": "#32f56f", "icon": "#079734", "logo": "Motocross" },
+  "Racing": { "akzent": "#ef4b4a", "icon": "#d51e1d", "logo": "Racing" },
+  "Rally": { "akzent": "#36f1a4", "icon": "#043c25", "logo": "Rally" },
+  "Rally Raid": { "akzent": "#e8914f", "icon": "#d87730", "logo": "RallyRaid" },
+  "Street Tier 1": { "akzent": "#c4c5c9", "icon": "#48494f", "logo": "Street_Tier_1" },
+  "Street Tier 2": { "akzent": "#4e95d9", "icon": "#143351", "logo": "Street_Tier_2" }
+}

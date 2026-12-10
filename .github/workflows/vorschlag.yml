@@ -58,4 +58,6 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           VORSCHLAG_SECRET: ${{ secrets.VORSCHLAG_SECRET }}
+          # optional - ohne Secret keine Discord-Meldung
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: bash .github/scripts/vorschlag-merge.sh
