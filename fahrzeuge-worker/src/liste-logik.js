@@ -108,3 +108,16 @@ export function baueNachher(werte, vorher) {
   }
   return aus;
 }
+
+/**
+ * Aera-Vorschlag aus dem Baujahr fuer neue Fahrzeuge: vor 2000 "classic",
+ * ab 2000 "modern". Trifft im Bestand (Stand 12/2026) 756 von 767 Eintraege;
+ * die Ausnahmen (z. B. Toyota Supra A80 von 2000 als Klassiker) zeigen, warum
+ * es nur ein Vorschlag ist, den man ueberschreiben kann.
+ * Liefert null, solange kein gueltiges Jahr eingegeben ist.
+ */
+export function aeraVorschlag(jahr) {
+  const t = String(jahr ?? "").trim();
+  if (!/^\d{4}$/.test(t)) return null;
+  return Number(t) < 2000 ? "classic" : "modern";
+}

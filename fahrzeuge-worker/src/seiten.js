@@ -4,6 +4,8 @@
  * Skripte, kein Einbetten in fremde Seiten, nicht cachen.
  */
 
+import { KATEGORIEN } from "./kategorien.js";
+
 export const SPRACHEN = ["de", "en"];
 export const STANDARD_SPRACHE = "de";
 
@@ -18,11 +20,17 @@ export function escapeHtml(text) {
 const TEXTE = {
   de: {
     titel: "ZENdomizer – Fahrzeugliste",
-    anmelden_text: "Hier pflegen wir gemeinsam die Fahrzeugliste des ZENdomizers. " +
+    anmelden_text: "Hier kann die Fahrzeugliste des ZENdomizers bearbeitet werden. " +
       "Zugang haben Mitglieder des Crew-Discords mit der passenden Rolle.",
+    unter: "FAHRZEUGLISTE",
+    garage: "Die <em>Garage</em>",
+    willkommen: "Willkommen in der <em>Garage</em>",
+    mehr_filter: "Weitere Filter",
     anmelden_knopf: "Mit Discord anmelden",
-    angemeldet_als: (name) => `Angemeldet als <strong>${name}</strong>.`,
     liste: {
+      alle_kategorien: "Alle",
+      top: "★ Top Tier",
+      aera_vorschlag: "Vorschlag aus dem Baujahr",
       spalten: { category: "Kategorie", brand: "Marke", model: "Modell", year: "Jahr", country: "Land", era: "Ära", bike: "Bike", top_tier: "Top Tier" },
       alle: "alle", ja: "ja", nein: "nein",
       zaehler: "{n} von {m} Fahrzeugen",
@@ -77,11 +85,17 @@ const TEXTE = {
   },
   en: {
     titel: "ZENdomizer – Vehicle list",
-    anmelden_text: "This is where we maintain the ZENdomizer vehicle list together. " +
+    anmelden_text: "This is where the ZENdomizer vehicle list can be edited. " +
       "Access is for members of the Crew Discord with the right role.",
+    unter: "VEHICLE LIST",
+    garage: "The <em>garage</em>",
+    willkommen: "Welcome to the <em>garage</em>",
+    mehr_filter: "More filters",
     anmelden_knopf: "Sign in with Discord",
-    angemeldet_als: (name) => `Signed in as <strong>${name}</strong>.`,
     liste: {
+      alle_kategorien: "All",
+      top: "★ Top tier",
+      aera_vorschlag: "Suggested from the year",
       spalten: { category: "Category", brand: "Brand", model: "Model", year: "Year", country: "Country", era: "Era", bike: "Bike", top_tier: "Top tier" },
       alle: "all", ja: "yes", nein: "no",
       zaehler: "{n} of {m} vehicles",
@@ -142,70 +156,29 @@ const MIT_ERNEUT = new Set(["abgelaufen", "abgebrochen", "kein_code", "kein_mitg
 export const SICHERHEITS_HEADER = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+  // Keine Inline-Styles/-Skripte: CSS kommt aus /stil.css, Schriften und Logos
+  // aus /fonts und /logos (statische Assets, public/).
+  "Content-Security-Policy": "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
 };
 
-function sprachwahl(lang) {
-  return SPRACHEN.map((l) => (l === lang ? `<strong>${l.toUpperCase()}</strong>` : `<a href="/?lang=${l}">${l.toUpperCase()}</a>`)).join(" · ");
+function sprachwahl(lang, pfad = "/") {
+  return `<span class="sprache">${SPRACHEN.map((l) => (l === lang
+    ? `<strong>${l.toUpperCase()}</strong>`
+    : `<a href="${pfad}?lang=${l}">${l.toUpperCase()}</a>`)).join(" · ")}</span>`;
 }
 
-function rahmen(lang, ueberschrift, inhalt, bodyKlasse = "") {
+function dokument(lang, inhalt) {
   const s = TEXTE[lang];
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>${escapeHtml(s.titel)}</title>
-<style>
-  body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;background:#14121a;color:#eee;line-height:1.5}
-  body.breit{max-width:72rem;margin-top:1.5rem}
-  .kopf{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
-  .kopf form{margin:0}
-  .filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-  .filter label{display:flex;flex-direction:column;font-size:.8rem;color:#aaa}
-  .filter select,.filter input{font-size:.95rem;padding:.35rem;border-radius:.3rem;border:1px solid #444;background:#1f1c27;color:#eee}
-  .filter input{min-width:14rem}
-  .filter button{align-self:flex-end}
-  #zaehler{color:#aaa;font-size:.9rem}
-  table{width:100%;border-collapse:collapse;font-size:.92rem}
-  th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #2c2836}
-  th{position:sticky;top:0;background:#14121a}
-  th button{all:unset;cursor:pointer;font-weight:600}
-  th button:focus-visible{outline:2px solid #9fb4ff}
-  th[aria-sort=ascending] button::after{content:" ▲"}
-  th[aria-sort=descending] button::after{content:" ▼"}
-  td.zahl{font-variant-numeric:tabular-nums}
-  td.aktion{white-space:nowrap}
-  .knopf.klein{padding:.2rem .6rem;font-size:.85rem;background:#333}
-  .knopf.klein:hover{background:#444}
-  .werkzeuge{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-  dialog{background:#1f1c27;color:#eee;border:1px solid #444;border-radius:.6rem;max-width:34rem;width:calc(100% - 2rem)}
-  dialog::backdrop{background:rgba(0,0,0,.6)}
-  dialog form{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-  dialog label{display:flex;flex-direction:column;font-size:.85rem;color:#aaa;gap:.2rem}
-  dialog label.breit,dialog .breit{grid-column:1/-1}
-  dialog label.haken{flex-direction:row;align-items:center;gap:.4rem;color:#eee}
-  dialog input,dialog select{font-size:1rem;padding:.4rem;border-radius:.3rem;border:1px solid #444;background:#14121a;color:#eee}
-  dialog [aria-invalid=true]{border-color:#ff6b6b;outline:1px solid #ff6b6b}
-  .honig{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-  #v-meldung{color:#ffb4a8}
-  .knoepfe{display:flex;gap:.5rem;justify-content:flex-end}
-  .leise-text{color:#aaa;font-size:.85rem;margin:0}
-  tbody tr:hover{background:#1f1c27}
-  @media (max-width:700px){
-    thead{display:none}
-    table,tbody,tr,td{display:block}
-    tr{border:1px solid #2c2836;border-radius:.4rem;margin:.5rem 0;padding:.3rem .5rem}
-    td{border:0;padding:.1rem 0;display:flex;gap:.5rem}
-    td::before{content:attr(data-label);color:#888;min-width:6rem}
-  }
-  a{color:#9fb4ff}
-  .knopf{display:inline-block;background:#5865F2;color:#fff;border:0;border-radius:.4rem;padding:.6rem 1rem;font-size:1rem;cursor:pointer;text-decoration:none}
-  .knopf:hover{background:#6d78f5}
-  .leise{background:#333}
-  .sprache{float:right;font-size:.9rem;color:#aaa}
-</style></head>
-<body class="${bodyKlasse}"><div class="sprache">${sprachwahl(lang)}</div><h1>${escapeHtml(ueberschrift)}</h1>${inhalt}</body></html>`;
+<link rel="preload" href="/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css">
+</head><body>${inhalt}</body></html>`;
 }
 
 function antwort(status, html, zusatzHeader = {}) {
@@ -214,11 +187,29 @@ function antwort(status, html, zusatzHeader = {}) {
   return new Response(html, { status, headers });
 }
 
+const DISCORD_ICON = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.5 9.1-.3 13.6.1 18.1A19.9 19.9 0 0 0 6.1 21l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-2.9c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg>`;
+
+/** Karte fuer Login und Hinweisseiten. */
+function karte(lang, titelHtml, text, knopf, mitLogos = false) {
+  const s = TEXTE[lang];
+  const logos = mitLogos
+    ? `<div class="logos" aria-hidden="true">${["Street_Tier_1", "Hypercar", "Racing", "Rally", "Motocross", "Monster_Truck"]
+      .map((l) => `<img class="logo" src="/logos/${l}.png" alt="">`).join("")}</div>`
+    : "";
+  return dokument(lang, `<main class="login"><div class="login-karte">
+  <div class="wort">ZENDOMIZER</div><div class="unter">${escapeHtml(s.unter)}</div>
+  <h1>${titelHtml}</h1>
+  <p>${escapeHtml(text)}</p>
+  ${knopf}
+  ${logos}
+  <div>${sprachwahl(lang)}</div>
+</div></main>`);
+}
+
 export function anmeldeSeite(lang) {
   const s = TEXTE[lang];
-  return antwort(200, rahmen(lang, s.titel,
-    `<p>${escapeHtml(s.anmelden_text)}</p>
-     <p><a class="knopf" href="/login?lang=${lang}">${escapeHtml(s.anmelden_knopf)}</a></p>`));
+  return antwort(200, karte(lang, s.willkommen, s.anmelden_text,
+    `<a class="btn btn-discord" href="/login?lang=${lang}">${DISCORD_ICON}${escapeHtml(s.anmelden_knopf)}</a>`, true));
 }
 
 /** JSON sicher in ein <script type="application/json"> einbetten. */
@@ -228,73 +219,85 @@ function jsonImHtml(daten) {
 
 export function listenSeite(lang, sitzung) {
   const s = TEXTE[lang];
-  const spalten = ["category", "brand", "model", "year", "country", "era", "bike", "top_tier"];
-  const auswahl = (id, text) =>
-    `<label>${escapeHtml(text)}<select id="f-${id}"></select></label>`;
-  const kopfzeile = spalten.map((sp) =>
-    `<th data-spalte="${sp}" aria-sort="none"><button type="button" title="${escapeHtml(s.sortieren_nach)} ${escapeHtml(s.liste.spalten[sp])}">${escapeHtml(s.liste.spalten[sp])}</button></th>`).join("") +
-    `<th><span class="honig">${escapeHtml(s.aktion)}</span></th>`;
   const sp = s.liste.spalten;
   const f = s.form;
+  const e = escapeHtml;
+  const auswahl = (id, text) => `<label class="feld"><span>${e(text)}</span><select id="f-${id}"></select></label>`;
+  const segment = (k) => `<button type="button" data-sort="${k}" aria-pressed="false">${e(sp[k])}<span class="pfeil"></span></button>`;
+
   const dialog = `
 <dialog id="formular" aria-labelledby="v-titel">
   <h2 id="v-titel"></h2>
   <form id="v-form" method="dialog" novalidate>
-    <label>${escapeHtml(sp.category)}<select id="v-category" required></select></label>
-    <label>${escapeHtml(sp.year)}<input id="v-year" type="number" inputmode="numeric" min="1900" max="2100" required></label>
-    <label>${escapeHtml(sp.brand)}<input id="v-brand" list="marken" maxlength="40" autocomplete="off" required></label>
-    <label>${escapeHtml(sp.model)}<input id="v-model" maxlength="80" autocomplete="off" required></label>
-    <label>${escapeHtml(sp.country)}<select id="v-country" required></select></label>
-    <label>${escapeHtml(sp.era)}<select id="v-era" required></select></label>
-    <label class="haken"><input id="v-bike" type="checkbox"> ${escapeHtml(sp.bike)}</label>
-    <label class="haken"><input id="v-top_tier" type="checkbox"> ${escapeHtml(sp.top_tier)}</label>
-    <label class="breit">${escapeHtml(f.hinweis)}<input id="v-hinweis" maxlength="300" placeholder="${escapeHtml(f.hinweis_platzhalter)}" autocomplete="off"></label>
+    <label class="feld"><span>${e(sp.category)}</span><select id="v-category" required></select></label>
+    <label class="feld"><span>${e(sp.year)}</span><input id="v-year" type="number" inputmode="numeric" min="1900" max="2100" required></label>
+    <label class="feld"><span>${e(sp.brand)}</span><input id="v-brand" list="marken" maxlength="40" autocomplete="off" required></label>
+    <label class="feld"><span>${e(sp.model)}</span><input id="v-model" maxlength="80" autocomplete="off" required></label>
+    <label class="feld"><span>${e(sp.country)}</span><select id="v-country" required></select></label>
+    <label class="feld"><span>${e(sp.era)} <span id="v-era-vorschlag" class="vorschlag" hidden>· ${e(s.liste.aera_vorschlag)}</span></span><select id="v-era" required></select></label>
+    <label class="haken"><input id="v-bike" type="checkbox"><span>${e(sp.bike)}</span></label>
+    <label class="haken"><input id="v-top_tier" type="checkbox"><span>${e(sp.top_tier)}</span></label>
+    <label class="feld breit"><span>${e(f.hinweis)}</span><input id="v-hinweis" maxlength="300" placeholder="${e(f.hinweis_platzhalter)}" autocomplete="off"></label>
     <div class="honig" aria-hidden="true"><label>Website<input id="v-website" tabindex="-1" autocomplete="off"></label></div>
-    <p class="breit leise-text">${escapeHtml(f.regeln)}</p>
+    <p class="breit regeln">${e(f.regeln)}</p>
     <p id="v-meldung" class="breit" role="alert" hidden></p>
     <div class="breit knoepfe">
-      <button id="v-abbrechen" class="knopf leise" type="button">${escapeHtml(f.abbrechen)}</button>
-      <button id="v-senden" class="knopf" type="submit">${escapeHtml(f.senden)}</button>
+      <button id="v-abbrechen" class="btn btn-leise" type="button">${e(f.abbrechen)}</button>
+      <button id="v-senden" class="btn btn-primaer" type="submit">${e(f.senden)}</button>
     </div>
   </form>
   <div id="v-erfolg" hidden>
-    <p><strong>${escapeHtml(f.erfolg_titel)}</strong> ${escapeHtml(f.erfolg_text)}</p>
+    <p class="erfolg-titel">${e(f.erfolg_titel)}</p>
+    <p>${e(f.erfolg_text)}</p>
     <p id="v-erfolg-link"></p>
-    <div class="knoepfe"><button id="v-schliessen" class="knopf" type="button">${escapeHtml(f.schliessen)}</button></div>
+    <div class="knoepfe"><button id="v-schliessen" class="btn btn-primaer" type="button">${e(f.schliessen)}</button></div>
   </div>
   <datalist id="marken"></datalist>
 </dialog>`;
 
-  return antwort(200, rahmen(lang, s.titel, `
-<div class="kopf">
-  <p>${s.angemeldet_als(escapeHtml(sitzung.name))}</p>
-  <form method="post" action="/logout?lang=${lang}"><button class="knopf leise" type="submit">${escapeHtml(s.abmelden)}</button></form>
-</div>
-<p id="laden">${escapeHtml(s.laden)}</p>
-<div id="liste" hidden>
-  <div class="filter">
-    <label>${escapeHtml(s.suche)}<input id="f-q" type="search" autocomplete="off"></label>
-    ${auswahl("kat", s.liste.spalten.category)}
-    ${auswahl("marke", s.liste.spalten.brand)}
-    ${auswahl("land", s.liste.spalten.country)}
-    ${auswahl("aera", s.liste.spalten.era)}
-    ${auswahl("bike", s.liste.spalten.bike)}
-    ${auswahl("top", s.liste.spalten.top_tier)}
-    <button id="zuruecksetzen" class="knopf leise" type="button">${escapeHtml(s.zuruecksetzen)}</button>
+  return antwort(200, dokument(lang, `
+<header class="band"><div class="band-innen">
+  <div class="wort">ZENDOMIZER</div>
+  <div class="rechts">${sprachwahl(lang)}
+    <div class="nutzer"><span class="avatar" aria-hidden="true">${e([...sitzung.name][0] || "?")}</span><span class="name">${e(sitzung.name)}</span>
+      <form method="post" action="/logout?lang=${lang}"><button class="btn btn-leise" type="submit">${e(s.abmelden)}</button></form></div>
   </div>
-  <div class="werkzeuge"><p id="zaehler"></p><button id="neu" class="knopf" type="button">${escapeHtml(s.neu)}</button></div>
-  <table><thead><tr>${kopfzeile}</tr></thead><tbody id="zeilen"></tbody></table>
-  <p id="leer" hidden>${escapeHtml(s.keine_treffer)}</p>
-</div>
+</div></header>
+<section class="held">
+  <div class="unter">${e(s.unter)}</div>
+  <h1>${s.garage}</h1>
+  <div class="suchzeile">
+    <label class="versteckt" for="f-q">${e(s.suche)}</label>
+    <input id="f-q" type="search" autocomplete="off" placeholder="${e(s.suche)}">
+    <button id="neu" class="btn btn-primaer" type="button">${e(s.neu)}</button>
+  </div>
+</section>
+<main class="inhalt">
+  <p id="laden">${e(s.laden)}</p>
+  <div id="liste" hidden>
+    <div id="kacheln" class="kacheln" role="group" aria-label="${e(sp.category)}"></div>
+    <details id="mehr" class="mehr"><summary>${e(s.mehr_filter)}</summary>
+      <div class="filterfeld">
+        ${auswahl("marke", sp.brand)}${auswahl("land", sp.country)}${auswahl("aera", sp.era)}${auswahl("bike", sp.bike)}${auswahl("top", sp.top_tier)}
+        <button id="zuruecksetzen" class="zurueck" type="button">${e(s.zuruecksetzen)}</button>
+      </div>
+    </details>
+    <div class="werkzeug"><p id="zaehler" aria-live="polite"></p>
+      <div class="segment" role="group" aria-label="${e(s.sortieren_nach)}">${segment("brand")}${segment("model")}${segment("year")}</div>
+    </div>
+    <div id="karten" class="karten"></div>
+    <p id="leer" hidden>${e(s.keine_treffer)}</p>
+  </div>
+</main>
 ${dialog}
-<script type="application/json" id="texte">${jsonImHtml(s.liste)}</script>
-<script src="/liste.js" defer></script>`, "breit"));
+<script type="application/json" id="texte">${jsonImHtml({ ...s.liste, kategorien: KATEGORIEN })}</script>
+<script src="/liste.js" defer></script>`));
 }
 
 export function fehlerSeite(status, lang, schluessel, zusatzHeader = {}) {
   const s = TEXTE[lang];
-  const erneut = MIT_ERNEUT.has(schluessel)
-    ? `<p><a class="knopf" href="/login?lang=${lang}">${escapeHtml(s.erneut)}</a></p>`
-    : "";
-  return antwort(status, rahmen(lang, s[`${schluessel}_titel`], `<p>${escapeHtml(s[`${schluessel}_text`])}</p>${erneut}`), zusatzHeader);
+  const knopf = MIT_ERNEUT.has(schluessel)
+    ? `<a class="btn btn-discord" href="/login?lang=${lang}">${DISCORD_ICON}${escapeHtml(s.erneut)}</a>`
+    : `<a class="btn btn-leise" href="/?lang=${lang}">ZENdomizer</a>`;
+  return antwort(status, karte(lang, escapeHtml(s[`${schluessel}_titel`]), s[`${schluessel}_text`], knopf), zusatzHeader);
 }
