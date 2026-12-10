@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""
+Hygienepruefung und Anwenden eines Fahrzeugvorschlags.
+
+Ein Vorschlag kommt von der Fahrzeugliste-Seite (Cloudflare Worker) als PR,
+der genau eine Datei cars/vorschlaege/<hash>.json anlegt. Dieses Skript prueft
+die Datei unabhaengig vom Worker und wendet sie auf cars/vehicles.json an.
+Der Workflow .github/workflows/vorschlag.yml ruft es auf und merged danach.
+
+Aufruf:
+    python3 .github/scripts/vorschlag.py \
+        --vorschlag <pfad> --vehicles cars/vehicles.json \
+        --sperrliste cars/vorschlaege/sperrliste.txt \
+        --commit-msg-out <pfad> --fehler-out <pfad>
+
+Exit 0: Vorschlag gueltig, vehicles.json geaendert, Commit-Message geschrieben.
+Exit 1: Vorschlag abgelehnt, Begruendung in --fehler-out, vehicles.json unveraendert.
+
+Die Datei vehicles.json wird nie komplett neu geschrieben: Schreibweisen mit
+Sonderzeichen sind Absicht (wie im Spiel), und die Datei mischt \\uXXXX-Escapes
+mit direkt geschriebenen Zeichen. Geaendert wird nur die Textspanne des einen
+betroffenen Eintrags; alle anderen Bytes bleiben exakt gleich.
+
+Signatur (muss im Worker genauso gebildet werden):
+    kanonisch = JSON des Vorschlags ohne "signatur", Schluessel rekursiv
+                sortiert, ohne Leerzeichen, Nicht-ASCII direkt (UTF-8)
+    signatur  = base64url(HMAC-SHA256(VORSCHLAG_SECRET, kanonisch)) ohne "="
+"""
+
+import argparse
+import base64
+import datetime
+import hashlib
+import hmac
+import json
+import os
+import re
+import sys
+import unicodedata
+
+FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"]
+AEREN = ["classic", "modern"]
+AKTIONEN = ["neu", "aendern"]
+SCHLUESSEL_PFLICHT = {"aktion", "nachher", "von", "erstellt", "kennung", "signatur"}
+SCHLUESSEL_OPTIONAL = {"vorher", "hinweis"}
+MAX_LAENGE = {"brand": 40, "model": 80, "von": 32, "hinweis": 300}
+KENNUNG_RE = re.compile(r"^[0-9a-f]{16}$")
+ERSTELLT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$")
+EINRUECKUNG_EINTRAG = "  "
+EINRUECKUNG_FELD = "    "
+
+
+class Abgelehnt(Exception):
+    """Vorschlag verletzt eine Regel. Der Text geht als Begruendung in den PR."""
+
+
+# --- Signatur -----------------------------------------------------------------
+
+def kanonisch(vorschlag):
+    ohne = {k: v for k, v in vorschlag.items() if k != "signatur"}
+    return json.dumps(ohne, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def signatur_fuer(vorschlag, secret):
+    mac = hmac.new(secret.encode("utf-8"), kanonisch(vorschlag).encode("utf-8"), hashlib.sha256)
+    return base64.urlsafe_b64encode(mac.digest()).decode("ascii").rstrip("=")
+
+
+def pruefe_signatur(vorschlag, secret):
+    if not secret:
+        raise RuntimeError("VORSCHLAG_SECRET fehlt - Actions-Secret einrichten")
+    erwartet = signatur_fuer(vorschlag, secret)
+    if not hmac.compare_digest(erwartet, str(vorschlag.get("signatur", ""))):
+        raise Abgelehnt("Signatur ungültig – der Vorschlag stammt nicht von der Fahrzeugliste-Seite oder wurde verändert.")
+
+
+# --- Sperrliste ---------------------------------------------------------------
+
+def lade_sperrliste(text):
+    gesperrt = set()
+    for zeile in text.splitlines():
+        wert = zeile.split("#", 1)[0].strip().lower()
+        if wert:
+            gesperrt.add(wert)
+    return gesperrt
+
+
+# --- vehicles.json als Text mit Spannen ---------------------------------------
+
+def eintraege_mit_spannen(text):
+    """Liefert [(start, ende, objekt)] fuer jeden Eintrag des Top-Level-Arrays."""
+    dec = json.JSONDecoder()
+    i = text.index("[") + 1
+    spannen = []
+    while True:
+        while text[i] in " \t\r\n,":
+            i += 1
+        if text[i] == "]":
+            return spannen
+        obj, ende = dec.raw_decode(text, i)
+        spannen.append((i, ende, obj))
+        i = ende
+
+
+def formatiere_eintrag(fahrzeug):
+    zeilen = [
+        f'{EINRUECKUNG_FELD}"{feld}": {json.dumps(fahrzeug[feld], ensure_ascii=False)}'
+        for feld in FELDER
+    ]
+    return "{\n" + ",\n".join(zeilen) + "\n" + EINRUECKUNG_EINTRAG + "}"
+
+
+def normal(wert):
+    return re.sub(r"\s+", " ", str(wert).strip()).lower()
+
+
+def schluessel(fahrzeug):
+    return tuple(normal(fahrzeug[f]) for f in ("category", "brand", "model", "year"))
+
+
+# --- Feldregeln ---------------------------------------------------------------
+
+def pruefe_text(name, wert, max_laenge):
+    if not isinstance(wert, str):
+        raise Abgelehnt(f"„{name}“ muss Text sein.")
+    if not wert.strip():
+        raise Abgelehnt(f"„{name}“ darf nicht leer sein.")
+    if len(wert) > max_laenge:
+        raise Abgelehnt(f"„{name}“ ist zu lang (max. {max_laenge} Zeichen).")
+    for zeichen in wert:
+        # Cc = Steuerzeichen, Cf = unsichtbare Formatzeichen (z. B. Zero-Width).
+        # Sonderzeichen wie ®, é, ë sind erlaubt (Schreibweise wie im Spiel).
+        if unicodedata.category(zeichen) in ("Cc", "Cf"):
+            raise Abgelehnt(f"„{name}“ enthält ein unzulässiges Steuerzeichen.")
+    if unicodedata.normalize("NFC", wert) != wert:
+        raise Abgelehnt(f"„{name}“ ist nicht Unicode-normalisiert (NFC).")
+
+
+def pruefe_fahrzeug(nachher, vorher, bestand, jahr_jetzt):
+    """Prueft 'nachher'. Felder, die gegenueber 'vorher' unveraendert sind,
+    werden nicht erneut bemaengelt (z. B. Altbestand mit Leerzeichen am Ende)."""
+    if not isinstance(nachher, dict) or list(nachher.keys()) != FELDER:
+        raise Abgelehnt("Fahrzeug muss genau die Felder " + ", ".join(FELDER) + " in dieser Reihenfolge haben.")
+
+    def geaendert(feld):
+        return vorher is None or vorher.get(feld) != nachher[feld]
+
+    kategorien = {v["category"] for v in bestand}
+    laender = {v["country"] for v in bestand}
+    marken = {v["brand"] for v in bestand}
+
+    if nachher["category"] not in kategorien:
+        raise Abgelehnt(f"Unbekannte Kategorie „{nachher['category']}“.")
+    if nachher["country"] not in laender:
+        raise Abgelehnt(f"Unbekanntes Land „{nachher['country']}“ – neue Länder bitte im Hinweisfeld melden.")
+    if nachher["era"] not in AEREN:
+        raise Abgelehnt(f"Ära muss {' oder '.join(AEREN)} sein.")
+    for feld in ("bike", "top_tier"):
+        if not isinstance(nachher[feld], bool):
+            raise Abgelehnt(f"„{feld}“ muss ja/nein sein.")
+    if isinstance(nachher["year"], bool) or not isinstance(nachher["year"], int):
+        raise Abgelehnt("Jahr muss eine ganze Zahl sein.")
+    if geaendert("year") and not (1900 <= nachher["year"] <= jahr_jetzt + 1):
+        raise Abgelehnt(f"Jahr muss zwischen 1900 und {jahr_jetzt + 1} liegen.")
+
+    for feld in ("brand", "model"):
+        if not geaendert(feld):
+            continue
+        pruefe_text(feld, nachher[feld], MAX_LAENGE[feld])
+        if nachher[feld] != nachher[feld].strip():
+            raise Abgelehnt(f"„{feld}“ hat Leerzeichen am Anfang oder Ende.")
+
+    if geaendert("brand") and nachher["brand"] not in marken:
+        gleich = [m for m in marken if m.lower() == nachher["brand"].lower()]
+        if gleich:
+            raise Abgelehnt(f"Marke „{nachher['brand']}“ gibt es schon als „{gleich[0]}“ – bitte diese Schreibweise verwenden.")
+
+
+def pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt):
+    if not isinstance(vorschlag, dict):
+        raise Abgelehnt("Vorschlagsdatei ist kein JSON-Objekt.")
+    schluessel_da = set(vorschlag.keys())
+    if not SCHLUESSEL_PFLICHT <= schluessel_da or not schluessel_da <= SCHLUESSEL_PFLICHT | SCHLUESSEL_OPTIONAL:
+        raise Abgelehnt("Vorschlagsdatei hat fehlende oder unbekannte Felder.")
+
+    pruefe_signatur(vorschlag, secret)
+
+    kennung = vorschlag["kennung"]
+    if not isinstance(kennung, str) or not KENNUNG_RE.match(kennung):
+        raise Abgelehnt("Kennung hat ein ungültiges Format.")
+    if kennung in gesperrt:
+        raise Abgelehnt("Dieser Account ist für Vorschläge gesperrt.")
+
+    aktion = vorschlag["aktion"]
+    if aktion not in AKTIONEN:
+        raise Abgelehnt(f"Aktion „{aktion}“ ist nicht erlaubt (nur neu oder ändern).")
+    if aktion == "neu" and "vorher" in vorschlag:
+        raise Abgelehnt("Ein neues Fahrzeug darf kein „vorher“ haben.")
+    if aktion == "aendern" and "vorher" not in vorschlag:
+        raise Abgelehnt("Eine Änderung braucht „vorher“.")
+
+    pruefe_text("von", vorschlag["von"], MAX_LAENGE["von"])
+    if "hinweis" in vorschlag and vorschlag["hinweis"] != "":
+        pruefe_text("hinweis", vorschlag["hinweis"], MAX_LAENGE["hinweis"])
+    if not isinstance(vorschlag["erstellt"], str) or not ERSTELLT_RE.match(vorschlag["erstellt"]):
+        raise Abgelehnt("„erstellt“ hat kein gültiges Zeitformat.")
+
+    vorher = vorschlag.get("vorher")
+    nachher = vorschlag["nachher"]
+    if vorher is not None:
+        if not isinstance(vorher, dict) or list(vorher.keys()) != FELDER:
+            raise Abgelehnt("„vorher“ hat nicht die erwarteten Felder.")
+        if vorher == nachher:
+            raise Abgelehnt("Die Änderung ändert nichts.")
+    pruefe_fahrzeug(nachher, vorher, bestand, jahr_jetzt)
+
+
+# --- Anwenden -----------------------------------------------------------------
+
+def anwenden(text, vorschlag):
+    """Wendet den (bereits gepruefter) Vorschlag textuell an und gibt den neuen
+    Text zurueck. Prueft Eindeutigkeit von 'vorher' und Dubletten."""
+    spannen = eintraege_mit_spannen(text)
+    bestand = [obj for _, _, obj in spannen]
+    nachher = vorschlag["nachher"]
+
+    if vorschlag["aktion"] == "aendern":
+        treffer = [k for k, obj in enumerate(bestand) if obj == vorschlag["vorher"]]
+        if len(treffer) == 0:
+            raise Abgelehnt("Das Fahrzeug wurde inzwischen geändert oder entfernt – bitte die Liste neu laden und erneut vorschlagen.")
+        if len(treffer) > 1:
+            raise Abgelehnt("Das Fahrzeug steht mehrfach in der Liste und kann nicht eindeutig geändert werden.")
+        index = treffer[0]
+        andere = [obj for k, obj in enumerate(bestand) if k != index]
+    else:
+        index = None
+        andere = bestand
+
+    if schluessel(nachher) in {schluessel(obj) for obj in andere}:
+        raise Abgelehnt(
+            f"{nachher['brand']} {nachher['model']} ({nachher['year']}) gibt es in der Kategorie "
+            f"{nachher['category']} schon. Sondereditionen bitte mit eigenem Modellnamen eintragen."
+        )
+
+    eintrag = formatiere_eintrag(nachher)
+    if index is None:
+        ende_letzter = spannen[-1][1]
+        neu = text[:ende_letzter] + ",\n" + EINRUECKUNG_EINTRAG + eintrag + text[ende_letzter:]
+    else:
+        start, ende, _ = spannen[index]
+        neu = text[:start] + eintrag + text[ende:]
+
+    # Kontrolle: genau ein Eintrag anders, Rest unveraendert, Anzahl sinkt nie.
+    danach = json.loads(neu)
+    erwartet = list(bestand)
+    if index is None:
+        erwartet.append(nachher)
+    else:
+        erwartet[index] = nachher
+    if danach != erwartet or len(danach) < len(bestand):
+        raise RuntimeError("Interne Kontrolle fehlgeschlagen: Ergebnis weicht von der erwarteten Änderung ab")
+    return neu
+
+
+def commit_nachricht(vorschlag):
+    n = vorschlag["nachher"]
+    aktion = "neu" if vorschlag["aktion"] == "neu" else "geändert"
+    zeile = f"Fahrzeugliste: {aktion} {n['brand']} {n['model']} ({n['year']}, {n['category']}) – von {vorschlag['von']}"
+    rumpf = [f"Kennung: {vorschlag['kennung']}"]
+    if vorschlag["aktion"] == "aendern":
+        v = vorschlag["vorher"]
+        for feld in FELDER:
+            if v[feld] != n[feld]:
+                rumpf.append(f"{feld}: {json.dumps(v[feld], ensure_ascii=False)} -> {json.dumps(n[feld], ensure_ascii=False)}")
+    return zeile + "\n\n" + "\n".join(rumpf) + "\n"
+
+
+# --- CLI ----------------------------------------------------------------------
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--vorschlag", required=True)
+    ap.add_argument("--vehicles", required=True)
+    ap.add_argument("--sperrliste", required=True)
+    ap.add_argument("--commit-msg-out", required=True)
+    ap.add_argument("--fehler-out", required=True)
+    args = ap.parse_args(argv)
+
+    secret = os.environ.get("VORSCHLAG_SECRET", "")
+    with open(args.vehicles, encoding="utf-8") as f:
+        text = f.read()
+    with open(args.sperrliste, encoding="utf-8") as f:
+        gesperrt = lade_sperrliste(f.read())
+
+    try:
+        try:
+            with open(args.vorschlag, encoding="utf-8") as f:
+                vorschlag = json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            raise Abgelehnt("Vorschlagsdatei ist kein gültiges JSON.")
+        bestand = json.loads(text)
+        jahr_jetzt = datetime.datetime.now(datetime.timezone.utc).year
+        pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt)
+        neu = anwenden(text, vorschlag)
+    except Abgelehnt as fehler:
+        with open(args.fehler_out, "w", encoding="utf-8") as f:
+            f.write(str(fehler) + "\n")
+        print(f"ABGELEHNT: {fehler}", file=sys.stderr)
+        return 1
+
+    with open(args.vehicles, "w", encoding="utf-8") as f:
+        f.write(neu)
+    with open(args.commit_msg_out, "w", encoding="utf-8") as f:
+        f.write(commit_nachricht(vorschlag))
+    print("OK: " + commit_nachricht(vorschlag).splitlines()[0])
+    return 0
+
+
+if __name__ == "__main__":
+    # Exit 1 heisst "Vorschlag abgelehnt" (PR wird geschlossen). Alles andere -
+    # fehlendes Secret, interne Kontrolle, Programmfehler - ist Exit 2: Der
+    # Workflow schlaegt dann fehl und laesst den PR offen, statt einen
+    # korrekten Vorschlag wegen eines eigenen Fehlers abzulehnen.
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        sys.exit(2)

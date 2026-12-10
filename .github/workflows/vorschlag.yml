@@ -1,0 +1,56 @@
+name: Fahrzeugvorschlag
+
+# Vorschlaege von der Fahrzeugliste-Seite (Cloudflare Worker) kommen als PR,
+# der genau eine Datei cars/vorschlaege/<hash>.json anlegt. Dieser Workflow
+# prueft den Vorschlag, wendet ihn auf cars/vehicles.json an und merged selbst.
+# Abgelehnte Vorschlaege werden mit Begruendung geschlossen.
+# Ablauf im Detail: .github/scripts/vorschlag-merge.sh
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Eine Gruppe pro PR verhindert, dass derselbe Vorschlag doppelt verarbeitet
+# wird (z. B. "opened" und "labeled" kurz nacheinander). Bewusst KEINE
+# gemeinsame Gruppe fuer alle PRs: GitHub haelt pro Gruppe nur einen wartenden
+# Lauf und bricht aeltere wartende ab - gleichzeitige Vorschlaege gingen sonst
+# verloren. Rennen zwischen verschiedenen Vorschlaegen loest das Skript mit
+# Wiederholung auf frischem main.
+concurrency:
+  group: vorschlag-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  vorschlag:
+    # Torwaechter: nur PRs, die der Worker angelegt hat - Branch vorschlag/*,
+    # im selben Repo (kein Fork), vom Repo-Besitzer (dem PAT des Workers),
+    # mit Label "vorschlag". Alles andere bleibt unberuehrt liegen.
+    if: >-
+      startsWith(github.head_ref, 'vorschlag/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      contains(github.event.pull_request.labels.*.name, 'vorschlag')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Skripte und Daten kommen immer von main, nie aus dem PR.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prüfen, anwenden, mergen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          VORSCHLAG_SECRET: ${{ secrets.VORSCHLAG_SECRET }}
+        run: bash .github/scripts/vorschlag-merge.sh
