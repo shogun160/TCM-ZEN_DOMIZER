@@ -47,6 +47,7 @@ MAX_LAENGE = {"brand": 40, "model": 80, "von": 32, "hinweis": 300}
 KENNUNG_RE = re.compile(r"^[0-9a-f]{16}$")
 ERSTELLT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$")
 EINRUECKUNG_EINTRAG = "  "
+HIER_REPO = __import__("pathlib").Path(__file__).resolve().parent.parent.parent
 EINRUECKUNG_FELD = "    "
 
 
@@ -299,6 +300,75 @@ def commit_nachricht(vorschlag):
     return zeile + "\n\n" + "\n".join(rumpf) + "\n"
 
 
+# --- Discord-Meldung ------------------------------------------------------------
+
+FELD_NAMEN = {"category": "Kategorie", "bike": "Bike", "brand": "Marke", "model": "Modell",
+              "year": "Jahr", "country": "Land", "era": "Ära", "top_tier": "Top Tier"}
+MD_ZEICHEN = re.compile(r"([\\*_~`|>\[\]()#-])")
+
+
+def md(text):
+    """Nutzertext fuer Discord: Markdown-Zeichen entschaerfen (keine Links,
+    keine Formatierung). Erwaehnungen verhindert allowed_mentions."""
+    return MD_ZEICHEN.sub(r"\\\1", str(text))
+
+
+def zeige(feld, wert, laender, aeren):
+    if feld == "country":
+        return laender.get(wert, wert)
+    if feld == "era":
+        return aeren.get(wert, wert)
+    if feld in ("bike", "top_tier"):
+        return "ja" if wert else "nein"
+    return str(wert)
+
+
+def discord_meldung(vorschlag, pr_url, kategorien, i18n_de):
+    """Webhook-Nachricht fuer eine uebernommene Aenderung (Discord-Embed).
+    Farbe = Akzentfarbe der Kategorie wie auf der Fahrzeugliste-Seite."""
+    n = vorschlag["nachher"]
+    laender = {k[8:]: v for k, v in i18n_de.items() if k.startswith("country_")}
+    aeren = {k[4:]: v for k, v in i18n_de.items() if k.startswith("era_")}
+    akzent = (kategorien.get(n["category"]) or {}).get("akzent") or "#ffffff"
+
+    if vorschlag["aktion"] == "neu":
+        titel = "🆕 Neues Fahrzeug"
+        felder = [
+            {"name": "Jahr", "value": md(n["year"]), "inline": True},
+            {"name": "Land", "value": md(zeige("country", n["country"], laender, aeren)), "inline": True},
+            {"name": "Ära", "value": md(zeige("era", n["era"], laender, aeren)), "inline": True},
+        ]
+        extras = [t for t, an in (("Bike", n["bike"]), ("★ Top Tier", n["top_tier"])) if an]
+        if extras:
+            felder.append({"name": "Extras", "value": " · ".join(extras), "inline": True})
+    else:
+        titel = "✏️ Fahrzeug geändert"
+        v = vorschlag["vorher"]
+        zeilen = [
+            f"**{FELD_NAMEN[f]}:** {md(zeige(f, v[f], laender, aeren))} → {md(zeige(f, n[f], laender, aeren))}"
+            for f in FELDER if v[f] != n[f]
+        ]
+        felder = [{"name": "Änderung", "value": "\n".join(zeilen)[:1024], "inline": False}]
+
+    embed = {
+        "title": titel,
+        "description": f"**{md(n['brand'])} {md(n['model'])}** · {md(n['category'])}"[:4096],
+        "color": int(akzent.lstrip("#"), 16),
+        "fields": felder,
+        "footer": {"text": f"von {vorschlag['von']}"[:2048]},
+    }
+    if pr_url:
+        embed["url"] = pr_url
+    if vorschlag.get("hinweis"):
+        felder.append({"name": "Hinweis", "value": md(vorschlag["hinweis"])[:1024], "inline": False})
+    return {
+        "username": "ZENdomizer Fahrzeugliste",
+        # Keine Erwaehnungen - Namen und Modelle stammen von Nutzern ("@everyone").
+        "allowed_mentions": {"parse": []},
+        "embeds": [embed],
+    }
+
+
 # --- CLI ----------------------------------------------------------------------
 
 def main(argv=None):
@@ -308,6 +378,11 @@ def main(argv=None):
     ap.add_argument("--sperrliste", required=True)
     ap.add_argument("--commit-msg-out", required=True)
     ap.add_argument("--fehler-out", required=True)
+    # Optional: Discord-Nachricht (JSON) fuer den Webhook schreiben
+    ap.add_argument("--discord-out")
+    ap.add_argument("--pr-url", default="")
+    ap.add_argument("--kategorien", default=str(HIER_REPO / "fahrzeuge-worker" / "src" / "kategorien.json"))
+    ap.add_argument("--i18n", default=str(HIER_REPO / "translations" / "i18n.json"))
     args = ap.parse_args(argv)
 
     secret = os.environ.get("VORSCHLAG_SECRET", "")
@@ -336,6 +411,17 @@ def main(argv=None):
         f.write(neu)
     with open(args.commit_msg_out, "w", encoding="utf-8") as f:
         f.write(commit_nachricht(vorschlag))
+    if args.discord_out:
+        # Komfort - darf den Merge nie verhindern.
+        try:
+            with open(args.kategorien, encoding="utf-8") as f:
+                kategorien = json.load(f)
+            with open(args.i18n, encoding="utf-8") as f:
+                i18n_de = json.load(f).get("de", {})
+            with open(args.discord_out, "w", encoding="utf-8") as f:
+                json.dump(discord_meldung(vorschlag, args.pr_url, kategorien, i18n_de), f, ensure_ascii=False)
+        except Exception as fehler:  # noqa: BLE001
+            print(f"Discord-Meldung nicht erzeugt: {fehler}", file=sys.stderr)
     print("OK: " + commit_nachricht(vorschlag).splitlines()[0])
     return 0
 

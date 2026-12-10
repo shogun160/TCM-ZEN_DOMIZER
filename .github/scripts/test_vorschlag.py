@@ -236,6 +236,64 @@ class Aendern(unittest.TestCase):
             pruefen_und_anwenden(vorschlag("aendern", nachher=nachher, vorher=CITROEN_VORHER))
 
 
+class DiscordMeldung(unittest.TestCase):
+    KAT = json.loads((HIER.parent.parent / "fahrzeuge-worker" / "src" / "kategorien.json").read_text(encoding="utf-8"))
+    I18N = json.loads((HIER.parent.parent / "translations" / "i18n.json").read_text(encoding="utf-8"))["de"]
+
+    def meldung(self, v):
+        return vs.discord_meldung(v, "https://github.com/x/pull/7", self.KAT, self.I18N)
+
+    def test_neu(self):
+        m = self.meldung(vorschlag(nachher=fahrzeug(top_tier=True)))
+        e = m["embeds"][0]
+        self.assertEqual(e["title"], "🆕 Neues Fahrzeug")
+        self.assertEqual(e["description"], "**Audi R8 V10 Plus** · Hypercar")
+        self.assertEqual(e["color"], int(self.KAT["Hypercar"]["akzent"][1:], 16))
+        self.assertEqual(e["url"], "https://github.com/x/pull/7")
+        self.assertEqual(e["footer"]["text"], "von Testfahrer")
+        werte = {f["name"]: f["value"] for f in e["fields"]}
+        self.assertEqual(werte["Land"], "Deutschland")
+        self.assertEqual(werte["Ära"], "Modern")
+        self.assertIn("Top Tier", werte["Extras"])
+
+    def test_aendern_zeigt_nur_geaenderte_felder(self):
+        m = self.meldung(vorschlag("aendern", nachher=dict(CITROEN_VORHER, year=2018), vorher=CITROEN_VORHER))
+        e = m["embeds"][0]
+        self.assertEqual(e["title"], "✏️ Fahrzeug geändert")
+        self.assertEqual([f["value"] for f in e["fields"]], ["**Jahr:** 2017 → 2018"])
+
+    def test_keine_erwaehnungen_und_kein_markdown_aus_nutzertext(self):
+        v = vorschlag(nachher=fahrzeug(model="@everyone [klick](https://boese.example) **fett**"))
+        m = self.meldung(v)
+        self.assertEqual(m["allowed_mentions"], {"parse": []})
+        d = m["embeds"][0]["description"]
+        self.assertIn("\\[klick\\]\\(https://boese.example\\)", d)
+        self.assertIn("\\*\\*fett\\*\\*", d)
+
+    def test_unbekannte_kategorie_weiss(self):
+        m = vs.discord_meldung(vorschlag(nachher=fahrzeug()), "", {}, {})
+        self.assertEqual(m["embeds"][0]["color"], 0xFFFFFF)
+        self.assertNotIn("url", m["embeds"][0])
+
+    def test_kategorien_json_deckt_bestand_ab(self):
+        bestand = json.loads(ECHT)
+        self.assertEqual({v["category"] for v in bestand} - set(self.KAT), set())
+
+    def test_cli_schreibt_meldung(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "vehicles.json").write_text(FIXTURE, encoding="utf-8")
+            (tmp / "sperre.txt").write_text("", encoding="utf-8")
+            (tmp / "v.json").write_text(json.dumps(vorschlag(), ensure_ascii=False), encoding="utf-8")
+            res = subprocess.run(
+                [sys.executable, str(HIER / "vorschlag.py"), "--vorschlag", str(tmp / "v.json"), "--vehicles", str(tmp / "vehicles.json"),
+                 "--sperrliste", str(tmp / "sperre.txt"), "--commit-msg-out", str(tmp / "m"), "--fehler-out", str(tmp / "f"),
+                 "--discord-out", str(tmp / "d.json"), "--pr-url", "https://github.com/x/pull/1"],
+                env=dict(os.environ, VORSCHLAG_SECRET=SECRET), capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(json.loads((tmp / "d.json").read_text(encoding="utf-8"))["embeds"][0]["url"], "https://github.com/x/pull/1")
+
+
 class EchteDatei(unittest.TestCase):
     def test_spannen_decken_alle_eintraege(self):
         spannen = vs.eintraege_mit_spannen(ECHT)

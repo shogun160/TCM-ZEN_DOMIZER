@@ -5,6 +5,7 @@
 # Erwartete Umgebung (vom Workflow gesetzt, nie direkt aus ${{ }} in Befehle
 # eingesetzt, damit kein PR-Inhalt als Shell-Code laufen kann):
 #   GH_TOKEN, GITHUB_REPOSITORY, PR, HEAD_REF, HEAD_SHA, VORSCHLAG_SECRET, RUNNER_TEMP
+#   DISCORD_WEBHOOK_URL (optional: Meldung in einen Discord-Kanal nach dem Merge)
 #
 # Ablauf:
 #   1. PR noch offen? Sonst nichts tun (z. B. zweites "labeled"-Ereignis).
@@ -35,6 +36,18 @@ ablehnen() {
   gh pr close "$PR" --delete-branch
   echo "Abgelehnt: $grund"
   exit 0
+}
+
+# Meldung nach erfolgreichem Merge. Ohne Webhook-Secret passiert nichts; ein
+# Fehler bei Discord wird nur als Warnung protokolliert - das Fahrzeug ist zu
+# diesem Zeitpunkt bereits uebernommen.
+melde_discord() {
+  [ -n "${DISCORD_WEBHOOK_URL:-}" ] || return 0
+  [ -s "$TMP/discord.json" ] || { echo "::warning::Keine Discord-Meldung erzeugt."; return 0; }
+  if ! curl -sS -f --max-time 15 -X POST -H "Content-Type: application/json" \
+       --data-binary "@$TMP/discord.json" "$DISCORD_WEBHOOK_URL" > /dev/null; then
+    echo "::warning::Discord-Meldung fehlgeschlagen - Fahrzeug ist trotzdem uebernommen."
+  fi
 }
 
 # --- 1. noch offen? -----------------------------------------------------------
@@ -69,7 +82,7 @@ for versuch in 1 2 3 4 5; do
   echo "::group::Versuch $versuch"
   git fetch --no-tags --quiet origin main
   git checkout --quiet --force -B "$HEAD_REF" origin/main
-  rm -f "$TMP/msg.txt" "$TMP/fehler.txt"
+  rm -f "$TMP/msg.txt" "$TMP/fehler.txt" "$TMP/discord.json"
 
   set +e
   python3 .github/scripts/vorschlag.py \
@@ -77,7 +90,9 @@ for versuch in 1 2 3 4 5; do
     --vehicles cars/vehicles.json \
     --sperrliste cars/vorschlaege/sperrliste.txt \
     --commit-msg-out "$TMP/msg.txt" \
-    --fehler-out "$TMP/fehler.txt"
+    --fehler-out "$TMP/fehler.txt" \
+    --discord-out "$TMP/discord.json" \
+    --pr-url "https://github.com/$GITHUB_REPOSITORY/pull/$PR"
   code=$?
   set -e
   if [ "$code" -eq 1 ]; then
@@ -111,6 +126,7 @@ $(grep -E '❌' "$TMP/tests.log" | head -10)"
        --subject "$betreff" --body "$rumpf"; then
     echo "::endgroup::"
     echo "Übernommen: $betreff"
+    melde_discord
     exit 0
   fi
   echo "::endgroup::"
