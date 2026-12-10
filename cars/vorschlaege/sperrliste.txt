@@ -1,0 +1,8 @@
+# Sperrliste fuer die Fahrzeugliste-Seite
+#
+# Eine Kennung pro Zeile. Die Kennung steht in jedem Vorschlags-PR neben dem
+# Discord-Namen. Gesperrte Accounts koennen sich nicht mehr anmelden, und ihre
+# Vorschlaege werden nicht uebernommen.
+#
+# Format:  <kennung>  # Name, Grund, Datum
+# Beispiel: a1b2c3d4e5f60718  # SomeUser, Spam, 2026-12-10

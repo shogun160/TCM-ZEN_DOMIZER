@@ -1,0 +1,22 @@
+name: Tests
+
+# Laeuft bei jedem PR und bei jedem Push auf main - auch bei direkten
+# Aenderungen in GitHub (z. B. Fahrzeug loeschen im Web-Editor).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Ziehlogik- und Datentests, reines Node ohne Dependencies.
+      - run: node tests/run.mjs

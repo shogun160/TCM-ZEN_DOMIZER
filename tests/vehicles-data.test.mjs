@@ -55,8 +55,43 @@ for (const [feld, praefix] of [['country', 'country_'], ['era', 'era_']]) {
   check(`${feld}: keine verwaisten Uebersetzungen`, verwaist.length === 0, verwaist.join(', '));
 }
 
-// --- Bestand unveraendert ----------------------------------------------------
-check('Fahrzeugbestand vollstaendig', VEHICLES.length === 767, `${VEHICLES.length} statt 767 Fahrzeuge`);
+// --- Aufbau jedes Eintrags ---------------------------------------------------
+// Neue Fahrzeuge kommen kuenftig auch ueber die Fahrzeugliste-Seite. Jeder
+// Eintrag muss genau die acht Felder in fester Reihenfolge tragen, damit der
+// ZENdomizer und die Filter sie verarbeiten koennen.
+const FELDER = ['category', 'bike', 'brand', 'model', 'year', 'country', 'era', 'top_tier'];
+const falscherAufbau = VEHICLES.filter((v) =>
+  JSON.stringify(Object.keys(v)) !== JSON.stringify(FELDER) ||
+  typeof v.bike !== 'boolean' || typeof v.top_tier !== 'boolean' ||
+  !Number.isInteger(v.year) ||
+  !['string', 'number'].includes(typeof v.model) ||
+  [v.category, v.brand, v.country, v.era].some((w) => typeof w !== 'string' || w.trim() === ''));
+check('jeder Eintrag hat genau die acht Felder mit passenden Typen', falscherAufbau.length === 0,
+  falscherAufbau.slice(0, 5).map((v) => JSON.stringify(v)).join('; '));
+
+// --- Keine doppelten Fahrzeuge ----------------------------------------------
+// Dasselbe Auto darf es nur einmal pro Kategorie geben. Eine Sonderedition hat
+// einen eigenen Modellnamen und zaehlt deshalb als eigenes Fahrzeug.
+// Verglichen wird ohne Gross-/Kleinschreibung und mit zusammengefassten
+// Leerzeichen - "Camaro Z28  Enforcer" und "camaro z28 enforcer" sind dasselbe.
+const normal = (w) => String(w).trim().replace(/\s+/g, ' ').toLowerCase();
+const schluessel = (v) => [v.category, v.brand, v.model, v.year].map(normal).join(' | ');
+const gesehen = new Set();
+const doppelt = [];
+for (const v of VEHICLES) {
+  const k = schluessel(v);
+  if (gesehen.has(k)) doppelt.push(k);
+  gesehen.add(k);
+}
+check('keine doppelten Fahrzeuge (Kategorie + Marke + Modell + Jahr)', doppelt.length === 0,
+  doppelt.join('; '));
+
+// --- Bestand nicht versehentlich geleert -------------------------------------
+// Die Liste waechst; eine feste Anzahl wuerde jede Ergaenzung rot machen.
+// Die Untergrenze faengt nur grobe Unfaelle ab (Datei abgeschnitten, Liste leer).
+const MINDESTBESTAND = 750;
+check(`Fahrzeugbestand mindestens ${MINDESTBESTAND}`, VEHICLES.length >= MINDESTBESTAND,
+  `nur ${VEHICLES.length} Fahrzeuge`);
 
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} bestanden`);
