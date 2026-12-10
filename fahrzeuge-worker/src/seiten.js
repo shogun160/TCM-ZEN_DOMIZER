@@ -160,7 +160,10 @@ export const SICHERHEITS_HEADER = {
   // aus /fonts und /logos (statische Assets, public/).
   "Content-Security-Policy": "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
+  // same-origin statt no-referrer: Unter no-referrer schicken Browser bei
+  // Formular-POSTs "Origin: null" (Abmelden scheiterte daran). Nach aussen
+  // (GitHub, Discord) geht weiterhin kein Referrer.
+  "Referrer-Policy": "same-origin",
 };
 
 function sprachwahl(lang, pfad = "/") {

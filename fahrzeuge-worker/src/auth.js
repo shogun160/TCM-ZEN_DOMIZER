@@ -106,8 +106,17 @@ export function handleLogout(request) {
 
 /**
  * Schutz gegen CSRF fuer alle POSTs: SameSite=Lax schickt das Cookie bei
- * fremden POSTs ohnehin nicht mit; zusaetzlich muss Origin die eigene sein.
+ * fremden POSTs ohnehin nicht mit; zusaetzlich muss die Anfrage von dieser
+ * Seite stammen.
+ *
+ * Normalfall: Origin ist die eigene. Ausnahme: Formular-POSTs (Abmelden)
+ * kommen mit "Origin: null", wenn eine Seite "Referrer-Policy: no-referrer"
+ * hatte - so geschehen bis 12/2026, Abmelden schlug dadurch fehl. Fuer diesen
+ * Fall zaehlt Sec-Fetch-Site: Den Header setzt der Browser selbst, keine
+ * Webseite kann ihn faelschen.
  */
 export function gleicherUrsprung(request) {
-  return request.headers.get("Origin") === new URL(request.url).origin;
+  const origin = request.headers.get("Origin");
+  if (origin === new URL(request.url).origin) return true;
+  return (origin === null || origin === "null") && request.headers.get("Sec-Fetch-Site") === "same-origin";
 }
