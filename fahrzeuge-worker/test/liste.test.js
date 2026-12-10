@@ -1,0 +1,186 @@
+import { env, fetchMock, createExecutionContext, waitOnExecutionContext } from "cloudflare:test";
+import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import worker from "../worker.js";
+import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte } from "../src/liste-logik.js";
+import { clientSkript } from "../src/client.js";
+import { signiere, kennungFuer, SESSION_COOKIE } from "../src/session.js";
+
+const F = [
+  { category: "Hypercar", bike: false, brand: "Ford", model: "GT", year: 2005, country: "usa", era: "modern", top_tier: true },
+  { category: "Rally", bike: false, brand: "Ford", model: "GT", year: 2005, country: "usa", era: "modern", top_tier: false },
+  { category: "Rally", bike: false, brand: "Citroën", model: "C3 Racing ", year: 2017, country: "france", era: "modern", top_tier: false },
+  { category: "Street Tier 1", bike: false, brand: "Abarth", model: 500, year: 2008, country: "italy", era: "modern", top_tier: false },
+  { category: "Motocross", bike: true, brand: "KTM", model: "450 EXC", year: 2015, country: "austria", era: "modern", top_tier: false },
+  { category: "Street Tier 2", bike: false, brand: "Jeep®", model: "Wrangler", year: 1987, country: "usa", era: "classic", top_tier: false },
+];
+const leer = () => zustandAusParams(new URLSearchParams());
+
+describe("Zustand und URL", () => {
+  it("Standard: nach Marke aufsteigend, keine Filter", () => {
+    expect(leer()).toEqual({ kat: "", marke: "", land: "", aera: "", bike: "", top: "", q: "", sort: "brand", dir: "asc" });
+  });
+  it("unbekannte Werte fallen auf den Standard zurueck", () => {
+    const z = zustandAusParams(new URLSearchParams("sort=hack&dir=x&bike=vielleicht"));
+    expect([z.sort, z.dir, z.bike]).toEqual(["brand", "asc", ""]);
+  });
+  it("Hin- und Rueckweg ueber die URL ist verlustfrei", () => {
+    const z = { ...leer(), kat: "Rally", q: "ford gt", bike: "nein", sort: "year", dir: "desc" };
+    expect(zustandAusParams(paramsAusZustand(z, "de"))).toEqual(z);
+    expect(paramsAusZustand(leer(), "en").toString()).toBe("lang=en");
+  });
+});
+
+describe("filtern", () => {
+  const f = (z) => filtern(F, { ...leer(), ...z });
+  it("ohne Filter alles", () => expect(f({})).toHaveLength(6));
+  it("nach Kategorie, Land, Aera", () => {
+    expect(f({ kat: "Rally" })).toHaveLength(2);
+    expect(f({ land: "usa", aera: "classic" }).map((v) => v.model)).toEqual(["Wrangler"]);
+  });
+  it("Bike und Top Tier als ja/nein", () => {
+    expect(f({ bike: "ja" }).map((v) => v.brand)).toEqual(["KTM"]);
+    expect(f({ top: "ja" })).toHaveLength(1);
+    expect(f({ top: "nein" })).toHaveLength(5);
+  });
+  it("Suche: alle Woerter, ohne Akzente und Gross-/Kleinschreibung, Modell als Zahl", () => {
+    expect(f({ q: "ford gt" })).toHaveLength(2);
+    expect(f({ q: "citroen c3" })).toHaveLength(1);
+    expect(f({ q: "  ABARTH   500 " })).toHaveLength(1);
+    expect(f({ q: "jeep" })).toHaveLength(1);
+    expect(f({ q: "ford wrangler" })).toHaveLength(0);
+  });
+});
+
+describe("sortieren", () => {
+  it("nach Marke, bei Gleichstand nach Modell/Jahr; Akzente wie Grundbuchstaben", () => {
+    expect(sortieren(F, "brand", "asc", "de").map((v) => v.brand)).toEqual(["Abarth", "Citroën", "Ford", "Ford", "Jeep®", "KTM"]);
+  });
+  it("Jahr numerisch, absteigend", () => {
+    expect(sortieren(F, "year", "desc", "de").map((v) => v.year)).toEqual([2017, 2015, 2008, 2005, 2005, 1987]);
+  });
+  it("nach angezeigtem Text (uebersetztes Land)", () => {
+    const anzeige = (s, w) => (s === "country" ? { usa: "USA", france: "Frankreich", italy: "Italien", austria: "Österreich" }[w] : w);
+    expect(sortieren(F, "country", "asc", "de", anzeige).map((v) => v.country))
+      .toEqual(["france", "italy", "austria", "usa", "usa", "usa"]);
+  });
+  it("veraendert die Eingabe nicht", () => {
+    const kopie = [...F];
+    sortieren(F, "year", "asc", "de");
+    expect(F).toEqual(kopie);
+  });
+});
+
+describe("auswahlwerte", () => {
+  it("eindeutig und sortiert", () => {
+    expect(auswahlwerte(F, "brand", "de")).toEqual(["Abarth", "Citroën", "Ford", "Jeep®", "KTM"]);
+  });
+});
+
+describe("Browser-Skript", () => {
+  it("enthaelt jede Logikfunktion und ruft die Seite auf", () => {
+    const s = clientSkript();
+    for (const name of ["zustandAusParams", "paramsAusZustand", "filtern", "sortieren", "auswahlwerte"]) {
+      expect(s).toContain(`${name}: function ${name}(`);
+    }
+    expect(s).toContain("/api/fahrzeuge");
+    expect(s).not.toMatch(/innerHTML/);
+  });
+
+  it("definiert __name, bevor irgendetwas laeuft (Wrangler-Bundle fuegt __name-Aufrufe ein)", () => {
+    // Ohne diesen Ersatz stuerzt die Liste im Browser mit "__name is not
+    // defined" ab - die Tests hier laufen ungebuendelt und merken das sonst nicht.
+    expect(clientSkript()).toMatch(/^"use strict";\nvar __name = function \(fn\) \{ return fn; \};\n\(function listeClient/);
+  });
+});
+
+// --- Worker-Routen ------------------------------------------------------------
+
+const ORIGIN = "https://fahrzeuge.example.dev";
+const testEnv = () => ({ ...env, SESSION_SECRET: "session-secret", VORSCHLAG_SECRET: "vorschlag-secret" });
+
+beforeAll(() => {
+  fetchMock.activate();
+  fetchMock.disableNetConnect();
+});
+afterEach(() => fetchMock.assertNoPendingInterceptors());
+
+function mockSperrliste() {
+  fetchMock.get("https://raw.githubusercontent.com")
+    .intercept({ path: `/${env.GITHUB_REPO}/main/cars/vorschlaege/sperrliste.txt` }).reply(200, "# leer\n");
+}
+function mockPages(pfad, status, daten) {
+  const basis = new URL(env.PAGES_URL);
+  fetchMock.get(basis.origin).intercept({ path: `${basis.pathname}${pfad}` }).reply(status, daten);
+}
+async function mitSitzung() {
+  const kennung = await kennungFuer("1", "vorschlag-secret");
+  const wert = await signiere({ id: "1", name: "A", kennung, exp: Math.floor(Date.now() / 1000) + 600 }, "session-secret");
+  return { headers: { Cookie: `${SESSION_COOKIE}=${wert}` } };
+}
+async function aufruf(pfad, init = {}) {
+  const ctx = createExecutionContext();
+  const res = await worker.fetch(new Request(`${ORIGIN}${pfad}`, init), testEnv(), ctx);
+  await waitOnExecutionContext(ctx);
+  return res;
+}
+
+describe("GET /api/fahrzeuge", () => {
+  it("ohne Sitzung: 401, kein Abruf bei GitHub", async () => {
+    expect((await aufruf("/api/fahrzeuge")).status).toBe(401);
+  });
+
+  it("mit Sitzung: Bestand und Uebersetzungen der Sprache", async () => {
+    mockSperrliste();
+    mockPages("/cars/vehicles.json", 200, F);
+    mockPages("/translations/i18n.json", 200, { de: { country_usa: "USA", era_classic: "Klassisch", anderes: "x" }, en: { country_usa: "USA (en)" } });
+    const res = await aufruf("/api/fahrzeuge?lang=de", await mitSitzung());
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
+    const daten = await res.json();
+    expect(daten.fahrzeuge).toHaveLength(6);
+    expect(daten.laender).toEqual({ usa: "USA" });
+    expect(daten.aeren).toEqual({ classic: "Klassisch" });
+  });
+
+  it("Uebersetzungen fehlen: Liste kommt trotzdem", async () => {
+    mockSperrliste();
+    mockPages("/cars/vehicles.json", 200, F);
+    mockPages("/translations/i18n.json", 404, "weg");
+    const daten = await (await aufruf("/api/fahrzeuge", await mitSitzung())).json();
+    expect(daten.fahrzeuge).toHaveLength(6);
+    expect(daten.laender).toEqual({});
+  });
+
+  it("Bestand nicht ladbar: 502 ohne Details", async () => {
+    mockSperrliste();
+    mockPages("/cars/vehicles.json", 500, "kaputt");
+    mockPages("/translations/i18n.json", 200, {});
+    const res = await aufruf("/api/fahrzeuge", await mitSitzung());
+    expect(res.status).toBe(502);
+    expect(await res.text()).not.toContain("github");
+  });
+});
+
+describe("Listenseite und Skript", () => {
+  it("Listenseite laedt das Skript, erlaubt nur eigene Skripte, bettet Texte sicher ein", async () => {
+    mockSperrliste();
+    const res = await aufruf("/?lang=en", await mitSitzung());
+    const html = await res.text();
+    expect(html).toContain('<script src="/liste.js" defer></script>');
+    expect(html).toContain('id="texte"');
+    expect(html).toContain("Sort by");
+    const csp = res.headers.get("Content-Security-Policy");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("connect-src 'self'");
+    const json = html.match(/<script type="application\/json" id="texte">(.*?)<\/script>/s)[1];
+    expect(json).not.toMatch(/[<>]/);
+    expect(JSON.parse(json).spalten.brand).toBe("Brand");
+  });
+
+  it("/liste.js wird als JavaScript ausgeliefert, auch ohne Sitzung (enthaelt keine Daten)", async () => {
+    const res = await aufruf("/liste.js");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Content-Type")).toContain("text/javascript");
+    expect(await res.text()).toBe(clientSkript());
+  });
+});
