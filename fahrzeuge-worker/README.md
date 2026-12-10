@@ -10,8 +10,12 @@ GitHub Action `.github/workflows/vorschlag.yml` prüft ihn und merged ihn
 automatisch. Löschen gibt es auf der Seite nicht – das und die Sperrliste
 pflegt der Repo-Besitzer direkt in GitHub.
 
-**Stand:** Login, Sitzung, Zugangsprüfung und Sperrliste sind fertig. Liste,
+**Stand:** Login, Sitzung, Zugangsprüfung, Sperrliste und die Fahrzeugliste
+(nur lesen: Suche, Filter, Sortierung, Ansicht per Link teilbar) sind fertig.
 Formular und PR-Erzeugung folgen.
+
+Die Liste zeigt genau das, was der ZENdomizer lädt: `cars/vehicles.json` und
+die Länder-/Ära-Übersetzungen von GitHub Pages (`PAGES_URL`, 5 Minuten Cache).
 
 ## Einmalige Einrichtung
 
@@ -71,6 +75,7 @@ Seite öffnen → *Mit Discord anmelden* → mit einem Account mit Rolle muss
 | `wrangler.toml` | `DISCORD_GUILD_ID` | Crew-Discord |
 | `wrangler.toml` | `DISCORD_ROLE_ID` | Rolle mit Zugang |
 | `wrangler.toml` | `GITHUB_REPO` | Repo mit `cars/vehicles.json` |
+| `wrangler.toml` | `PAGES_URL` | GitHub-Pages-Adresse des ZENdomizers (Quelle der Liste) |
 | Secret | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | Discord-App |
 | Secret | `SESSION_SECRET` | signiert das Sitzungs-Cookie |
 | Secret | `VORSCHLAG_SECRET` | Signatur der Vorschläge, Kennung der Einreicher |

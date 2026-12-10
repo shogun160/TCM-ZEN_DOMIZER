@@ -22,7 +22,17 @@ const TEXTE = {
       "Zugang haben Mitglieder des Crew-Discords mit der passenden Rolle.",
     anmelden_knopf: "Mit Discord anmelden",
     angemeldet_als: (name) => `Angemeldet als <strong>${name}</strong>.`,
-    liste_folgt: "Die Fahrzeugliste wird gerade gebaut und erscheint hier in Kürze.",
+    liste: {
+      spalten: { category: "Kategorie", brand: "Marke", model: "Modell", year: "Jahr", country: "Land", era: "Ära", bike: "Bike", top_tier: "Top Tier" },
+      alle: "alle", ja: "ja", nein: "nein",
+      zaehler: "{n} von {m} Fahrzeugen",
+      fehler: "Die Fahrzeugliste konnte nicht geladen werden. Bitte die Seite neu laden.",
+    },
+    suche: "Suche (Marke, Modell)",
+    zuruecksetzen: "Filter zurücksetzen",
+    laden: "Fahrzeugliste wird geladen …",
+    keine_treffer: "Keine Fahrzeuge für diese Filter.",
+    sortieren_nach: "Sortieren nach",
     abmelden: "Abmelden",
     erneut: "Erneut anmelden",
     abgelaufen_titel: "Anmeldung abgelaufen",
@@ -52,7 +62,17 @@ const TEXTE = {
       "Access is for members of the Crew Discord with the right role.",
     anmelden_knopf: "Sign in with Discord",
     angemeldet_als: (name) => `Signed in as <strong>${name}</strong>.`,
-    liste_folgt: "The vehicle list is being built and will appear here soon.",
+    liste: {
+      spalten: { category: "Category", brand: "Brand", model: "Model", year: "Year", country: "Country", era: "Era", bike: "Bike", top_tier: "Top tier" },
+      alle: "all", ja: "yes", nein: "no",
+      zaehler: "{n} of {m} vehicles",
+      fehler: "The vehicle list could not be loaded. Please reload the page.",
+    },
+    suche: "Search (brand, model)",
+    zuruecksetzen: "Reset filters",
+    laden: "Loading vehicle list …",
+    keine_treffer: "No vehicles match these filters.",
+    sortieren_nach: "Sort by",
     abmelden: "Sign out",
     erneut: "Sign in again",
     abgelaufen_titel: "Sign-in expired",
@@ -84,7 +104,7 @@ const MIT_ERNEUT = new Set(["abgelaufen", "abgebrochen", "kein_code", "kein_mitg
 export const SICHERHEITS_HEADER = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "no-store",
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+  "Content-Security-Policy": "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
 };
@@ -93,20 +113,45 @@ function sprachwahl(lang) {
   return SPRACHEN.map((l) => (l === lang ? `<strong>${l.toUpperCase()}</strong>` : `<a href="/?lang=${l}">${l.toUpperCase()}</a>`)).join(" · ");
 }
 
-function rahmen(lang, ueberschrift, inhalt) {
+function rahmen(lang, ueberschrift, inhalt, bodyKlasse = "") {
   const s = TEXTE[lang];
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(s.titel)}</title>
 <style>
   body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;background:#14121a;color:#eee;line-height:1.5}
+  body.breit{max-width:72rem;margin-top:1.5rem}
+  .kopf{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+  .kopf form{margin:0}
+  .filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+  .filter label{display:flex;flex-direction:column;font-size:.8rem;color:#aaa}
+  .filter select,.filter input{font-size:.95rem;padding:.35rem;border-radius:.3rem;border:1px solid #444;background:#1f1c27;color:#eee}
+  .filter input{min-width:14rem}
+  .filter button{align-self:flex-end}
+  #zaehler{color:#aaa;font-size:.9rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #2c2836}
+  th{position:sticky;top:0;background:#14121a}
+  th button{all:unset;cursor:pointer;font-weight:600}
+  th button:focus-visible{outline:2px solid #9fb4ff}
+  th[aria-sort=ascending] button::after{content:" ▲"}
+  th[aria-sort=descending] button::after{content:" ▼"}
+  td.zahl{font-variant-numeric:tabular-nums}
+  tbody tr:hover{background:#1f1c27}
+  @media (max-width:700px){
+    thead{display:none}
+    table,tbody,tr,td{display:block}
+    tr{border:1px solid #2c2836;border-radius:.4rem;margin:.5rem 0;padding:.3rem .5rem}
+    td{border:0;padding:.1rem 0;display:flex;gap:.5rem}
+    td::before{content:attr(data-label);color:#888;min-width:6rem}
+  }
   a{color:#9fb4ff}
   .knopf{display:inline-block;background:#5865F2;color:#fff;border:0;border-radius:.4rem;padding:.6rem 1rem;font-size:1rem;cursor:pointer;text-decoration:none}
   .knopf:hover{background:#6d78f5}
   .leise{background:#333}
   .sprache{float:right;font-size:.9rem;color:#aaa}
 </style></head>
-<body><div class="sprache">${sprachwahl(lang)}</div><h1>${escapeHtml(ueberschrift)}</h1>${inhalt}</body></html>`;
+<body class="${bodyKlasse}"><div class="sprache">${sprachwahl(lang)}</div><h1>${escapeHtml(ueberschrift)}</h1>${inhalt}</body></html>`;
 }
 
 function antwort(status, html, zusatzHeader = {}) {
@@ -122,12 +167,42 @@ export function anmeldeSeite(lang) {
      <p><a class="knopf" href="/login?lang=${lang}">${escapeHtml(s.anmelden_knopf)}</a></p>`));
 }
 
-export function startSeite(lang, sitzung) {
+/** JSON sicher in ein <script type="application/json"> einbetten. */
+function jsonImHtml(daten) {
+  return JSON.stringify(daten).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
+export function listenSeite(lang, sitzung) {
   const s = TEXTE[lang];
-  return antwort(200, rahmen(lang, s.titel,
-    `<p>${s.angemeldet_als(escapeHtml(sitzung.name))}</p>
-     <p>${escapeHtml(s.liste_folgt)}</p>
-     <form method="post" action="/logout?lang=${lang}"><button class="knopf leise" type="submit">${escapeHtml(s.abmelden)}</button></form>`));
+  const spalten = ["category", "brand", "model", "year", "country", "era", "bike", "top_tier"];
+  const auswahl = (id, text) =>
+    `<label>${escapeHtml(text)}<select id="f-${id}"></select></label>`;
+  const kopfzeile = spalten.map((sp) =>
+    `<th data-spalte="${sp}" aria-sort="none"><button type="button" title="${escapeHtml(s.sortieren_nach)} ${escapeHtml(s.liste.spalten[sp])}">${escapeHtml(s.liste.spalten[sp])}</button></th>`).join("");
+
+  return antwort(200, rahmen(lang, s.titel, `
+<div class="kopf">
+  <p>${s.angemeldet_als(escapeHtml(sitzung.name))}</p>
+  <form method="post" action="/logout?lang=${lang}"><button class="knopf leise" type="submit">${escapeHtml(s.abmelden)}</button></form>
+</div>
+<p id="laden">${escapeHtml(s.laden)}</p>
+<div id="liste" hidden>
+  <div class="filter">
+    <label>${escapeHtml(s.suche)}<input id="f-q" type="search" autocomplete="off"></label>
+    ${auswahl("kat", s.liste.spalten.category)}
+    ${auswahl("marke", s.liste.spalten.brand)}
+    ${auswahl("land", s.liste.spalten.country)}
+    ${auswahl("aera", s.liste.spalten.era)}
+    ${auswahl("bike", s.liste.spalten.bike)}
+    ${auswahl("top", s.liste.spalten.top_tier)}
+    <button id="zuruecksetzen" class="knopf leise" type="button">${escapeHtml(s.zuruecksetzen)}</button>
+  </div>
+  <p id="zaehler"></p>
+  <table><thead><tr>${kopfzeile}</tr></thead><tbody id="zeilen"></tbody></table>
+  <p id="leer" hidden>${escapeHtml(s.keine_treffer)}</p>
+</div>
+<script type="application/json" id="texte">${jsonImHtml(s.liste)}</script>
+<script src="/liste.js" defer></script>`, "breit"));
 }
 
 export function fehlerSeite(status, lang, schluessel, zusatzHeader = {}) {
