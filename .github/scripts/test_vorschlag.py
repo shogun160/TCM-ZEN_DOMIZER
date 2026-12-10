@@ -1,0 +1,272 @@
+"""Tests fuer vorschlag.py:  python3 -m unittest discover -s .github/scripts"""
+
+import copy
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import vorschlag as vs  # noqa: E402
+
+HIER = pathlib.Path(__file__).parent
+FIXTURE = (HIER / "fixtures" / "vehicles.json").read_text(encoding="utf-8")
+ECHT = (HIER.parent.parent / "cars" / "vehicles.json").read_text(encoding="utf-8")
+SECRET = "test-secret"
+JAHR = 2026
+
+CITROEN_VORHER = {
+    "category": "Rally", "bike": False, "brand": "Citroën", "model": "C3 Racing ",
+    "year": 2017, "country": "france", "era": "modern", "top_tier": False,
+}
+
+
+def fahrzeug(**abweichung):
+    basis = {
+        "category": "Hypercar", "bike": False, "brand": "Audi", "model": "R8 V10 Plus",
+        "year": 2016, "country": "germany", "era": "modern", "top_tier": True,
+    }
+    basis.update(abweichung)
+    return {f: basis[f] for f in vs.FELDER}
+
+
+def vorschlag(aktion="neu", nachher=None, vorher=None, signieren=True, **extra):
+    v = {
+        "aktion": aktion,
+        "nachher": nachher if nachher is not None else fahrzeug(),
+        "von": "Testfahrer",
+        "hinweis": "",
+        "erstellt": "2026-12-10T20:15:00Z",
+        "kennung": "a1b2c3d4e5f60718",
+    }
+    if vorher is not None:
+        v["vorher"] = vorher
+    v.update(extra)
+    v["signatur"] = vs.signatur_fuer(v, SECRET) if signieren else "falsch"
+    return v
+
+
+def pruefen_und_anwenden(v, text=FIXTURE, gesperrt=frozenset()):
+    vs.pruefe_vorschlag(v, json.loads(text), set(gesperrt), SECRET, JAHR)
+    return vs.anwenden(text, v)
+
+
+class Signatur(unittest.TestCase):
+    def test_gueltig(self):
+        pruefen_und_anwenden(vorschlag())
+
+    def test_falsch(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "Signatur"):
+            pruefen_und_anwenden(vorschlag(signieren=False))
+
+    def test_nach_signieren_veraendert(self):
+        v = vorschlag()
+        v["nachher"]["year"] = 2017
+        with self.assertRaisesRegex(vs.Abgelehnt, "Signatur"):
+            pruefen_und_anwenden(v)
+
+    def test_kanonische_form_fest(self):
+        # Diese Form muss der Worker byte-gleich erzeugen (JSON.stringify mit
+        # rekursiv sortierten Schluesseln). Aendert sich das, bricht die Signatur.
+        v = {"b": {"z": 1, "a": "é"}, "a": True, "signatur": "x"}
+        self.assertEqual(vs.kanonisch(v), '{"a":true,"b":{"a":"é","z":1}}')
+
+    def test_ohne_secret_harter_fehler(self):
+        with self.assertRaises(RuntimeError):
+            vs.pruefe_signatur(vorschlag(), "")
+
+
+class Torregeln(unittest.TestCase):
+    def test_loeschen_verboten(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "nicht erlaubt"):
+            pruefen_und_anwenden(vorschlag(aktion="loeschen", vorher=CITROEN_VORHER))
+
+    def test_unbekanntes_feld(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "unbekannte Felder"):
+            pruefen_und_anwenden(vorschlag(admin=True))
+
+    def test_gesperrt(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "gesperrt"):
+            pruefen_und_anwenden(vorschlag(), gesperrt={"a1b2c3d4e5f60718"})
+
+    def test_sperrliste_kommentare(self):
+        text = "# Kopf\n\nA1B2C3D4E5F60718  # Spam\n  0011223344556677\n"
+        self.assertEqual(vs.lade_sperrliste(text), {"a1b2c3d4e5f60718", "0011223344556677"})
+
+
+class Feldregeln(unittest.TestCase):
+    def abgelehnt(self, muster, **feld):
+        with self.assertRaisesRegex(vs.Abgelehnt, muster):
+            pruefen_und_anwenden(vorschlag(nachher=fahrzeug(**feld)))
+
+    def test_kategorie(self):
+        self.abgelehnt("Kategorie", category="Boot")
+
+    def test_land(self):
+        self.abgelehnt("Land", country="spain")
+
+    def test_aera(self):
+        self.abgelehnt("Ära", era="retro")
+
+    def test_jahr(self):
+        self.abgelehnt("Jahr", year=1850)
+        self.abgelehnt("Jahr", year=JAHR + 2)
+        self.abgelehnt("Jahr", year="2016")
+
+    def test_bool(self):
+        self.abgelehnt("ja/nein", top_tier="ja")
+
+    def test_leerzeichen_am_rand(self):
+        self.abgelehnt("Leerzeichen", model="R8 ")
+
+    def test_steuer_und_formatzeichen(self):
+        self.abgelehnt("Steuerzeichen", model="R8\u0007")
+        self.abgelehnt("Steuerzeichen", model="R8​")
+
+    def test_laenge(self):
+        self.abgelehnt("zu lang", model="x" * 81)
+
+    def test_marke_andere_schreibweise(self):
+        self.abgelehnt("Schreibweise", brand="AUDI")
+
+    def test_sonderzeichen_erlaubt(self):
+        pruefen_und_anwenden(vorschlag(nachher=fahrzeug(brand="Jeep®", model="Grand Cherokee SRT8®", country="usa")))
+
+    def test_neue_marke_erlaubt(self):
+        pruefen_und_anwenden(vorschlag(nachher=fahrzeug(brand="Pagani", model="Utopia", country="italy")))
+
+    def test_feldreihenfolge(self):
+        n = fahrzeug()
+        umgedreht = dict(reversed(list(n.items())))
+        with self.assertRaisesRegex(vs.Abgelehnt, "Reihenfolge"):
+            pruefen_und_anwenden(vorschlag(nachher=umgedreht))
+
+
+class Neu(unittest.TestCase):
+    def test_wird_angehaengt_rest_byte_gleich(self):
+        neu = pruefen_und_anwenden(vorschlag(nachher=fahrzeug(brand="Citroën", model="DS 21", category="Rally", country="france", era="classic", year=1968, top_tier=False)))
+        ende_alt = FIXTURE.rindex("}") + 1
+        self.assertTrue(neu.startswith(FIXTURE[:ende_alt]))
+        self.assertTrue(neu.endswith("\n  }\n]\n"))
+        self.assertIn('"brand": "Citroën"', neu)            # neuer Eintrag direkt geschrieben
+        self.assertIn('"brand": "Citro\\u00ebn"', neu)      # Altbestand bleibt escaped
+        self.assertEqual(len(json.loads(neu)), 5)
+
+    def test_dublette_gleiche_kategorie(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "gibt es in der Kategorie"):
+            pruefen_und_anwenden(vorschlag(nachher=fahrzeug(category="Hypercar", brand="Audi", model="rs 5  coupé", year=2018)))
+
+    def test_andere_kategorie_erlaubt(self):
+        pruefen_und_anwenden(vorschlag(nachher=fahrzeug(category="Rally", brand="Audi", model="RS 5 Coupé", year=2018)))
+
+    def test_sonderedition_erlaubt(self):
+        pruefen_und_anwenden(vorschlag(nachher=fahrzeug(category="Hypercar", brand="Audi", model="RS 5 Coupé Red Bull Ed.", year=2018)))
+
+    def test_neu_mit_vorher_verboten(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "kein „vorher“"):
+            pruefen_und_anwenden(vorschlag(vorher=CITROEN_VORHER))
+
+
+class Aendern(unittest.TestCase):
+    def test_an_gleicher_stelle_rest_byte_gleich(self):
+        nachher = dict(CITROEN_VORHER, model="C3 Racing")
+        neu = pruefen_und_anwenden(vorschlag("aendern", nachher=nachher, vorher=CITROEN_VORHER))
+        alt_spannen = vs.eintraege_mit_spannen(FIXTURE)
+        start, ende, _ = alt_spannen[0]
+        self.assertEqual(neu[:start], FIXTURE[:start])
+        self.assertEqual(neu[start + (len(neu) - len(FIXTURE)) + (ende - start):], FIXTURE[ende:])
+        daten = json.loads(neu)
+        self.assertEqual(daten[0]["model"], "C3 Racing")
+        self.assertEqual(daten[1:], json.loads(FIXTURE)[1:])
+
+    def test_unveraenderte_altfelder_nicht_bemaengelt(self):
+        # "C3 Racing " hat ein Leerzeichen am Ende; wer nur das Jahr korrigiert,
+        # soll dafuer nicht abgelehnt werden.
+        nachher = dict(CITROEN_VORHER, year=2018)
+        pruefen_und_anwenden(vorschlag("aendern", nachher=nachher, vorher=CITROEN_VORHER))
+
+    def test_modell_als_zahl_bleibt_zahl(self):
+        vorher = {"category": "Street Tier 1", "bike": False, "brand": "Abarth", "model": 500,
+                  "year": 2008, "country": "italy", "era": "modern", "top_tier": False}
+        neu = pruefen_und_anwenden(vorschlag("aendern", nachher=dict(vorher, top_tier=True), vorher=vorher))
+        self.assertIn('"model": 500,', neu)
+
+    def test_vorher_nicht_gefunden(self):
+        vorher = dict(CITROEN_VORHER, year=1999)
+        with self.assertRaisesRegex(vs.Abgelehnt, "inzwischen geändert"):
+            pruefen_und_anwenden(vorschlag("aendern", nachher=dict(vorher, year=2000), vorher=vorher))
+
+    def test_vorher_mehrfach(self):
+        doppelt = FIXTURE.replace("\n]\n", ",\n  " + vs.formatiere_eintrag(CITROEN_VORHER) + "\n]\n")
+        nachher = dict(CITROEN_VORHER, year=2018)
+        with self.assertRaisesRegex(vs.Abgelehnt, "mehrfach"):
+            pruefen_und_anwenden(vorschlag("aendern", nachher=nachher, vorher=CITROEN_VORHER), text=doppelt)
+
+    def test_ohne_aenderung(self):
+        with self.assertRaisesRegex(vs.Abgelehnt, "ändert nichts"):
+            pruefen_und_anwenden(vorschlag("aendern", nachher=CITROEN_VORHER, vorher=CITROEN_VORHER))
+
+    def test_aendern_zu_dublette(self):
+        nachher = dict(CITROEN_VORHER, category="Hypercar", brand="Audi", model="RS 5 Coupé", year=2018)
+        with self.assertRaisesRegex(vs.Abgelehnt, "gibt es in der Kategorie"):
+            pruefen_und_anwenden(vorschlag("aendern", nachher=nachher, vorher=CITROEN_VORHER))
+
+
+class EchteDatei(unittest.TestCase):
+    def test_spannen_decken_alle_eintraege(self):
+        spannen = vs.eintraege_mit_spannen(ECHT)
+        self.assertEqual([obj for _, _, obj in spannen], json.loads(ECHT))
+
+    def test_formatierung_wie_original(self):
+        # Ein Eintrag ohne Sonderzeichen sieht nach formatiere_eintrag genauso aus wie im Original.
+        for start, ende, obj in vs.eintraege_mit_spannen(ECHT):
+            original = ECHT[start:ende]
+            if original.isascii() and "\\u" not in original:
+                self.assertEqual(vs.formatiere_eintrag(obj), original)
+
+    def test_neu_auf_echter_datei(self):
+        neu = pruefen_und_anwenden(vorschlag(nachher=fahrzeug(model="Testwagen Ü")), text=ECHT)
+        ende_alt = ECHT.rindex("}") + 1
+        self.assertTrue(neu.startswith(ECHT[:ende_alt]))
+        self.assertEqual(len(json.loads(neu)), len(json.loads(ECHT)) + 1)
+
+
+class Kommandozeile(unittest.TestCase):
+    def lauf(self, v):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            (tmp / "vehicles.json").write_text(FIXTURE, encoding="utf-8")
+            (tmp / "sperre.txt").write_text("# leer\n", encoding="utf-8")
+            (tmp / "v.json").write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+            res = subprocess.run(
+                [sys.executable, str(HIER / "vorschlag.py"),
+                 "--vorschlag", str(tmp / "v.json"), "--vehicles", str(tmp / "vehicles.json"),
+                 "--sperrliste", str(tmp / "sperre.txt"),
+                 "--commit-msg-out", str(tmp / "msg.txt"), "--fehler-out", str(tmp / "fehler.txt")],
+                env=dict(os.environ, VORSCHLAG_SECRET=SECRET), capture_output=True, text=True)
+            dateien = {p.name: p.read_text(encoding="utf-8") for p in tmp.iterdir()}
+            return res.returncode, dateien
+
+    def test_erfolg(self):
+        code, d = self.lauf(vorschlag())
+        self.assertEqual(code, 0)
+        self.assertTrue(d["msg.txt"].startswith("Fahrzeugliste: neu Audi R8 V10 Plus (2016, Hypercar) – von Testfahrer"))
+        self.assertNotEqual(d["vehicles.json"], FIXTURE)
+
+    def test_ablehnung_laesst_datei_unveraendert(self):
+        code, d = self.lauf(vorschlag(signieren=False))
+        self.assertEqual(code, 1)
+        self.assertIn("Signatur", d["fehler.txt"])
+        self.assertEqual(d["vehicles.json"], FIXTURE)
+        self.assertNotIn("msg.txt", d)
+
+    def test_kaputtes_json(self):
+        code, d = self.lauf("kein objekt")
+        self.assertEqual(code, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

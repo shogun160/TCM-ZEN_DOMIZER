@@ -1,3 +1,4 @@
 node_modules/
 .wrangler/
 zendomizer-dev*.html
+__pycache__/

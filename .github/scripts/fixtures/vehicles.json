@@ -1,0 +1,42 @@
+[
+  {
+    "category": "Rally",
+    "bike": false,
+    "brand": "Citro\u00ebn",
+    "model": "C3 Racing ",
+    "year": 2017,
+    "country": "france",
+    "era": "modern",
+    "top_tier": false
+  },
+  {
+    "category": "Street Tier 1",
+    "bike": false,
+    "brand": "Abarth",
+    "model": 500,
+    "year": 2008,
+    "country": "italy",
+    "era": "modern",
+    "top_tier": false
+  },
+  {
+    "category": "Hypercar",
+    "bike": false,
+    "brand": "Audi",
+    "model": "RS 5 Coupé",
+    "year": 2018,
+    "country": "germany",
+    "era": "modern",
+    "top_tier": true
+  },
+  {
+    "category": "Street Tier 2",
+    "bike": true,
+    "brand": "Jeep®",
+    "model": "Wrangler",
+    "year": 1987,
+    "country": "usa",
+    "era": "classic",
+    "top_tier": false
+  }
+]

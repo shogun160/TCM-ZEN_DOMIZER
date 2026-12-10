@@ -20,3 +20,5 @@ jobs:
           node-version: 22
       # Ziehlogik- und Datentests, reines Node ohne Dependencies.
       - run: node tests/run.mjs
+      # Pruef- und Anwende-Skript fuer Fahrzeugvorschlaege (vorschlag.yml).
+      - run: python3 -m unittest discover -s .github/scripts -v
