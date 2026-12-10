@@ -220,6 +220,22 @@ describe("POST /logout und Router", () => {
     expect(res.status).toBe(403);
   });
 
+  it("Formular-POST mit Origin null von derselben Seite: abgemeldet", async () => {
+    const res = await aufruf("/logout", { method: "POST", headers: { Origin: "null", "Sec-Fetch-Site": "same-origin" } });
+    expect(res.status).toBe(303);
+  });
+
+  it("Origin null von fremder Seite: abgelehnt", async () => {
+    for (const site of ["cross-site", "same-site", "none"]) {
+      const res = await aufruf("/logout", { method: "POST", headers: { Origin: "null", "Sec-Fetch-Site": site } });
+      expect(res.status, site).toBe(403);
+    }
+  });
+
+  it("Seiten senden Referrer-Policy same-origin (sonst Origin: null bei Formular-POSTs)", async () => {
+    expect((await aufruf("/")).headers.get("Referrer-Policy")).toBe("same-origin");
+  });
+
   it("lehnt fehlenden Origin-Header ab", async () => {
     expect((await aufruf("/logout", { method: "POST" })).status).toBe(403);
   });
