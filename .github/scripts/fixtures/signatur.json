@@ -1,0 +1,33 @@
+{
+  "_hinweis": "Gemeinsame Fixture: Worker (JS) und Action (Python) muessen dieselbe kanonische Form und Signatur bilden.",
+  "secret": "fixture-secret",
+  "kanonisch": "{\"aktion\":\"aendern\",\"erstellt\":\"2026-12-10T20:15:00Z\",\"hinweis\":\"Zeile 1\\nZeile 2 – Gedankenstrich\",\"kennung\":\"a1b2c3d4e5f60718\",\"nachher\":{\"bike\":false,\"brand\":\"Citroën\",\"category\":\"Rally\",\"country\":\"france\",\"era\":\"modern\",\"model\":\"C3 Racing\",\"top_tier\":false,\"year\":2017},\"von\":\"Fahrer \\\"Ü\\\" \\\\ ®\",\"vorher\":{\"bike\":false,\"brand\":\"Citroën\",\"category\":\"Rally\",\"country\":\"france\",\"era\":\"modern\",\"model\":\"C3 Racing \",\"top_tier\":false,\"year\":2017}}",
+  "vorschlag": {
+    "aktion": "aendern",
+    "vorher": {
+      "category": "Rally",
+      "bike": false,
+      "brand": "Citroën",
+      "model": "C3 Racing ",
+      "year": 2017,
+      "country": "france",
+      "era": "modern",
+      "top_tier": false
+    },
+    "nachher": {
+      "category": "Rally",
+      "bike": false,
+      "brand": "Citroën",
+      "model": "C3 Racing",
+      "year": 2017,
+      "country": "france",
+      "era": "modern",
+      "top_tier": false
+    },
+    "von": "Fahrer \"Ü\" \\ ®",
+    "hinweis": "Zeile 1\nZeile 2 – Gedankenstrich",
+    "erstellt": "2026-12-10T20:15:00Z",
+    "kennung": "a1b2c3d4e5f60718",
+    "signatur": "jbElB3kyzAp2weVp0tTpGKFg_hOor-lXCoFfT3rCzHE"
+  }
+}

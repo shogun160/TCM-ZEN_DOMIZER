@@ -27,6 +27,25 @@ const TEXTE = {
       alle: "alle", ja: "ja", nein: "nein",
       zaehler: "{n} von {m} Fahrzeugen",
       fehler: "Die Fahrzeugliste konnte nicht geladen werden. Bitte die Seite neu laden.",
+      bearbeiten: "Bearbeiten",
+      offen: "Änderung läuft",
+      titel_neu: "Neues Fahrzeug",
+      titel_bearbeiten: "Fahrzeug bearbeiten",
+      wird_gesendet: "Wird gesendet …",
+      fehler_netz: "Keine Verbindung. Bitte erneut versuchen.",
+      pr_ansehen: "Vorschlag ansehen",
+    },
+    neu: "+ Neues Fahrzeug",
+    aktion: "Aktion",
+    form: {
+      hinweis: "Hinweis (optional)",
+      hinweis_platzhalter: "z. B. Quelle, fehlendes Land, Erklärung",
+      senden: "Vorschlag senden",
+      abbrechen: "Abbrechen",
+      schliessen: "Schließen",
+      regeln: "Schreibweise bitte genau wie im Spiel. Dasselbe Auto gibt es nur einmal pro Kategorie – Sondereditionen bekommen ihren eigenen Modellnamen.",
+      erfolg_titel: "Danke!",
+      erfolg_text: "Dein Vorschlag wird automatisch geprüft und ist in der Regel nach 1–2 Minuten übernommen. Im ZENdomizer erscheint er kurz danach. Falls etwas nicht passt, steht der Grund im Vorschlag.",
     },
     suche: "Suche (Marke, Modell)",
     zuruecksetzen: "Filter zurücksetzen",
@@ -67,6 +86,25 @@ const TEXTE = {
       alle: "all", ja: "yes", nein: "no",
       zaehler: "{n} of {m} vehicles",
       fehler: "The vehicle list could not be loaded. Please reload the page.",
+      bearbeiten: "Edit",
+      offen: "Change pending",
+      titel_neu: "New vehicle",
+      titel_bearbeiten: "Edit vehicle",
+      wird_gesendet: "Sending …",
+      fehler_netz: "No connection. Please try again.",
+      pr_ansehen: "View proposal",
+    },
+    neu: "+ New vehicle",
+    aktion: "Action",
+    form: {
+      hinweis: "Note (optional)",
+      hinweis_platzhalter: "e.g. source, missing country, explanation",
+      senden: "Send proposal",
+      abbrechen: "Cancel",
+      schliessen: "Close",
+      regeln: "Please spell everything exactly as in the game. Each car exists only once per category – special editions get their own model name.",
+      erfolg_titel: "Thank you!",
+      erfolg_text: "Your proposal is checked automatically and usually applied within 1–2 minutes. It shows up in ZENdomizer shortly after. If something is wrong, the reason is noted in the proposal.",
     },
     suche: "Search (brand, model)",
     zuruecksetzen: "Reset filters",
@@ -137,6 +175,22 @@ function rahmen(lang, ueberschrift, inhalt, bodyKlasse = "") {
   th[aria-sort=ascending] button::after{content:" ▲"}
   th[aria-sort=descending] button::after{content:" ▼"}
   td.zahl{font-variant-numeric:tabular-nums}
+  td.aktion{white-space:nowrap}
+  .knopf.klein{padding:.2rem .6rem;font-size:.85rem;background:#333}
+  .knopf.klein:hover{background:#444}
+  .werkzeuge{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  dialog{background:#1f1c27;color:#eee;border:1px solid #444;border-radius:.6rem;max-width:34rem;width:calc(100% - 2rem)}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  dialog form{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  dialog label{display:flex;flex-direction:column;font-size:.85rem;color:#aaa;gap:.2rem}
+  dialog label.breit,dialog .breit{grid-column:1/-1}
+  dialog label.haken{flex-direction:row;align-items:center;gap:.4rem;color:#eee}
+  dialog input,dialog select{font-size:1rem;padding:.4rem;border-radius:.3rem;border:1px solid #444;background:#14121a;color:#eee}
+  dialog [aria-invalid=true]{border-color:#ff6b6b;outline:1px solid #ff6b6b}
+  .honig{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  #v-meldung{color:#ffb4a8}
+  .knoepfe{display:flex;gap:.5rem;justify-content:flex-end}
+  .leise-text{color:#aaa;font-size:.85rem;margin:0}
   tbody tr:hover{background:#1f1c27}
   @media (max-width:700px){
     thead{display:none}
@@ -178,7 +232,38 @@ export function listenSeite(lang, sitzung) {
   const auswahl = (id, text) =>
     `<label>${escapeHtml(text)}<select id="f-${id}"></select></label>`;
   const kopfzeile = spalten.map((sp) =>
-    `<th data-spalte="${sp}" aria-sort="none"><button type="button" title="${escapeHtml(s.sortieren_nach)} ${escapeHtml(s.liste.spalten[sp])}">${escapeHtml(s.liste.spalten[sp])}</button></th>`).join("");
+    `<th data-spalte="${sp}" aria-sort="none"><button type="button" title="${escapeHtml(s.sortieren_nach)} ${escapeHtml(s.liste.spalten[sp])}">${escapeHtml(s.liste.spalten[sp])}</button></th>`).join("") +
+    `<th><span class="honig">${escapeHtml(s.aktion)}</span></th>`;
+  const sp = s.liste.spalten;
+  const f = s.form;
+  const dialog = `
+<dialog id="formular" aria-labelledby="v-titel">
+  <h2 id="v-titel"></h2>
+  <form id="v-form" method="dialog" novalidate>
+    <label>${escapeHtml(sp.category)}<select id="v-category" required></select></label>
+    <label>${escapeHtml(sp.year)}<input id="v-year" type="number" inputmode="numeric" min="1900" max="2100" required></label>
+    <label>${escapeHtml(sp.brand)}<input id="v-brand" list="marken" maxlength="40" autocomplete="off" required></label>
+    <label>${escapeHtml(sp.model)}<input id="v-model" maxlength="80" autocomplete="off" required></label>
+    <label>${escapeHtml(sp.country)}<select id="v-country" required></select></label>
+    <label>${escapeHtml(sp.era)}<select id="v-era" required></select></label>
+    <label class="haken"><input id="v-bike" type="checkbox"> ${escapeHtml(sp.bike)}</label>
+    <label class="haken"><input id="v-top_tier" type="checkbox"> ${escapeHtml(sp.top_tier)}</label>
+    <label class="breit">${escapeHtml(f.hinweis)}<input id="v-hinweis" maxlength="300" placeholder="${escapeHtml(f.hinweis_platzhalter)}" autocomplete="off"></label>
+    <div class="honig" aria-hidden="true"><label>Website<input id="v-website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="breit leise-text">${escapeHtml(f.regeln)}</p>
+    <p id="v-meldung" class="breit" role="alert" hidden></p>
+    <div class="breit knoepfe">
+      <button id="v-abbrechen" class="knopf leise" type="button">${escapeHtml(f.abbrechen)}</button>
+      <button id="v-senden" class="knopf" type="submit">${escapeHtml(f.senden)}</button>
+    </div>
+  </form>
+  <div id="v-erfolg" hidden>
+    <p><strong>${escapeHtml(f.erfolg_titel)}</strong> ${escapeHtml(f.erfolg_text)}</p>
+    <p id="v-erfolg-link"></p>
+    <div class="knoepfe"><button id="v-schliessen" class="knopf" type="button">${escapeHtml(f.schliessen)}</button></div>
+  </div>
+  <datalist id="marken"></datalist>
+</dialog>`;
 
   return antwort(200, rahmen(lang, s.titel, `
 <div class="kopf">
@@ -197,10 +282,11 @@ export function listenSeite(lang, sitzung) {
     ${auswahl("top", s.liste.spalten.top_tier)}
     <button id="zuruecksetzen" class="knopf leise" type="button">${escapeHtml(s.zuruecksetzen)}</button>
   </div>
-  <p id="zaehler"></p>
+  <div class="werkzeuge"><p id="zaehler"></p><button id="neu" class="knopf" type="button">${escapeHtml(s.neu)}</button></div>
   <table><thead><tr>${kopfzeile}</tr></thead><tbody id="zeilen"></tbody></table>
   <p id="leer" hidden>${escapeHtml(s.keine_treffer)}</p>
 </div>
+${dialog}
 <script type="application/json" id="texte">${jsonImHtml(s.liste)}</script>
 <script src="/liste.js" defer></script>`, "breit"));
 }

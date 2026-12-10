@@ -8,7 +8,7 @@
  * Modellnamen nichts ausfuehren koennen.
  */
 
-import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte } from "./liste-logik.js";
+import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher } from "./liste-logik.js";
 
 function listeClient(L) {
   const $ = (id) => document.getElementById(id);
@@ -20,7 +20,9 @@ function listeClient(L) {
   let alle = [];
   let laender = {};
   let aeren = {};
+  let offen = new Map(); // Fahrzeug-Objekt -> PR-URL einer laufenden Aenderung
   let zustand = L.zustandAusParams(new URLSearchParams(location.search));
+  let bearbeitet = null; // Fahrzeug im Formular (null = neu)
 
   const anzeige = (spalte, wert) => {
     if (spalte === "country") return laender[wert] || wert;
@@ -36,6 +38,15 @@ function listeClient(L) {
     return o;
   }
 
+  function link(url, text) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = text;
+    return a;
+  }
+
   function fuelleAuswahl() {
     for (const [feld, spalte] of FILTER) {
       const sel = $(`f-${feld}`);
@@ -49,6 +60,12 @@ function listeClient(L) {
       sel.value = zustand[feld];
     }
     $("f-q").value = zustand.q;
+
+    // Formular: feste Listen aus dem Bestand
+    $("v-category").replaceChildren(...L.auswahlwerte(alle, "category", lang, anzeige).map((w) => option(w, w)));
+    $("v-country").replaceChildren(...L.auswahlwerte(alle, "country", lang, anzeige).map((w) => option(w, anzeige("country", w))));
+    $("v-era").replaceChildren(...["modern", "classic"].map((w) => option(w, anzeige("era", w))));
+    $("marken").replaceChildren(...L.auswahlwerte(alle, "brand", lang, anzeige).map((w) => option(w, w)));
   }
 
   function zeichne() {
@@ -62,6 +79,19 @@ function listeClient(L) {
         if (s === "year") td.className = "zahl";
         tr.append(td);
       }
+      const aktion = document.createElement("td");
+      aktion.className = "aktion";
+      if (offen.has(v)) {
+        aktion.append(link(offen.get(v), T.offen));
+      } else {
+        const knopf = document.createElement("button");
+        knopf.type = "button";
+        knopf.className = "knopf klein";
+        knopf.textContent = T.bearbeiten;
+        knopf.addEventListener("click", () => oeffneFormular(v));
+        aktion.append(knopf);
+      }
+      tr.append(aktion);
       return tr;
     });
     $("zeilen").replaceChildren(...zeilen);
@@ -74,6 +104,85 @@ function listeClient(L) {
     }
     history.replaceState(null, "", `?${L.paramsAusZustand(zustand, lang)}`);
   }
+
+  // --- Formular -----------------------------------------------------------------
+
+  function meldung(text, url) {
+    const m = $("v-meldung");
+    m.replaceChildren(document.createTextNode(text));
+    if (url) m.append(" ", link(url, T.pr_ansehen));
+    m.hidden = !text;
+  }
+
+  function oeffneFormular(v) {
+    bearbeitet = v;
+    $("v-titel").textContent = v ? T.titel_bearbeiten : T.titel_neu;
+    $("v-category").value = v ? v.category : $("v-category").options[0]?.value || "";
+    $("v-brand").value = v ? String(v.brand) : "";
+    $("v-model").value = v ? String(v.model) : "";
+    $("v-year").value = v ? String(v.year) : "";
+    $("v-country").value = v ? v.country : "";
+    $("v-era").value = v ? v.era : "modern";
+    $("v-bike").checked = v ? v.bike === true : false;
+    $("v-top_tier").checked = v ? v.top_tier === true : false;
+    $("v-hinweis").value = "";
+    $("v-website").value = "";
+    for (const el of document.querySelectorAll("#v-form [aria-invalid]")) el.removeAttribute("aria-invalid");
+    meldung("");
+    $("v-form").hidden = false;
+    $("v-erfolg").hidden = true;
+    $("v-senden").disabled = false;
+    $("formular").showModal();
+  }
+
+  async function sende(e) {
+    e.preventDefault();
+    const werte = {};
+    for (const f of SPALTEN) {
+      const el = $(`v-${f}`);
+      werte[f] = el.type === "checkbox" ? el.checked : el.value;
+    }
+    const nachher = L.baueNachher(werte, bearbeitet);
+    const anfrage = {
+      aktion: bearbeitet ? "aendern" : "neu",
+      ...(bearbeitet ? { vorher: bearbeitet } : {}),
+      nachher,
+      hinweis: $("v-hinweis").value,
+      website: $("v-website").value,
+    };
+    for (const el of document.querySelectorAll("#v-form [aria-invalid]")) el.removeAttribute("aria-invalid");
+    $("v-senden").disabled = true;
+    meldung(T.wird_gesendet);
+    let antwort;
+    try {
+      const res = await fetch("/api/vorschlag", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(anfrage),
+      });
+      if (res.status === 401) { location.reload(); return; }
+      antwort = await res.json();
+    } catch {
+      antwort = { ok: false, fehler: T.fehler_netz };
+    }
+    $("v-senden").disabled = false;
+    if (antwort.ok) {
+      if (bearbeitet) offen.set(bearbeitet, antwort.pr);
+      $("v-form").hidden = true;
+      $("v-erfolg").hidden = false;
+      $("v-erfolg-link").replaceChildren(link(antwort.pr, T.pr_ansehen));
+      zeichne();
+      return;
+    }
+    if (antwort.feld && $(`v-${antwort.feld}`)) {
+      $(`v-${antwort.feld}`).setAttribute("aria-invalid", "true");
+      $(`v-${antwort.feld}`).focus();
+    }
+    meldung(antwort.fehler || T.fehler_netz, antwort.url);
+  }
+
+  // --- Ereignisse -----------------------------------------------------------------
 
   for (const [feld] of [...FILTER, ["bike"], ["top"]]) {
     $(`f-${feld}`).addEventListener("change", (e) => { zustand[feld] = e.target.value; zeichne(); });
@@ -96,6 +205,11 @@ function listeClient(L) {
       zeichne();
     });
   }
+  $("neu").addEventListener("click", () => oeffneFormular(null));
+  $("v-form").addEventListener("submit", sende);
+  for (const id of ["v-abbrechen", "v-schliessen"]) {
+    $(id).addEventListener("click", () => $("formular").close());
+  }
 
   fetch(`/api/fahrzeuge?lang=${lang}`, { credentials: "same-origin" })
     .then((res) => {
@@ -107,6 +221,7 @@ function listeClient(L) {
       alle = daten.fahrzeuge;
       laender = daten.laender || {};
       aeren = daten.aeren || {};
+      offen = new Map(Object.entries(daten.offen || {}).map(([i, url]) => [alle[Number(i)], url]).filter(([v]) => v));
       fuelleAuswahl();
       $("laden").hidden = true;
       $("liste").hidden = false;
@@ -119,7 +234,7 @@ function listeClient(L) {
 }
 
 export function clientSkript() {
-  const logik = { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte };
+  const logik = { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher };
   const teile = Object.entries(logik).map(([name, fn]) => `${name}: ${fn.toString()}`);
   // Wrangler baut mit esbuild und "keepNames": Dabei landen Aufrufe der
   // Hilfsfunktion __name(fn, "name") in den Funktionsruempfen - und damit per
