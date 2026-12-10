@@ -6,9 +6,14 @@ name: Fahrzeugvorschlag
 # Abgelehnte Vorschlaege werden mit Begruendung geschlossen.
 # Ablauf im Detail: .github/scripts/vorschlag-merge.sh
 
+# Nur das Label-Ereignis (plus "reopened" fuer einen manuellen neuen Anlauf):
+# Der Worker legt den PR an und setzt danach das Label - genau ein Lauf pro
+# Vorschlag. "opened" kaeme vor dem Label (doppelter Lauf), und "synchronize"
+# loest der Force-Push der Action selbst aus: GitHub legte dafuer einen roten
+# Lauf ohne Jobs an (der Branch ist beim Start schon gemerged und geloescht).
 on:
   pull_request:
-    types: [opened, reopened, synchronize, labeled]
+    types: [labeled, reopened]
     branches: [main]
 
 permissions:

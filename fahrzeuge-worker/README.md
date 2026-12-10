@@ -29,8 +29,11 @@ mit automatischem PR sind fertig.
 Grenzen: 20 Vorschläge pro Person und Tag (KV `FAHRZEUGE`), höchstens 50
 gleichzeitig offene Vorschläge, ein offener Vorschlag pro Fahrzeug.
 
-Die Liste zeigt genau das, was der ZENdomizer lädt: `cars/vehicles.json` und
-die Länder-/Ära-Übersetzungen von GitHub Pages (`PAGES_URL`, 5 Minuten Cache).
+Die Liste liest `cars/vehicles.json` direkt von `main` über die GitHub-API
+(ohne Cache): Eine übernommene Änderung ist nach dem Neuladen sofort sichtbar.
+Der ZENdomizer selbst lädt von GitHub Pages – dort erscheint sie wegen des
+Pages-Caches (`max-age=600`) bis zu etwa 10 Minuten später. Die Länder-/Ära-
+Übersetzungen kommen von GitHub Pages (`PAGES_URL`, 5 Minuten Cache).
 
 ## Einmalige Einrichtung
 
@@ -103,7 +106,7 @@ Seite öffnen → *Mit Discord anmelden* → mit einem Account mit Rolle muss
 | `wrangler.toml` | `DISCORD_GUILD_ID` | Crew-Discord |
 | `wrangler.toml` | `DISCORD_ROLE_ID` | Rolle mit Zugang |
 | `wrangler.toml` | `GITHUB_REPO` | Repo mit `cars/vehicles.json` |
-| `wrangler.toml` | `PAGES_URL` | GitHub-Pages-Adresse des ZENdomizers (Quelle der Liste) |
+| `wrangler.toml` | `PAGES_URL` | GitHub-Pages-Adresse des ZENdomizers (Quelle der Übersetzungen) |
 | Secret | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | Discord-App |
 | Secret | `SESSION_SECRET` | signiert das Sitzungs-Cookie |
 | Secret | `VORSCHLAG_SECRET` | Signatur der Vorschläge, Kennung der Einreicher |

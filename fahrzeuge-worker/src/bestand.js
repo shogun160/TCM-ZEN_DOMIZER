@@ -1,19 +1,32 @@
 /**
- * Fahrzeugbestand fuer die Liste: cars/vehicles.json und die Laender-/Aera-
- * Uebersetzungen aus translations/i18n.json, beides von GitHub Pages - also
- * genau das, was der ZENdomizer selbst laedt. Cache 5 Minuten.
+ * Fahrzeugbestand fuer die Liste.
  *
- * Fuer die Pruefung beim Absenden (Schritt 5) reicht das nicht: GitHub Pages
- * haengt nach einem Merge ein paar Minuten hinterher. Dort wird main direkt
- * ueber die API gelesen.
+ * vehicles.json kommt direkt von main ueber die GitHub-API, ohne Cache: Eine
+ * gerade uebernommene Aenderung soll nach dem Neuladen sofort sichtbar sein.
+ * GitHub Pages - die Quelle des ZENdomizers - braucht nach einem Merge etwa
+ * eine Minute zum Bauen und liefert die Datei dann mit 10 Minuten Cache aus
+ * (max-age=600); darauf zu warten, sah fuer Einreicher aus, als sei ihr
+ * Vorschlag nicht uebernommen worden.
+ *
+ * Die Laender-/Aera-Uebersetzungen aendern sich selten und kommen weiter von
+ * GitHub Pages (5 Minuten Cache) - genau die, die der ZENdomizer benutzt.
  */
+
+import { holeBestandMain } from "./github.js";
 
 const CACHE_SEKUNDEN = 300;
 
-async function ladeJson(url) {
-  const res = await fetch(url, { cf: { cacheTtl: CACHE_SEKUNDEN, cacheEverything: true } });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res.json();
+async function ladeUebersetzungen(env) {
+  const url = `${env.PAGES_URL.replace(/\/+$/, "")}/translations/i18n.json`;
+  try {
+    const res = await fetch(url, { cf: { cacheTtl: CACHE_SEKUNDEN, cacheEverything: true } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    // Uebersetzungen sind Komfort - fehlen sie, zeigt die Liste die Rohwerte.
+    console.error("i18n.json nicht ladbar:", err);
+    return {};
+  }
 }
 
 function praefix(woerterbuch, p) {
@@ -25,16 +38,7 @@ function praefix(woerterbuch, p) {
 }
 
 export async function ladeBestand(env, lang) {
-  const basis = env.PAGES_URL.replace(/\/+$/, "");
-  const [fahrzeuge, i18n] = await Promise.all([
-    ladeJson(`${basis}/cars/vehicles.json`),
-    // Uebersetzungen sind Komfort - fehlen sie, zeigt die Liste die Rohwerte.
-    ladeJson(`${basis}/translations/i18n.json`).catch((err) => {
-      console.error("i18n.json nicht ladbar:", err);
-      return {};
-    }),
-  ]);
-  if (!Array.isArray(fahrzeuge)) throw new Error("vehicles.json ist kein Array");
+  const [fahrzeuge, i18n] = await Promise.all([holeBestandMain(env), ladeUebersetzungen(env)]);
   const woerterbuch = i18n[lang] || {};
   return {
     fahrzeuge,

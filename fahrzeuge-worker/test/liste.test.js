@@ -96,7 +96,7 @@ describe("Browser-Skript", () => {
 // --- Worker-Routen ------------------------------------------------------------
 
 const ORIGIN = "https://fahrzeuge.example.dev";
-const testEnv = () => ({ ...env, SESSION_SECRET: "session-secret", VORSCHLAG_SECRET: "vorschlag-secret" });
+const testEnv = () => ({ ...env, SESSION_SECRET: "session-secret", VORSCHLAG_SECRET: "vorschlag-secret", GITHUB_TOKEN: "ghp_test" });
 
 beforeAll(() => {
   fetchMock.activate();
@@ -107,6 +107,17 @@ afterEach(() => fetchMock.assertNoPendingInterceptors());
 function mockSperrliste() {
   fetchMock.get("https://raw.githubusercontent.com")
     .intercept({ path: `/${env.GITHUB_REPO}/main/cars/vorschlaege/sperrliste.txt` }).reply(200, "# leer\n");
+}
+// Bestand kommt von main ueber die GitHub-API (ohne Pages-Cache).
+function mockMain(status, daten) {
+  fetchMock.get("https://api.github.com")
+    .intercept({ path: `/repos/${env.GITHUB_REPO}/contents/cars/vehicles.json?ref=main` })
+    .reply(status, typeof daten === "string" ? daten : JSON.stringify(daten));
+}
+function mockOffen(prs = []) {
+  fetchMock.get("https://api.github.com")
+    .intercept({ path: (p) => p.startsWith(`/repos/${env.GITHUB_REPO}/pulls?`) && p.includes("state=open") })
+    .reply(200, prs);
 }
 function mockPages(pfad, status, daten) {
   const basis = new URL(env.PAGES_URL);
@@ -131,7 +142,7 @@ describe("GET /api/fahrzeuge", () => {
 
   it("mit Sitzung: Bestand und Uebersetzungen der Sprache", async () => {
     mockSperrliste();
-    mockPages("/cars/vehicles.json", 200, F);
+    mockMain(200, F); mockOffen();
     mockPages("/translations/i18n.json", 200, { de: { country_usa: "USA", era_classic: "Klassisch", anderes: "x" }, en: { country_usa: "USA (en)" } });
     const res = await aufruf("/api/fahrzeuge?lang=de", await mitSitzung());
     expect(res.status).toBe(200);
@@ -140,11 +151,22 @@ describe("GET /api/fahrzeuge", () => {
     expect(daten.fahrzeuge).toHaveLength(6);
     expect(daten.laender).toEqual({ usa: "USA" });
     expect(daten.aeren).toEqual({ classic: "Klassisch" });
+    expect(daten.offen).toEqual({});
+  });
+
+  it("markiert Fahrzeuge mit offenem Aenderungsvorschlag", async () => {
+    const { aenderungsHash } = await import("../src/vorschlag.js");
+    mockSperrliste();
+    mockMain(200, F);
+    mockOffen([{ head: { ref: `vorschlag/${await aenderungsHash(F[2])}` }, labels: [{ name: "vorschlag" }], html_url: "https://github.com/x/pull/1" }]);
+    mockPages("/translations/i18n.json", 200, {});
+    const daten = await (await aufruf("/api/fahrzeuge", await mitSitzung())).json();
+    expect(daten.offen).toEqual({ 2: "https://github.com/x/pull/1" });
   });
 
   it("Uebersetzungen fehlen: Liste kommt trotzdem", async () => {
     mockSperrliste();
-    mockPages("/cars/vehicles.json", 200, F);
+    mockMain(200, F); mockOffen();
     mockPages("/translations/i18n.json", 404, "weg");
     const daten = await (await aufruf("/api/fahrzeuge", await mitSitzung())).json();
     expect(daten.fahrzeuge).toHaveLength(6);
@@ -153,7 +175,7 @@ describe("GET /api/fahrzeuge", () => {
 
   it("Bestand nicht ladbar: 502 ohne Details", async () => {
     mockSperrliste();
-    mockPages("/cars/vehicles.json", 500, "kaputt");
+    mockMain(500, "kaputt");
     mockPages("/translations/i18n.json", 200, {});
     const res = await aufruf("/api/fahrzeuge", await mitSitzung());
     expect(res.status).toBe(502);

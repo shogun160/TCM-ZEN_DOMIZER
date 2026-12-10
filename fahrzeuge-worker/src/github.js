@@ -47,6 +47,15 @@ export async function holeMain(env) {
   return { sha, bestand };
 }
 
+/** vehicles.json auf main fuer die Liste - ein Aufruf, ohne Cache. */
+export async function holeBestandMain(env) {
+  const res = await gh(env, "GET", "/contents/cars/vehicles.json?ref=main", null, "application/vnd.github.raw+json");
+  if (!res.ok) throw new Error(`vehicles.json auf main: HTTP ${res.status}`);
+  const bestand = JSON.parse(await res.text());
+  if (!Array.isArray(bestand)) throw new Error("vehicles.json ist kein Array");
+  return bestand;
+}
+
 /** Offene Vorschlags-PRs: Map hash -> PR-URL. */
 export async function offeneVorschlaege(env) {
   const prs = await ghJson(env, "GET", "/pulls?state=open&per_page=100&base=main");
