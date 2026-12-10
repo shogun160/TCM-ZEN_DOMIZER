@@ -10,9 +10,24 @@ GitHub Action `.github/workflows/vorschlag.yml` prüft ihn und merged ihn
 automatisch. Löschen gibt es auf der Seite nicht – das und die Sperrliste
 pflegt der Repo-Besitzer direkt in GitHub.
 
-**Stand:** Login, Sitzung, Zugangsprüfung, Sperrliste und die Fahrzeugliste
-(nur lesen: Suche, Filter, Sortierung, Ansicht per Link teilbar) sind fertig.
-Formular und PR-Erzeugung folgen.
+**Stand:** Login, Sitzung, Zugangsprüfung, Sperrliste, Fahrzeugliste (Suche,
+Filter, Sortierung, Ansicht per Link teilbar) sowie Hinzufügen und Bearbeiten
+mit automatischem PR sind fertig.
+
+### Ablauf eines Vorschlags
+
+1. Person klickt *Neues Fahrzeug* oder *Bearbeiten*, füllt das Formular aus.
+2. Der Worker prüft sofort (gleiche Regeln wie die Action) und meldet Fehler
+   direkt am Feld: feste Listen für Kategorie/Land/Ära, keine Dubletten
+   (Kategorie + Marke + Modell + Jahr), Marke nicht in anderer Schreibweise.
+3. Der Worker legt Branch `vorschlag/<hash>`, die signierte Datei
+   `cars/vorschlaege/<hash>.json` und einen PR mit Label `vorschlag` an.
+4. Die Action prüft erneut, trägt das Fahrzeug ein und merged – meist nach
+   1–2 Minuten. Beim Bearbeiten ändert sie nur die Zeilen der geänderten
+   Felder; Schreibweisen bleiben byte-genau erhalten.
+
+Grenzen: 20 Vorschläge pro Person und Tag (KV `FAHRZEUGE`), höchstens 50
+gleichzeitig offene Vorschläge, ein offener Vorschlag pro Fahrzeug.
 
 Die Liste zeigt genau das, was der ZENdomizer lädt: `cars/vehicles.json` und
 die Länder-/Ära-Übersetzungen von GitHub Pages (`PAGES_URL`, 5 Minuten Cache).
@@ -45,7 +60,20 @@ npx wrangler secret put DISCORD_CLIENT_ID       # aus Schritt 1
 npx wrangler secret put DISCORD_CLIENT_SECRET   # aus Schritt 1
 npx wrangler secret put SESSION_SECRET          # neuer Zufallswert: openssl rand -base64 32
 npx wrangler secret put VORSCHLAG_SECRET        # GLEICHER Wert wie das GitHub-Actions-Secret
+npx wrangler secret put GITHUB_TOKEN            # Fine-grained PAT, siehe unten
 ```
+
+**GITHUB_TOKEN:** https://github.com/settings/personal-access-tokens/new
+- Repository access: *Only select repositories* → `TCM-ZEN_DOMIZER`
+- Permissions: *Contents* Read and write, *Pull requests* Read and write
+- Laufzeit max. 1 Jahr – Ablaufdatum im Kalender notieren. Ist das Token
+  abgelaufen, schlagen alle Vorschläge mit „später erneut versuchen“ fehl.
+- Das Token gehört dem Repo-Besitzer; nur PRs dieses Accounts merged die
+  Action automatisch.
+
+**KV-Namespace** `FAHRZEUGE` (Rate-Limit) ist in `wrangler.toml` eingetragen.
+Neu anlegen nur bei einem anderen Cloudflare-Account:
+`npx wrangler kv namespace create FAHRZEUGE`, ID in `wrangler.toml` ersetzen.
 
 `VORSCHLAG_SECRET` muss exakt dem Repository-Secret in GitHub entsprechen:
 Damit signiert der Worker die Vorschläge, und die Action prüft die Signatur.
@@ -79,6 +107,8 @@ Seite öffnen → *Mit Discord anmelden* → mit einem Account mit Rolle muss
 | Secret | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | Discord-App |
 | Secret | `SESSION_SECRET` | signiert das Sitzungs-Cookie |
 | Secret | `VORSCHLAG_SECRET` | Signatur der Vorschläge, Kennung der Einreicher |
+| Secret | `GITHUB_TOKEN` | legt Vorschlags-PRs an |
+| `wrangler.toml` | KV `FAHRZEUGE` | Rate-Limit-Zähler |
 
 ## Sperrliste
 

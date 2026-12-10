@@ -110,6 +110,30 @@ def formatiere_eintrag(fahrzeug):
     return "{\n" + ",\n".join(zeilen) + "\n" + EINRUECKUNG_EINTRAG + "}"
 
 
+FELD_ZEILE_RE = re.compile(r'^(\s*)"([a-z_]+)": (.*?)(,?)$')
+
+
+def nur_geaenderte_zeilen(original, vorher, nachher):
+    """Ersetzt im Originaltext eines Eintrags nur die Zeilen der geaenderten
+    Felder. Unveraenderte Felder behalten ihre Schreibweise byte-genau, auch
+    \\uXXXX-Escapes ("Citro\\u00ebn" bleibt so, wenn nur das Jahr korrigiert
+    wird). Hat der Eintrag nicht die erwartete Form (ein Feld pro Zeile), wird
+    er komplett neu formatiert."""
+    zeilen = original.split("\n")
+    gefunden = set()
+    for i, zeile in enumerate(zeilen):
+        m = FELD_ZEILE_RE.match(zeile)
+        if not m or m.group(2) not in FELDER:
+            continue
+        feld = m.group(2)
+        gefunden.add(feld)
+        if vorher[feld] != nachher[feld]:
+            zeilen[i] = f'{m.group(1)}"{feld}": {json.dumps(nachher[feld], ensure_ascii=False)}{m.group(4)}'
+    if gefunden != set(FELDER):
+        return formatiere_eintrag(nachher)
+    return "\n".join(zeilen)
+
+
 def normal(wert):
     return re.sub(r"\s+", " ", str(wert).strip()).lower()
 
@@ -242,12 +266,12 @@ def anwenden(text, vorschlag):
             f"{nachher['category']} schon. Sondereditionen bitte mit eigenem Modellnamen eintragen."
         )
 
-    eintrag = formatiere_eintrag(nachher)
     if index is None:
         ende_letzter = spannen[-1][1]
-        neu = text[:ende_letzter] + ",\n" + EINRUECKUNG_EINTRAG + eintrag + text[ende_letzter:]
+        neu = text[:ende_letzter] + ",\n" + EINRUECKUNG_EINTRAG + formatiere_eintrag(nachher) + text[ende_letzter:]
     else:
-        start, ende, _ = spannen[index]
+        start, ende, vorher = spannen[index]
+        eintrag = nur_geaenderte_zeilen(text[start:ende], vorher, nachher)
         neu = text[:start] + eintrag + text[ende:]
 
     # Kontrolle: genau ein Eintrag anders, Rest unveraendert, Anzahl sinkt nie.

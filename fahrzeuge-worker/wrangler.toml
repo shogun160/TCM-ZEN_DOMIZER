@@ -2,6 +2,11 @@ name = "zendomizer-fahrzeuge"
 main = "worker.js"
 compatibility_date = "2026-08-01"
 
+# Rate-Limit fuer Vorschlaege (Zaehler je Discord-Account und Tag)
+kv_namespaces = [
+  { binding = "FAHRZEUGE", id = "63491e28a6b84012891bd8ed682bd0e2" }
+]
+
 # Oeffentliche Konfiguration - keine Geheimnisse.
 [vars]
 DISCORD_GUILD_ID = "1078743953089757306"   # Crew-Discord
@@ -14,3 +19,4 @@ PAGES_URL        = "https://shogun160.github.io/TCM-ZEN_DOMIZER"  # Quelle fuer 
 #   DISCORD_CLIENT_SECRET   Discord-App, OAuth2
 #   SESSION_SECRET          32 Zufallsbytes, signiert das Sitzungs-Cookie
 #   VORSCHLAG_SECRET        derselbe Wert wie das GitHub-Actions-Secret
+#   GITHUB_TOKEN            fine-grained PAT, nur dieses Repo, Contents + Pull requests read/write

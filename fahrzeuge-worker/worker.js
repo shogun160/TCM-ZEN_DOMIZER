@@ -9,7 +9,8 @@
  * Routen:
  *   GET  /               ohne Sitzung: Anmeldeseite; mit Sitzung: Fahrzeugliste
  *   GET  /liste.js       Browser-Skript der Liste (oeffentlich, keine Daten)
- *   GET  /api/fahrzeuge  Bestand + Uebersetzungen (nur mit Sitzung)
+ *   GET  /api/fahrzeuge  Bestand + Uebersetzungen + offene Aenderungen (nur mit Sitzung)
+ *   POST /api/vorschlag  Fahrzeug hinzufuegen/aendern -> PR (nur mit Sitzung)
  *   GET  /login          Weiterleitung zu Discord
  *   GET  /callback       Rueckkehr von Discord, Zugangspruefung, Sitzung
  *   POST /logout         Sitzung beenden
@@ -21,6 +22,9 @@ import { handleLogin, handleCallback, handleLogout, aktuelleSitzung, gleicherUrs
 import { anmeldeSeite, listenSeite, fehlerSeite, spracheAus } from "./src/seiten.js";
 import { ladeBestand } from "./src/bestand.js";
 import { clientSkript } from "./src/client.js";
+import { handleVorschlag } from "./src/einreichen.js";
+import { offeneVorschlaege } from "./src/github.js";
+import { aenderungsHash } from "./src/vorschlag.js";
 
 const SKRIPT = clientSkript();
 
@@ -29,6 +33,26 @@ function json(daten, status = 200) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
   });
+}
+
+/**
+ * Fuer welche Fahrzeuge (Index im Bestand) laeuft schon eine Aenderung?
+ * Komfort fuer die Anzeige - scheitert GitHub, kommt die Liste ohne Markierung.
+ */
+async function offeneAenderungen(env, fahrzeuge) {
+  try {
+    const offen = await offeneVorschlaege(env);
+    if (offen.size === 0) return {};
+    const aus = {};
+    await Promise.all(fahrzeuge.map(async (v, i) => {
+      const url = offen.get(await aenderungsHash(v));
+      if (url) aus[i] = url;
+    }));
+    return aus;
+  } catch (err) {
+    console.error("Offene Vorschlaege nicht lesbar:", err);
+    return {};
+  }
 }
 
 export default {
@@ -49,12 +73,16 @@ export default {
       case "GET /api/fahrzeuge": {
         if (!(await aktuelleSitzung(request, env))) return json({ fehler: "nicht angemeldet" }, 401);
         try {
-          return json(await ladeBestand(env, lang));
+          const daten = await ladeBestand(env, lang);
+          daten.offen = await offeneAenderungen(env, daten.fahrzeuge);
+          return json(daten);
         } catch (err) {
           console.error("Bestand nicht ladbar:", err);
           return json({ fehler: "Bestand nicht ladbar" }, 502);
         }
       }
+      case "POST /api/vorschlag":
+        return handleVorschlag(request, env);
       case "GET /login":
         return handleLogin(request, env);
       case "GET /callback":

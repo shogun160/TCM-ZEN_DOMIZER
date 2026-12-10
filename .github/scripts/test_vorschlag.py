@@ -74,6 +74,14 @@ class Signatur(unittest.TestCase):
         v = {"b": {"z": 1, "a": "é"}, "a": True, "signatur": "x"}
         self.assertEqual(vs.kanonisch(v), '{"a":true,"b":{"a":"é","z":1}}')
 
+    def test_gemeinsame_fixture_mit_worker(self):
+        # fixtures/signatur.json prueft auch der Worker (fahrzeuge-worker/test/
+        # vorschlag.test.js). Weichen beide Seiten ab, lehnt die Action jeden
+        # Vorschlag mit "Signatur ungueltig" ab.
+        fx = json.loads((HIER / "fixtures" / "signatur.json").read_text(encoding="utf-8"))
+        self.assertEqual(vs.kanonisch(fx["vorschlag"]), fx["kanonisch"])
+        vs.pruefe_signatur(fx["vorschlag"], fx["secret"])
+
     def test_ohne_secret_harter_fehler(self):
         with self.assertRaises(RuntimeError):
             vs.pruefe_signatur(vorschlag(), "")
@@ -181,6 +189,19 @@ class Aendern(unittest.TestCase):
         daten = json.loads(neu)
         self.assertEqual(daten[0]["model"], "C3 Racing")
         self.assertEqual(daten[1:], json.loads(FIXTURE)[1:])
+
+    def test_unveraenderte_felder_behalten_schreibweise(self):
+        # Nur das Jahr aendert sich - die escapte Marke bleibt byte-genau,
+        # der Diff ist genau eine Zeile.
+        neu = pruefen_und_anwenden(vorschlag("aendern", nachher=dict(CITROEN_VORHER, year=2018), vorher=CITROEN_VORHER))
+        self.assertIn('"brand": "Citro\\u00ebn"', neu)
+        geaendert = [(a, b) for a, b in zip(FIXTURE.split("\n"), neu.split("\n")) if a != b]
+        self.assertEqual(geaendert, [('    "year": 2017,', '    "year": 2018,')])
+
+    def test_letztes_feld_ohne_komma(self):
+        neu = pruefen_und_anwenden(vorschlag("aendern", nachher=dict(CITROEN_VORHER, top_tier=True), vorher=CITROEN_VORHER))
+        self.assertIn('    "top_tier": true\n  },', neu)
+        json.loads(neu)
 
     def test_unveraenderte_altfelder_nicht_bemaengelt(self):
         # "C3 Racing " hat ein Leerzeichen am Ende; wer nur das Jahr korrigiert,

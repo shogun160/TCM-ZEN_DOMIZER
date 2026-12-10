@@ -83,3 +83,28 @@ export function auswahlwerte(fahrzeuge, spalte, lang, anzeige) {
   return [...new Set(fahrzeuge.map((v) => v[spalte]))]
     .sort((a, b) => coll.compare(String(zeige(spalte, a)), String(zeige(spalte, b))));
 }
+
+/**
+ * Baut aus den Formularwerten (Text/Checkbox) das Fahrzeug fuer den Vorschlag.
+ * Unveraenderte Felder bleiben exakt wie im Bestand - auch Altlasten wie ein
+ * Leerzeichen am Ende oder ein Modellname als Zahl -, damit eine Korrektur des
+ * Jahres nicht an einer fremden Schreibweise scheitert. Geaenderte Texte werden
+ * getrimmt und Unicode-normalisiert.
+ */
+export function baueNachher(werte, vorher) {
+  const FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"];
+  const aus = {};
+  for (const f of FELDER) {
+    if (f === "bike" || f === "top_tier") {
+      aus[f] = werte[f] === true;
+    } else if (vorher && String(werte[f]) === String(vorher[f])) {
+      aus[f] = vorher[f];
+    } else if (f === "year") {
+      const t = String(werte.year).trim();
+      aus[f] = /^\d{1,4}$/.test(t) ? Number(t) : t;
+    } else {
+      aus[f] = String(werte[f]).trim().replace(/\s+/g, " ").normalize("NFC");
+    }
+  }
+  return aus;
+}
