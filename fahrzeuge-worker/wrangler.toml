@@ -1,0 +1,15 @@
+name = "zendomizer-fahrzeuge"
+main = "worker.js"
+compatibility_date = "2026-08-01"
+
+# Oeffentliche Konfiguration - keine Geheimnisse.
+[vars]
+DISCORD_GUILD_ID = "1078743953089757306"   # Crew-Discord
+DISCORD_ROLE_ID  = "1332373720177578028"   # Rolle, die Zugang gibt
+GITHUB_REPO      = "shogun160/TCM-ZEN_DOMIZER"
+
+# Secrets NICHT hier eintragen - per `npx wrangler secret put <NAME>` setzen:
+#   DISCORD_CLIENT_ID       Discord-App, OAuth2
+#   DISCORD_CLIENT_SECRET   Discord-App, OAuth2
+#   SESSION_SECRET          32 Zufallsbytes, signiert das Sitzungs-Cookie
+#   VORSCHLAG_SECRET        derselbe Wert wie das GitHub-Actions-Secret

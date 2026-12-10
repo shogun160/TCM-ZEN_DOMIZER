@@ -2,3 +2,4 @@ node_modules/
 .wrangler/
 zendomizer-dev*.html
 __pycache__/
+.dev.vars
