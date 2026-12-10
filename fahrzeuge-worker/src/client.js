@@ -6,16 +6,20 @@
  * nur das Zusammenspiel mit der Seite. Daten werden ausschliesslich per
  * textContent/createElement eingesetzt - nie als HTML -, damit Marken- und
  * Modellnamen nichts ausfuehren koennen.
+ *
+ * Aufbau der Seite (src/seiten.js): Kategorie-Kacheln, aufklappbare weitere
+ * Filter, Sortier-Segmente, Fahrzeugkarten, Formular-Dialog.
  */
 
-import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher } from "./liste-logik.js";
+import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher, aeraVorschlag } from "./liste-logik.js";
 
 function listeClient(L) {
   const $ = (id) => document.getElementById(id);
   const lang = document.documentElement.lang;
   const T = JSON.parse($("texte").textContent);
-  const SPALTEN = ["category", "brand", "model", "year", "country", "era", "bike", "top_tier"];
-  const FILTER = [["kat", "category"], ["marke", "brand"], ["land", "country"], ["aera", "era"]];
+  const K = T.kategorien || {};
+  const FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"];
+  const FILTER = [["marke", "brand"], ["land", "country"], ["aera", "era"]];
 
   let alle = [];
   let laender = {};
@@ -23,6 +27,7 @@ function listeClient(L) {
   let offen = new Map(); // Fahrzeug-Objekt -> PR-URL einer laufenden Aenderung
   let zustand = L.zustandAusParams(new URLSearchParams(location.search));
   let bearbeitet = null; // Fahrzeug im Formular (null = neu)
+  let aeraVonHand = false; // Aera im Formular selbst gewaehlt -> kein Vorschlag mehr
 
   const anzeige = (spalte, wert) => {
     if (spalte === "country") return laender[wert] || wert;
@@ -30,22 +35,40 @@ function listeClient(L) {
     if (spalte === "bike" || spalte === "top_tier") return wert ? T.ja : T.nein;
     return String(wert);
   };
+  const kat = (name) => K[name] || { akzent: "#ffffff", logo: null, kurz: "?" };
 
+  function el(tag, klasse, text) {
+    const e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
   function option(wert, text) {
-    const o = document.createElement("option");
+    const o = el("option", "", text);
     o.value = wert;
-    o.textContent = text;
     return o;
   }
-
   function link(url, text) {
-    const a = document.createElement("a");
+    const a = el("a", "", text);
     a.href = url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.textContent = text;
     return a;
   }
+  function logo(name) {
+    const k = kat(name);
+    if (k.logo) {
+      const img = el("img", "logo");
+      img.src = `/logos/${k.logo}.png`;
+      img.alt = "";
+      img.width = 58;
+      img.height = 58;
+      return img;
+    }
+    return el("span", "logo ersatz", k.kurz || "?");
+  }
+
+  // --- Auswahl und Kacheln ------------------------------------------------------
 
   function fuelleAuswahl() {
     for (const [feld, spalte] of FILTER) {
@@ -59,7 +82,9 @@ function listeClient(L) {
       sel.replaceChildren(option("", T.alle), option("ja", T.ja), option("nein", T.nein));
       sel.value = zustand[feld];
     }
+    if (zustand.kat && !alle.some((v) => v.category === zustand.kat)) zustand.kat = "";
     $("f-q").value = zustand.q;
+    $("mehr").open = ["marke", "land", "aera", "bike", "top"].some((f) => zustand[f]);
 
     // Formular: feste Listen aus dem Bestand
     $("v-category").replaceChildren(...L.auswahlwerte(alle, "category", lang, anzeige).map((w) => option(w, w)));
@@ -68,44 +93,74 @@ function listeClient(L) {
     $("marken").replaceChildren(...L.auswahlwerte(alle, "brand", lang, anzeige).map((w) => option(w, w)));
   }
 
+  function zeichneKacheln() {
+    const anzahl = {};
+    for (const v of alle) anzahl[v.category] = (anzahl[v.category] || 0) + 1;
+    const kachel = (wert, inhalt, titel, n, farbe) => {
+      const b = el("button", "kachel");
+      b.type = "button";
+      b.style.setProperty("--c", farbe);
+      b.setAttribute("aria-pressed", String(zustand.kat === wert));
+      b.append(inhalt, el("span", "", titel));
+      if (n !== undefined) b.append(el("small", "", String(n)));
+      b.addEventListener("click", () => {
+        zustand.kat = wert;
+        zeichne();
+      });
+      return b;
+    };
+    $("kacheln").replaceChildren(
+      kachel("", el("span", "logo alle", T.alle_kategorien.toUpperCase()), T.alle_kategorien, undefined, "#00e5ff"),
+      ...L.auswahlwerte(alle, "category", lang, anzeige).map((k) => kachel(k, logo(k), k, anzahl[k], kat(k).akzent))
+    );
+  }
+
+  // --- Karten -----------------------------------------------------------------------
+
+  function karte(v) {
+    const k = kat(v.category);
+    const art = el("article", "karte");
+    art.style.setProperty("--c", k.akzent);
+
+    const kopf = el("div", "karte-kopf");
+    const titel = el("div");
+    titel.append(el("p", "marke", String(v.brand)), el("h3", "modell", String(v.model)));
+    kopf.append(logo(v.category), titel);
+
+    const tags = el("ul", "tags");
+    tags.append(el("li", "jahr", String(v.year)), el("li", "kat", v.category), el("li", "", anzeige("country", v.country)), el("li", "", anzeige("era", v.era)));
+    if (v.bike) tags.append(el("li", "", T.spalten.bike));
+    if (v.top_tier) tags.append(el("li", "top", T.top));
+
+    const fuss = el("div", "karte-fuss");
+    if (offen.has(v)) {
+      fuss.append(link(offen.get(v), T.offen));
+    } else {
+      const knopf = el("button", "", `✎ ${T.bearbeiten}`);
+      knopf.type = "button";
+      knopf.setAttribute("aria-label", `${T.bearbeiten}: ${v.brand} ${v.model} (${v.year}, ${v.category})`);
+      knopf.addEventListener("click", () => oeffneFormular(v));
+      fuss.append(knopf);
+    }
+    art.append(kopf, tags, fuss);
+    return art;
+  }
+
   function zeichne() {
     const treffer = L.sortieren(L.filtern(alle, zustand), zustand.sort, zustand.dir, lang, anzeige);
-    const zeilen = treffer.map((v) => {
-      const tr = document.createElement("tr");
-      for (const s of SPALTEN) {
-        const td = document.createElement("td");
-        td.textContent = anzeige(s, v[s]);
-        td.dataset.label = T.spalten[s];
-        if (s === "year") td.className = "zahl";
-        tr.append(td);
-      }
-      const aktion = document.createElement("td");
-      aktion.className = "aktion";
-      if (offen.has(v)) {
-        aktion.append(link(offen.get(v), T.offen));
-      } else {
-        const knopf = document.createElement("button");
-        knopf.type = "button";
-        knopf.className = "knopf klein";
-        knopf.textContent = T.bearbeiten;
-        knopf.addEventListener("click", () => oeffneFormular(v));
-        aktion.append(knopf);
-      }
-      tr.append(aktion);
-      return tr;
-    });
-    $("zeilen").replaceChildren(...zeilen);
+    $("karten").replaceChildren(...treffer.map(karte));
     $("leer").hidden = treffer.length > 0;
     $("zaehler").textContent = T.zaehler.replace("{n}", treffer.length).replace("{m}", alle.length);
-
-    for (const th of document.querySelectorAll("th[data-spalte]")) {
-      const aktiv = th.dataset.spalte === zustand.sort;
-      th.setAttribute("aria-sort", aktiv ? (zustand.dir === "asc" ? "ascending" : "descending") : "none");
+    zeichneKacheln();
+    for (const b of document.querySelectorAll(".segment [data-sort]")) {
+      const aktiv = b.dataset.sort === zustand.sort;
+      b.setAttribute("aria-pressed", String(aktiv));
+      b.querySelector(".pfeil").textContent = aktiv ? (zustand.dir === "asc" ? " ↑" : " ↓") : "";
     }
     history.replaceState(null, "", `?${L.paramsAusZustand(zustand, lang)}`);
   }
 
-  // --- Formular -----------------------------------------------------------------
+  // --- Formular ---------------------------------------------------------------------
 
   function meldung(text, url) {
     const m = $("v-meldung");
@@ -114,20 +169,29 @@ function listeClient(L) {
     m.hidden = !text;
   }
 
+  function schlageAeraVor() {
+    if (bearbeitet || aeraVonHand) return;
+    const vorschlag = L.aeraVorschlag($("v-year").value);
+    if (vorschlag) $("v-era").value = vorschlag;
+    $("v-era-vorschlag").hidden = !vorschlag;
+  }
+
   function oeffneFormular(v) {
     bearbeitet = v;
+    aeraVonHand = false;
     $("v-titel").textContent = v ? T.titel_bearbeiten : T.titel_neu;
-    $("v-category").value = v ? v.category : $("v-category").options[0]?.value || "";
+    $("v-category").value = v ? v.category : (zustand.kat || $("v-category").options[0]?.value || "");
     $("v-brand").value = v ? String(v.brand) : "";
     $("v-model").value = v ? String(v.model) : "";
     $("v-year").value = v ? String(v.year) : "";
     $("v-country").value = v ? v.country : "";
     $("v-era").value = v ? v.era : "modern";
+    $("v-era-vorschlag").hidden = true;
     $("v-bike").checked = v ? v.bike === true : false;
     $("v-top_tier").checked = v ? v.top_tier === true : false;
     $("v-hinweis").value = "";
     $("v-website").value = "";
-    for (const el of document.querySelectorAll("#v-form [aria-invalid]")) el.removeAttribute("aria-invalid");
+    for (const e of document.querySelectorAll("#v-form [aria-invalid]")) e.removeAttribute("aria-invalid");
     meldung("");
     $("v-form").hidden = false;
     $("v-erfolg").hidden = true;
@@ -135,22 +199,21 @@ function listeClient(L) {
     $("formular").showModal();
   }
 
-  async function sende(e) {
-    e.preventDefault();
+  async function sende(ev) {
+    ev.preventDefault();
     const werte = {};
-    for (const f of SPALTEN) {
-      const el = $(`v-${f}`);
-      werte[f] = el.type === "checkbox" ? el.checked : el.value;
+    for (const f of FELDER) {
+      const e = $(`v-${f}`);
+      werte[f] = e.type === "checkbox" ? e.checked : e.value;
     }
-    const nachher = L.baueNachher(werte, bearbeitet);
     const anfrage = {
       aktion: bearbeitet ? "aendern" : "neu",
       ...(bearbeitet ? { vorher: bearbeitet } : {}),
-      nachher,
+      nachher: L.baueNachher(werte, bearbeitet),
       hinweis: $("v-hinweis").value,
       website: $("v-website").value,
     };
-    for (const el of document.querySelectorAll("#v-form [aria-invalid]")) el.removeAttribute("aria-invalid");
+    for (const e of document.querySelectorAll("#v-form [aria-invalid]")) e.removeAttribute("aria-invalid");
     $("v-senden").disabled = true;
     meldung(T.wird_gesendet);
     let antwort;
@@ -175,14 +238,15 @@ function listeClient(L) {
       zeichne();
       return;
     }
-    if (antwort.feld && $(`v-${antwort.feld}`)) {
-      $(`v-${antwort.feld}`).setAttribute("aria-invalid", "true");
-      $(`v-${antwort.feld}`).focus();
+    const feld = antwort.feld && $(`v-${antwort.feld}`);
+    if (feld) {
+      feld.setAttribute("aria-invalid", "true");
+      feld.focus();
     }
     meldung(antwort.fehler || T.fehler_netz, antwort.url);
   }
 
-  // --- Ereignisse -----------------------------------------------------------------
+  // --- Ereignisse ---------------------------------------------------------------------
 
   for (const [feld] of [...FILTER, ["bike"], ["top"]]) {
     $(`f-${feld}`).addEventListener("change", (e) => { zustand[feld] = e.target.value; zeichne(); });
@@ -197,15 +261,19 @@ function listeClient(L) {
     fuelleAuswahl();
     zeichne();
   });
-  for (const knopf of document.querySelectorAll("th[data-spalte] button")) {
-    knopf.addEventListener("click", () => {
-      const s = knopf.parentElement.dataset.spalte;
-      zustand.dir = zustand.sort === s && zustand.dir === "asc" ? "desc" : "asc";
-      zustand.sort = s;
+  for (const b of document.querySelectorAll(".segment [data-sort]")) {
+    b.addEventListener("click", () => {
+      zustand.dir = zustand.sort === b.dataset.sort && zustand.dir === "asc" ? "desc" : "asc";
+      zustand.sort = b.dataset.sort;
       zeichne();
     });
   }
   $("neu").addEventListener("click", () => oeffneFormular(null));
+  $("v-year").addEventListener("input", schlageAeraVor);
+  $("v-era").addEventListener("change", () => {
+    aeraVonHand = true;
+    $("v-era-vorschlag").hidden = true;
+  });
   $("v-form").addEventListener("submit", sende);
   for (const id of ["v-abbrechen", "v-schliessen"]) {
     $(id).addEventListener("click", () => $("formular").close());
@@ -234,7 +302,7 @@ function listeClient(L) {
 }
 
 export function clientSkript() {
-  const logik = { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher };
+  const logik = { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher, aeraVorschlag };
   const teile = Object.entries(logik).map(([name, fn]) => `${name}: ${fn.toString()}`);
   // Wrangler baut mit esbuild und "keepNames": Dabei landen Aufrufe der
   // Hilfsfunktion __name(fn, "name") in den Funktionsruempfen - und damit per

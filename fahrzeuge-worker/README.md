@@ -35,6 +35,27 @@ Der ZENdomizer selbst lädt von GitHub Pages – dort erscheint sie wegen des
 Pages-Caches (`max-age=600`) bis zu etwa 10 Minuten später. Die Länder-/Ära-
 Übersetzungen kommen von GitHub Pages (`PAGES_URL`, 5 Minuten Cache).
 
+## Design
+
+„Neon-Garage“: Aufbau als Katalog (große Suche, Kategorie-Kacheln mit den
+Spiel-Logos, Fahrzeugkarten, Sortierung nach Marke/Modell/Jahr, weitere Filter
+aufklappbar) im Stil des ZENdomizers (schwarz, Neon). Jede Kategorie hat eine
+Akzentfarbe im Farbton ihres Spiel-Icons (`src/kategorien.js`).
+
+Beim Anlegen eines neuen Fahrzeugs schlägt das Formular die Ära aus dem
+Baujahr vor (vor 2000 klassisch, ab 2000 modern – trifft 756 von 767 Einträgen);
+der Vorschlag lässt sich überschreiben.
+
+Statische Dateien liegen in `public/` und werden von Cloudflare direkt
+ausgeliefert (`[assets]` in `wrangler.toml`): `stil.css`, Schriften Orbitron
+und Rajdhani (SIL Open Font License, Lizenztexte in `public/fonts/`),
+Kategorie-Logos (verkleinerte Kopien aus `assets/logos/`) und das Such-Icon.
+Dadurch kommt die Seite ohne fremde Quellen und ohne Inline-Styles aus; die
+Content-Security-Policy erlaubt nur `'self'`.
+
+Neue Kategorie: Logo nach `public/logos/` (128 px) und Eintrag in
+`src/kategorien.js`.
+
 ## Einmalige Einrichtung
 
 ### 1. Discord-App anlegen

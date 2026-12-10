@@ -1,7 +1,8 @@
 import { env, fetchMock, createExecutionContext, waitOnExecutionContext } from "cloudflare:test";
 import { describe, it, expect, beforeAll, afterEach } from "vitest";
 import worker from "../worker.js";
-import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte } from "../src/liste-logik.js";
+import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, aeraVorschlag } from "../src/liste-logik.js";
+import { KATEGORIEN } from "../src/kategorien.js";
 import { clientSkript } from "../src/client.js";
 import { signiere, kennungFuer, SESSION_COOKIE } from "../src/session.js";
 
@@ -70,6 +71,28 @@ describe("sortieren", () => {
   });
 });
 
+describe("aeraVorschlag", () => {
+  it("vor 2000 klassisch, ab 2000 modern", () => {
+    expect(aeraVorschlag("1999")).toBe("classic");
+    expect(aeraVorschlag("2000")).toBe("modern");
+    expect(aeraVorschlag(1930)).toBe("classic");
+    expect(aeraVorschlag(" 2024 ")).toBe("modern");
+  });
+  it("ohne vollstaendiges Jahr kein Vorschlag", () => {
+    for (const w of ["", "19", "abc", null, undefined, "20245"]) expect(aeraVorschlag(w)).toBeNull();
+  });
+});
+
+describe("Kategorien", () => {
+  it("jede Kategorie hat eine Akzentfarbe; Logos nur fuer vorhandene Dateien", () => {
+    for (const [name, k] of Object.entries(KATEGORIEN)) {
+      expect(k.akzent, name).toMatch(/^#[0-9a-f]{6}$/);
+      if (k.logo) expect(k.logo).toMatch(/^[A-Za-z0-9_]+$/);
+      else expect(k.kurz).toBeTruthy();
+    }
+  });
+});
+
 describe("auswahlwerte", () => {
   it("eindeutig und sortiert", () => {
     expect(auswahlwerte(F, "brand", "de")).toEqual(["Abarth", "Citroën", "Ford", "Jeep®", "KTM"]);
@@ -79,7 +102,7 @@ describe("auswahlwerte", () => {
 describe("Browser-Skript", () => {
   it("enthaelt jede Logikfunktion und ruft die Seite auf", () => {
     const s = clientSkript();
-    for (const name of ["zustandAusParams", "paramsAusZustand", "filtern", "sortieren", "auswahlwerte"]) {
+    for (const name of ["zustandAusParams", "paramsAusZustand", "filtern", "sortieren", "auswahlwerte", "baueNachher", "aeraVorschlag"]) {
       expect(s).toContain(`${name}: function ${name}(`);
     }
     expect(s).toContain("/api/fahrzeuge");
@@ -194,9 +217,18 @@ describe("Listenseite und Skript", () => {
     const csp = res.headers.get("Content-Security-Policy");
     expect(csp).toContain("script-src 'self'");
     expect(csp).toContain("connect-src 'self'");
+    for (const d of ["style-src 'self'", "img-src 'self'", "font-src 'self'"]) expect(csp).toContain(d);
+    expect(csp).not.toContain("unsafe-inline");
+    // Mit style-src 'self' wuerden Inline-Styles blockiert - es darf keine geben.
+    expect(html).not.toMatch(/<style|\sstyle=/);
+    expect(html).toContain('<link rel="stylesheet" href="/stil.css">');
     const json = html.match(/<script type="application\/json" id="texte">(.*?)<\/script>/s)[1];
     expect(json).not.toMatch(/[<>]/);
-    expect(JSON.parse(json).spalten.brand).toBe("Brand");
+    const texte = JSON.parse(json);
+    expect(texte.spalten.brand).toBe("Brand");
+    expect(texte.kategorien.Rally.akzent).toBe(KATEGORIEN.Rally.akzent);
+    expect(html).toContain('data-sort="year"');
+    expect(html).toContain('id="v-era-vorschlag"');
   });
 
   it("/liste.js wird als JavaScript ausgeliefert, auch ohne Sitzung (enthaelt keine Daten)", async () => {

@@ -7,6 +7,12 @@ kv_namespaces = [
   { binding = "FAHRZEUGE", id = "63491e28a6b84012891bd8ed682bd0e2" }
 ]
 
+# Statische Dateien: Stylesheet, Schriften (SIL OFL), Kategorie-Logos.
+# Werden vor dem Worker ausgeliefert; alles andere (/, /liste.js, /api/...)
+# landet im Worker.
+[assets]
+directory = "./public"
+
 # Oeffentliche Konfiguration - keine Geheimnisse.
 [vars]
 DISCORD_GUILD_ID = "1078743953089757306"   # Crew-Discord

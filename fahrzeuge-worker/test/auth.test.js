@@ -174,7 +174,10 @@ describe("GET /", () => {
   it("ohne Sitzung: Anmeldeseite mit Sicherheits-Headern", async () => {
     const res = await aufruf("/");
     expect(res.status).toBe(200);
-    expect(await res.text()).toContain("Mit Discord anmelden");
+    const html = await res.text();
+    expect(html).toContain("Mit Discord anmelden");
+    expect(html).toContain("Hier kann die Fahrzeugliste des ZENdomizers bearbeitet werden.");
+    expect(html).not.toMatch(/<style|\sstyle=/);
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
     expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
