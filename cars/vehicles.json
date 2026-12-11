@@ -7698,5 +7698,15 @@
     "country": "usa",
     "era": "modern",
     "top_tier": true
+  },
+  {
+    "category": "Street Tier 2",
+    "bike": false,
+    "brand": "Lotus",
+    "model": "Emira Gold Shadow Edition",
+    "year": 2022,
+    "country": "england",
+    "era": "modern",
+    "top_tier": false
   }
 ]
