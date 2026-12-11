@@ -172,6 +172,28 @@ Fehler bei Discord blockiert nichts – das Fahrzeug ist dann trotzdem
 übernommen, im Action-Log steht eine Warnung. Abgelehnte Vorschläge werden
 nicht gemeldet; der Grund steht im geschlossenen PR.
 
+## TunerFest: automatisch eintragen (optional)
+
+Der Wochenabgleich (Donnerstag 17:45, `.github/workflows/tunerfest.yml`) kann
+eindeutige neue Fahrzeuge direkt in `cars/vehicles.json` eintragen statt sie
+nur als Kandidaten in die Garage zu legen. Schalter: Repo-Variable
+`TUNERFEST_AUTO` = `an` (nicht gesetzt oder `aus` = nur Kandidaten).
+
+Automatisch eingetragen wird nur, wenn alles passt:
+- kein Drift (dort gilt der Lenktest)
+- Baujahr von TunerFest vorhanden, Land bekannt; Ära aus dem Baujahr (vor 2000 classic)
+- die Marke gibt es schon in der Garage
+- kein ähnliches Fahrzeug in derselben Kategorie – etwa eine Edition desselben
+  Modells oder eine andere Schreibweise; andere Zahlen im Namen (M2 / M5) gelten
+  als anderes Fahrzeug
+- Feldregeln wie bei Vorschlägen aus der Garage
+
+Alles andere bleibt Kandidat in „Noch nicht in der Garage“. Eingetragene
+Fahrzeuge stehen im Commit des Abgleichs und lösen die Meldung „🆕 Neues
+Fahrzeug … von TunerFest (automatisch)“ aus (Schalter `DISCORD_NEU`).
+Namen kommen so, wie TunerFest sie schreibt – Korrekturen wie gewohnt über
+die Garage.
+
 ## Sperrliste
 
 `cars/vorschlaege/sperrliste.txt` im Repo. Jeder Vorschlags-PR nennt eine

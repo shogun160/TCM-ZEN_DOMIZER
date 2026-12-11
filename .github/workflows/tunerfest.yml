@@ -1,7 +1,8 @@
 name: TunerFest-Abgleich
 
 # Jeden Donnerstag um 17:45 deutscher Zeit: neue Fahrzeuge von TunerFest als
-# Kandidaten fuer die Garage (cars/tunerfest-kandidaten.json).
+# Kandidaten fuer die Garage (cars/tunerfest-kandidaten.json); mit
+# TUNERFEST_AUTO=an werden eindeutige direkt eingetragen.
 # Ablauf und Regeln: .github/scripts/tunerfest.py
 #
 # GitHub rechnet Zeitplaene in UTC und kennt keine Sommerzeit. Deshalb zwei
@@ -55,25 +56,35 @@ jobs:
       - name: Abgleichen, pruefen, committen
         if: steps.termin.outputs.laufen == 'ja'
         env:
-          # Discord-Meldung zu neuen Kandidaten, optional - siehe discord-melden.sh
+          # Eindeutige Kandidaten direkt eintragen: "an" schaltet ein, sonst aus
+          TUNERFEST_AUTO: ${{ vars.TUNERFEST_AUTO }}
+          # Discord-Meldungen, optional - siehe discord-melden.sh
           DISCORD_KANDIDATEN: ${{ vars.DISCORD_KANDIDATEN }}
           DISCORD_WEBHOOK_KANDIDATEN: ${{ secrets.DISCORD_WEBHOOK_KANDIDATEN }}
+          DISCORD_NEU: ${{ vars.DISCORD_NEU }}
+          DISCORD_WEBHOOK_NEU: ${{ secrets.DISCORD_WEBHOOK_NEU }}
           GARAGE_URL: ${{ vars.GARAGE_URL || 'https://zendomizer-fahrzeuge.shogun160.workers.dev/' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          auto=()
+          case "$(printf '%s' "${TUNERFEST_AUTO:-}" | tr '[:upper:]' '[:lower:]')" in
+            an|on|true|1|ja|yes) auto=(--auto --neu-out /tmp/neu.json); echo "Automatisches Eintragen: an" ;;
+            *) echo "Automatisches Eintragen: aus (TUNERFEST_AUTO=${TUNERFEST_AUTO:-nicht gesetzt})" ;;
+          esac
+
           # Abgleich auf dem aktuellen Stand; committet lokal, falls sich etwas
           # aendert. Rueckgabe 1 = nichts zu tun.
           abgleich() {
-            python3 .github/scripts/tunerfest.py --meldung-out /tmp/meldung.json --garage-url "$GARAGE_URL"
-            # Automatisch verknuepfte Eintraege muessen die Datentests bestehen.
+            python3 .github/scripts/tunerfest.py --meldung-out /tmp/meldung.json --garage-url "$GARAGE_URL" \
+              --commit-msg-out /tmp/msg.txt ${auto[@]+"${auto[@]}"}
+            # Automatisch verknuepfte und eingetragene Fahrzeuge muessen die Datentests bestehen.
             node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
-            git add cars/tunerfest-map.json cars/tunerfest-kandidaten.json
+            git add cars/vehicles.json cars/tunerfest-map.json cars/tunerfest-kandidaten.json
             if git diff --cached --quiet; then return 1; fi
-            anzahl=$(python3 -c "import json;print(len(json.load(open('cars/tunerfest-kandidaten.json'))['kandidaten']))")
-            git commit --quiet -m "TunerFest-Abgleich: $anzahl Kandidaten"
+            git commit --quiet -F /tmp/msg.txt
           }
 
           abgleich || { echo "Keine Aenderung."; exit 0; }
@@ -84,6 +95,7 @@ jobs:
               echo "Gepusht."
               # erst nach dem Push melden: Die Garage zeigt die Kandidaten erst dann
               [ -s /tmp/meldung.json ] && bash .github/scripts/discord-melden.sh KANDIDATEN /tmp/meldung.json
+              [ -s /tmp/neu.json ] && bash .github/scripts/discord-melden.sh NEU /tmp/neu.json
               exit 0
             fi
             git fetch --quiet origin main
