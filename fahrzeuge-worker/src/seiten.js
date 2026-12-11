@@ -58,6 +58,9 @@ const TEXTE = {
       ignorieren_titel: "Drift-Kandidat nicht übernehmen",
       ignorieren_text: "Der Kandidat wird ausgeblendet und beim Wochenabgleich nicht mehr gemeldet. Rückgängig machen kann es nur ein Admin auf GitHub.",
       grund: "Begründung",
+      wird_uebernommen: "Wird übernommen …",
+      uebernommen: "übernommen",
+      abgelehnt: "abgelehnt, Grund im Vorschlag",
     },
     neu: "+ Neues Fahrzeug",
     aktion: "Aktion",
@@ -69,7 +72,7 @@ const TEXTE = {
       schliessen: "Schließen",
       regeln: "Schreibweise bitte genau wie im Spiel. Dasselbe Auto gibt es nur einmal pro Kategorie – Sondereditionen bekommen ihren eigenen Modellnamen.",
       erfolg_titel: "Danke!",
-      erfolg_text: "Dein Vorschlag wird automatisch geprüft und ist in der Regel nach 1–2 Minuten übernommen – danach diese Seite neu laden. Im ZENdomizer kann es wegen des Caches von GitHub bis zu 10 Minuten länger dauern. Falls etwas nicht passt, steht der Grund im Vorschlag.",
+      erfolg_text: "Dein Vorschlag wird automatisch geprüft und ist in der Regel nach 1–2 Minuten übernommen – diese Seite aktualisiert sich dann von selbst. Im ZENdomizer kann es wegen des Caches von GitHub bis zu 10 Minuten länger dauern. Falls etwas nicht passt, steht der Grund im Vorschlag.",
     },
     suche: "Suche (Marke, Modell)",
     zuruecksetzen: "Filter zurücksetzen",
@@ -138,6 +141,9 @@ const TEXTE = {
       ignorieren_titel: "Don't add drift candidate",
       ignorieren_text: "The candidate is hidden and no longer reported by the weekly check. Only an admin can undo this on GitHub.",
       grund: "Reason",
+      wird_uebernommen: "Being applied …",
+      uebernommen: "applied",
+      abgelehnt: "rejected, see the proposal for the reason",
     },
     neu: "+ New vehicle",
     aktion: "Action",
@@ -149,7 +155,7 @@ const TEXTE = {
       schliessen: "Close",
       regeln: "Please spell everything exactly as in the game. Each car exists only once per category – special editions get their own model name.",
       erfolg_titel: "Thank you!",
-      erfolg_text: "Your proposal is checked automatically and usually applied within 1–2 minutes – reload this page afterwards. ZENdomizer may take up to 10 minutes longer because of GitHub's cache. If something is wrong, the reason is noted in the proposal.",
+      erfolg_text: "Your proposal is checked automatically and usually applied within 1–2 minutes – this page then updates by itself. ZENdomizer may take up to 10 minutes longer because of GitHub's cache. If something is wrong, the reason is noted in the proposal.",
     },
     suche: "Search (brand, model)",
     zuruecksetzen: "Reset filters",
@@ -339,6 +345,7 @@ export function listenSeite(lang, sitzung) {
   </div>
 </main>
 ${dialog}
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script type="application/json" id="texte">${jsonImHtml({ ...s.liste, kategorien: KATEGORIEN })}</script>
 <script src="/liste.js" defer></script>`));
 }
