@@ -4,16 +4,21 @@ name: Grand-Race-Rotation
 # zendomizer.html schreiben (laufende und - sobald bekannt - naechste Season).
 # Ablauf und Regeln: .github/scripts/grandrace.py
 #
-# Seasons starten bei TunerFest mittwochs zwischen 03:00 und 08:00 UTC. Der
-# ZENdomizer schaltet selbst zur richtigen Minute um, sobald die naechste Season
-# einmal abgeglichen ist; der taegliche Lauf um 08:30 UTC holt sie spaetestens
-# am Starttag.
+# Taeglich um 19:00 deutscher Zeit. TunerFest legt eine neue Season erst am
+# Starttag an (bisher Mittwochs zwischen 14:50 und 23:44 Uhr deutscher Zeit);
+# kennt TunerFest sie schon vorher, schaltet der ZENdomizer ueber NEXT_ROTATION
+# selbst zur richtigen Minute um.
+#
+# GitHub rechnet Zeitplaene in UTC und kennt keine Sommerzeit: zwei Termine -
+# 17:00 UTC (= 19:00 Sommerzeit) und 18:00 UTC (= 19:00 Winterzeit) -, der erste
+# Schritt laesst nur den passenden weiterlaufen.
 #
 # Schalter GRANDRACE_AUTO (Repo-Variable): "an" schreibt und committet, sonst
 # steht nur im Log, was sich aendern wuerde.
 on:
   schedule:
-    - cron: "30 8 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,15 +33,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Richtiger Termin fuer die deutsche Zeit?
+        id: termin
+        env:
+          TERMIN: ${{ github.event.schedule }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "laufen=ja" >> "$GITHUB_OUTPUT"; exit 0; fi
+          versatz=$(TZ=Europe/Berlin date +%z)   # +0200 Sommer, +0100 Winter
+          if { [ "$TERMIN" = "0 17 * * *" ] && [ "$versatz" = "+0200" ]; } || \
+             { [ "$TERMIN" = "0 18 * * *" ] && [ "$versatz" = "+0100" ]; }; then
+            echo "laufen=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "Termin $TERMIN passt nicht zu Europe/Berlin $versatz - uebersprungen."
+            echo "laufen=nein" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.termin.outputs.laufen == 'ja'
         with:
           ref: main
 
       - uses: actions/setup-node@v4
+        if: steps.termin.outputs.laufen == 'ja'
         with:
           node-version: 22
 
       - name: Abgleichen, pruefen, committen
+        if: steps.termin.outputs.laufen == 'ja'
         env:
           GRANDRACE_AUTO: ${{ vars.GRANDRACE_AUTO }}
           # Discord-Meldung bei geaenderter Rotation, optional - siehe discord-melden.sh
