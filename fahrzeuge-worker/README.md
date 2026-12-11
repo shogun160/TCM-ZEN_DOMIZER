@@ -140,7 +140,7 @@ Drei Meldungen, jede mit eigenem Schalter und eigenem Kanal:
 
 | Meldung | Wann | Schalter (Variable) | Kanal (Secret) |
 |---|---|---|---|
-| 🔎 Neu bei TunerFest – bitte prüfen | Wochenabgleich findet neue Kandidaten (nur neu hinzugekommene, mit Link zur Garage) | `DISCORD_KANDIDATEN` | `DISCORD_WEBHOOK_KANDIDATEN` |
+| 🔎 Noch nicht in der Garage | Wochenabgleich findet neue Kandidaten (nur neu hinzugekommene, mit Link zur Garage) | `DISCORD_KANDIDATEN` | `DISCORD_WEBHOOK_KANDIDATEN` |
 | 🆕 Neues Fahrzeug | ein neues Fahrzeug wurde übernommen | `DISCORD_NEU` | `DISCORD_WEBHOOK_NEU` |
 | ✏️ Fahrzeug geändert | eine Änderung wurde übernommen | `DISCORD_GEAENDERT` | `DISCORD_WEBHOOK_GEAENDERT` |
 
