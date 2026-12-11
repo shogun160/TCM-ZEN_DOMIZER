@@ -31,6 +31,8 @@ concurrency:
 jobs:
   abgleich:
     runs-on: ubuntu-latest
+    outputs:
+      twitch_bot: ${{ steps.abgleich.outputs.twitch_bot }}
     timeout-minutes: 10
     steps:
       - name: Richtiger Termin fuer die deutsche Zeit?
@@ -59,6 +61,7 @@ jobs:
           node-version: 22
 
       - name: Abgleichen, pruefen, committen
+        id: abgleich
         if: steps.termin.outputs.laufen == 'ja'
         env:
           GRANDRACE_AUTO: ${{ vars.GRANDRACE_AUTO }}
@@ -92,6 +95,10 @@ jobs:
           for versuch in 1 2 3; do
             if git push --quiet origin HEAD:main; then
               echo "Gepusht."
+              # neuer Modifikator im Twitch-Bot -> Job "twitch-bot" rollt ihn aus
+              if git diff --name-only HEAD~1 HEAD | grep -q '^twitch-bot/'; then
+                echo "twitch_bot=ja" >> "$GITHUB_OUTPUT"
+              fi
               [ -s /tmp/meldung.json ] && bash .github/scripts/discord-melden.sh ROTATION /tmp/meldung.json
               exit 0
             fi
@@ -101,3 +108,13 @@ jobs:
           done
           echo "::error::Push auf main dreimal gescheitert."
           exit 1
+
+  # Commits mit dem GITHUB_TOKEN starten keinen Push-Workflow - deshalb hier
+  # selbst ausrollen, wenn der Abgleich den Twitch-Bot geaendert hat.
+  twitch-bot:
+    needs: abgleich
+    if: needs.abgleich.outputs.twitch_bot == 'ja'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      worker: twitch-bot
+    secrets: inherit

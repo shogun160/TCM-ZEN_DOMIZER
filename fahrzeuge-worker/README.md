@@ -115,6 +115,13 @@ npx wrangler deploy
 Die ausgegebene URL in der Discord-App als Redirect eintragen (Schritt 1),
 falls noch nicht geschehen.
 
+Danach automatisch: Jeder Push auf `main`, der diesen Ordner ändert, rollt den
+Worker nach bestandenen Tests aus (`.github/workflows/deploy.yml`, auch von Hand
+unter Actions → „Worker deployen“). Einmalig nötig: Repo-Secret
+`CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Vorlage „Edit
+Cloudflare Workers“), bei mehreren Konten zusätzlich `CLOUDFLARE_ACCOUNT_ID`.
+Secrets (`wrangler secret put …`) bleiben davon unberührt.
+
 ### 4. Probe
 
 Seite öffnen → *Mit Discord anmelden* → mit einem Account mit Rolle muss

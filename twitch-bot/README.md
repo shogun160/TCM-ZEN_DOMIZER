@@ -102,6 +102,15 @@ Worker-URL. Sie muss:
 - als `DEFAULT_TWITCH_WORKER_URL` in `zendomizer.html` fest eingetragen sein
   (dort steht sie im Code, es gibt kein Eingabefeld dafür im Frontend).
 
+Danach automatisch: Jeder Push auf `main`, der diesen Ordner ändert, rollt den
+Worker nach bestandenen Tests aus (`.github/workflows/deploy.yml`, auch von Hand
+unter Actions → „Worker deployen“). Einmalig nötig: Repo-Secret
+`CLOUDFLARE_API_TOKEN` (Cloudflare → My Profile → API Tokens → Vorlage „Edit
+Cloudflare Workers“), bei mehreren Konten zusätzlich `CLOUDFLARE_ACCOUNT_ID`.
+Secrets (`wrangler secret put …`) bleiben davon unberührt.
+Der tägliche Grand-Race-Abgleich rollt den Bot außerdem selbst aus, wenn er
+einen neuen Modifikator in `src/draw.js` eingetragen hat.
+
 `TWITCH_BOT_INITIAL_REFRESH_TOKEN` wird nur beim allerersten Aufruf benutzt -
 danach verwaltet der Worker Token-Rotation selbständig über den
 KV-Namespace (Twitch tauscht den refresh_token bei jeder Nutzung aus, der
