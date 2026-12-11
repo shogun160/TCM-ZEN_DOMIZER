@@ -1,0 +1,7111 @@
+{
+  "04d5ded2-45e3-4bb1-a129-edf895b98ee4|AGP": {
+    "tunerfest": "Creators Concept Spruemeister SM71",
+    "ref": {
+      "category": "AGP",
+      "brand": "Creators",
+      "model": "Concept Spruemeister SM71",
+      "year": 2023
+    }
+  },
+  "45f733b8-a97e-45ba-be9e-5bd999f7f6d9|AGP": {
+    "tunerfest": "Creators YasidDESIGN X American Petrol",
+    "ref": {
+      "category": "AGP",
+      "brand": "Creators",
+      "model": "Yasiddesign X American Petrol",
+      "year": 2021
+    }
+  },
+  "e79b9f23-f0a9-41b1-872c-67622b79bf89|AGP": {
+    "tunerfest": "Ivory-Tower AGP R-07 GP Explorer Edition ",
+    "ref": {
+      "category": "AGP",
+      "brand": "Ivory-Tower",
+      "model": "IVT AGP R-07 Explorer Ed.",
+      "year": 2023
+    }
+  },
+  "16732b0f-138c-4ea8-8467-ce65b30e7823|AGP": {
+    "tunerfest": "Ivory-Tower IVT AGP R-07",
+    "ref": {
+      "category": "AGP",
+      "brand": "Ivory-Tower",
+      "model": "IVT AGP R-07",
+      "year": 2023
+    }
+  },
+  "e802dadd-990e-48d1-bc43-4fea02bd35d7|AGP": {
+    "tunerfest": "KTM X-Bow R",
+    "ref": {
+      "category": "AGP",
+      "brand": "KTM",
+      "model": "X-Bow R ",
+      "year": 2016
+    }
+  },
+  "59922749-3ae2-4575-8d36-89c2d51ebff7|AGP": {
+    "tunerfest": "KTM X-Bow R Spear Racing Ed.",
+    "ref": {
+      "category": "AGP",
+      "brand": "KTM",
+      "model": "X-Bow R Spear Racing Ed.",
+      "year": 2016
+    }
+  },
+  "ef332d49-9e2d-4cc7-bcd3-0d3b8efe4f28|AGP": {
+    "tunerfest": "Proto Alpha Mark II",
+    "ref": {
+      "category": "AGP",
+      "brand": "PROTO",
+      "model": "Mark II",
+      "year": 2018
+    }
+  },
+  "29a624b6-324a-48f5-9c97-0a129c079e3a|AGP": {
+    "tunerfest": "Proto Alpha Mark X",
+    "ref": {
+      "category": "AGP",
+      "brand": "PROTO",
+      "model": "Alpha Mark X",
+      "year": 2020
+    }
+  },
+  "a8b3fd8b-b2b2-454f-bf65-e164f806d798|AGP": {
+    "tunerfest": "Proto Alpha Mark X GP Explorer Edition",
+    "ignore": "nur 1000 Stück verlost"
+  },
+  "6046c523-42f5-4ddc-8b21-cc57d5e3589f|AGP": {
+    "tunerfest": "Proto Concept Glow Motorsport",
+    "ref": {
+      "category": "AGP",
+      "brand": "PROTO",
+      "model": "Concept Glow Motorsport",
+      "year": 2023
+    }
+  },
+  "f27dfa01-bc0e-48c3-baed-4d0117dc7b20|AGP": {
+    "tunerfest": "Proto Concept Pulse Motorsport",
+    "ref": {
+      "category": "AGP",
+      "brand": "PROTO",
+      "model": "Concept Pulse Performance",
+      "year": 2023
+    }
+  },
+  "e6af803f-b041-4858-ae3a-e5fae095e486|AGP": {
+    "tunerfest": "Proto Concept Sparrow Competition ",
+    "ref": {
+      "category": "AGP",
+      "brand": "PROTO",
+      "model": "Concept Sparrow Competition",
+      "year": 2023
+    }
+  },
+  "eb2d3e05-c5fd-47c5-a5f9-bcf831fb6545|AGP": {
+    "tunerfest": "Proto Concept Spear Racing",
+    "ref": {
+      "category": "AGP",
+      "brand": "PROTO",
+      "model": "Concept Spear Racing",
+      "year": 2023
+    }
+  },
+  "64d6d390-cc1d-423e-805d-1f7efc9d8b76|AGP": {
+    "tunerfest": "Red Bull RB13",
+    "ref": {
+      "category": "AGP",
+      "brand": "Red Bull",
+      "model": "RB13",
+      "year": 2017
+    }
+  },
+  "31da0e68-9495-467e-b063-5125c2768d90|AGP": {
+    "tunerfest": "Red Bull RB14",
+    "ref": {
+      "category": "AGP",
+      "brand": "Red Bull",
+      "model": "RB14",
+      "year": 2018
+    }
+  },
+  "f2ac1852-3bf4-42c7-b15e-15cdb32d7d09|AGP": {
+    "tunerfest": "Red Bull RB14 Disruption Edition ",
+    "ref": {
+      "category": "AGP",
+      "brand": "Red Bull",
+      "model": "RB14 Disruption Edition",
+      "year": 2018
+    }
+  },
+  "3883a42e-db2c-4453-b8d7-2a7ea5e872ec|AGP": {
+    "tunerfest": "Red Bull RB18",
+    "ref": {
+      "category": "AGP",
+      "brand": "Red Bull",
+      "model": "RB18",
+      "year": 2022
+    }
+  },
+  "7c208b8d-3ce4-4277-9ffa-532ed22ef6cb|AGP": {
+    "tunerfest": "Red Bull RB20",
+    "ref": {
+      "category": "AGP",
+      "brand": "Red Bull",
+      "model": "RB20",
+      "year": 2024
+    }
+  },
+  "f75e7a82-f3a5-4168-99e3-abfa83a6f2fc|Drift": {
+    "tunerfest": "Acura NSX",
+    "ignore": "Drift – ungeprüft"
+  },
+  "cecaf97b-2b06-4918-83de-870f35b2b4dd|Drift": {
+    "tunerfest": "BMW M4 RED BULL DRIFTBROTHERS",
+    "ignore": "Drift – ungeprüft"
+  },
+  "3853748a-62a3-4930-9d32-57a5832d9733|Drift": {
+    "tunerfest": "BMW M5",
+    "ignore": "Drift – ungeprüft"
+  },
+  "ef067c7a-1ea2-48e6-a042-15209a3b5fae|Drift": {
+    "tunerfest": "BMW Z4 sDrive35is",
+    "ignore": "Drift – ungeprüft"
+  },
+  "fc4c0180-bced-488d-8c5a-357a34a109be|Drift": {
+    "tunerfest": "Chevrolet Camaro SS",
+    "ignore": "Drift – ungeprüft"
+  },
+  "1c7511fe-6d4b-4571-b2e3-94f8cdd2cf39|Drift": {
+    "tunerfest": "Chevrolet Corvette C7 Stingray",
+    "ignore": "Drift – ungeprüft"
+  },
+  "fb7b139f-2a3d-4858-9721-533d783a6d47|Drift": {
+    "tunerfest": "Creators DeLorean DMC-12 Outadrift",
+    "ignore": "Drift – ungeprüft"
+  },
+  "e428228f-c94c-46b2-aa72-45345057b57e|Drift": {
+    "tunerfest": "Dodge Challenger SRT-8 392",
+    "ignore": "Drift – ungeprüft"
+  },
+  "0e9077ce-5904-452d-a1f7-65f59f79fbcd|Drift": {
+    "tunerfest": "Dodge Charger R/T Hemi",
+    "ignore": "Drift – ungeprüft"
+  },
+  "cb038da5-0aa3-4ba8-aabf-45987c7133d3|Drift": {
+    "tunerfest": "Dodge Viper SRT-10 GTS",
+    "ignore": "Drift – ungeprüft"
+  },
+  "fcc6d25c-9783-471b-b327-df66ec755963|Drift": {
+    "tunerfest": "Ferrari 458 Speciale",
+    "ignore": "Drift – ungeprüft"
+  },
+  "0e5beb3a-00d9-4359-b282-4fb538348337|Drift": {
+    "tunerfest": "Ford Crown Victoria Limousine",
+    "ignore": "Drift – ungeprüft"
+  },
+  "a61f9aeb-4f88-4691-94db-9ebbe9feb6e5|Drift": {
+    "tunerfest": "Ford Focus RS",
+    "ignore": "Drift – ungeprüft"
+  },
+  "6558ec66-08e4-4d84-8098-7a9201d542c4|Drift": {
+    "tunerfest": "Ford GT",
+    "ignore": "Drift – ungeprüft"
+  },
+  "0600437f-712d-4939-8626-52ae00d59340|Drift": {
+    "tunerfest": "Ford Mustang GT",
+    "ignore": "Drift – ungeprüft"
+  },
+  "YcotQ1OIvxyfhKSk6yMgUJ|Drift": {
+    "tunerfest": "Ford MUSTANG GT Beta Drift Handling Ed.",
+    "ignore": "Drift – ungeprüft"
+  },
+  "5901ecc6-724b-468e-9918-8be9a5796472|Drift": {
+    "tunerfest": "Ford Mustang GT Fastback",
+    "ignore": "Drift – ungeprüft"
+  },
+  "7a6b5b52-947f-404c-a7ad-b19270aa3af7|Drift": {
+    "tunerfest": "Forsberg Racing Nissan 350Z Roadster",
+    "ignore": "Drift – ungeprüft"
+  },
+  "e11e1644-5288-4674-b35d-d5e4d0040ef8|Drift": {
+    "tunerfest": "Forsberg Racing Nissan 370Z Pro Drift",
+    "ignore": "Drift – ungeprüft"
+  },
+  "fc4679e3-263e-4630-8648-bd64b38a70d6|Drift": {
+    "tunerfest": "Forsberg Racing Nissan Altimaniac",
+    "ignore": "Drift – ungeprüft"
+  },
+  "7d1f6d9d-3a25-4617-8075-e9b08c41a674|Drift": {
+    "tunerfest": "Forsberg Racing Nissan Z Pro Drift",
+    "ignore": "Drift – ungeprüft"
+  },
+  "8d03c7c2-8314-4c1c-ae65-d496e98a94d4|Drift": {
+    "tunerfest": "Hoonigan Audi S1 e-tron quattro Hoonitron",
+    "ref": {
+      "category": "Drift",
+      "brand": "Hoonigan",
+      "model": "Audi S1 e-tron quattro Hoonitron",
+      "year": 2021
+    }
+  },
+  "f5ec45bd-2f0e-4bb4-b010-50f2c4708620|Drift": {
+    "tunerfest": "Hoonigan Ford Hoonicorn Mustang",
+    "ref": {
+      "category": "Drift",
+      "brand": "Hoonigan",
+      "model": "Ford Hoonicorn Mustang",
+      "year": 1965
+    }
+  },
+  "bb9776a0-16b1-4694-b6c7-0c154aa77989|Drift": {
+    "tunerfest": "Hoonigan Mitsubishi Lancer Evolution IX",
+    "ref": {
+      "category": "Drift",
+      "brand": "Hoonigan",
+      "model": "Mitsubishi Lancer Evolution IX",
+      "year": 2006
+    }
+  },
+  "8abc5e7c-b92d-4814-8774-c069215eba1f|Drift": {
+    "tunerfest": "Koenigsegg Agera R",
+    "ignore": "Drift – ungeprüft"
+  },
+  "f537780c-bf00-46f4-9e6c-712f19d0a795|Drift": {
+    "tunerfest": "Lamborghini Aventador LP 700-4",
+    "ignore": "Drift – ungeprüft"
+  },
+  "5f402865-b96b-4556-bc75-ba629370ffe4|Drift": {
+    "tunerfest": "Lamborghini Murciélago LP640",
+    "ignore": "Drift – ungeprüft"
+  },
+  "ab286e55-f5c4-4c3c-bc60-bbfeaa42a8c1|Drift": {
+    "tunerfest": "Mazda MX-5",
+    "ignore": "Drift – ungeprüft"
+  },
+  "f4f095e37573|Drift": {
+    "tunerfest": "Mazda RX-8 Lightning Ed.",
+    "ignore": "Drift – ungeprüft"
+  },
+  "8c62ca19-caca-4dc7-9519-b46b7118169a|Drift": {
+    "tunerfest": "Mazda RX7",
+    "ignore": "Drift – ungeprüft"
+  },
+  "2bf336d5-9ebc-47ef-9b09-29e08f00f75b|Drift": {
+    "tunerfest": "McLaren 12C",
+    "ignore": "Drift – ungeprüft"
+  },
+  "b09020c4-daf7-476d-98ff-ba01c381d011|Drift": {
+    "tunerfest": "Mitsubishi Lancer Evolution VI GSR",
+    "ref": {
+      "category": "Drift",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution VI GSR",
+      "year": 1999
+    }
+  },
+  "2169f8da-57c9-4e64-99e3-4f06c80b4beb|Drift": {
+    "tunerfest": "Mitsubishi Lancer Evolution VI GSR Flow Edtion",
+    "ref": {
+      "category": "Drift",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution VI GSR Flow Edition",
+      "year": 1999
+    }
+  },
+  "018265a7-2dfb-44a4-80d4-fc0a5a69b984|Drift": {
+    "tunerfest": "Mitsubishi Lancer Evolution X",
+    "ignore": "Drift – ungeprüft"
+  },
+  "a7788c8a-5b6e-4a39-864a-f1b8abc86c5a|Drift": {
+    "tunerfest": "Nissan 370Z (Z34)",
+    "ignore": "Drift – ungeprüft"
+  },
+  "b08d582b-9ab3-43c2-a166-e7e52811c9a8|Drift": {
+    "tunerfest": "Nissan 370Z Nismo",
+    "ignore": "Drift – ungeprüft"
+  },
+  "e6d3de84-ab46-4c9c-ac72-a76e32d243bf|Drift": {
+    "tunerfest": "Nissan Skyline GT-R (R34)",
+    "ignore": "Drift – ungeprüft"
+  },
+  "a741c137-d616-4bb6-8a45-e72572537e85|Drift": {
+    "tunerfest": "Ruf 3400 K",
+    "ignore": "Drift – ungeprüft"
+  },
+  "83b85b5a-95d1-4fe3-8990-f094d1c00cf9|Drift": {
+    "tunerfest": "Ruf CTR-3",
+    "ignore": "Drift – ungeprüft"
+  },
+  "ded11ed0-ed5f-44c5-9117-8d6fb4ca015a|Drift": {
+    "tunerfest": "Shelby GT 500",
+    "ignore": "Drift – ungeprüft"
+  },
+  "5ea58868-fa44-45e1-85d7-b996d5e64acd|Drift": {
+    "tunerfest": "Toyota GR Supra (J29/DB)",
+    "ignore": "Drift – ungeprüft"
+  },
+  "5fddd4e8-e352-45c7-9b44-b37e83fd1f43|Hypercar": {
+    "tunerfest": "Apollo Project EVO",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Apollo",
+      "model": "Project EVO",
+      "year": 2021
+    }
+  },
+  "S8t8algzt13UQkmvVmIQNC|Hypercar": {
+    "tunerfest": "Apollo SPORT",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Apollo",
+      "model": "Sport",
+      "year": 2008
+    }
+  },
+  "pdmbI3uRq6VIWaHE9PQ52C|Hypercar": {
+    "tunerfest": "Aston Martin VALHALLA",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Aston Martin",
+      "model": "Valhalla",
+      "year": 2023
+    }
+  },
+  "f37b880e-c0fc-4b13-8281-e230f75bbb69|Hypercar": {
+    "tunerfest": "Bugatti Atlantic Concept",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Atlantic Concept",
+      "year": 2015
+    }
+  },
+  "17a94592-93b8-4f05-aea3-49ac917b0e4f|Hypercar": {
+    "tunerfest": "Bugatti Centodieci",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Centodieci",
+      "year": 2019
+    }
+  },
+  "e00d926b-c8bb-4c97-9070-6554603db633|Hypercar": {
+    "tunerfest": "Bugatti Chiron",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Chiron",
+      "year": 2017
+    }
+  },
+  "1a9f06a8-b1e4-4e6e-b0ce-826456ecffb9|Hypercar": {
+    "tunerfest": "Bugatti Chiron Carbon Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Chiron Carbon Edition",
+      "year": 2017
+    }
+  },
+  "0ed9f346-0475-4729-94c6-6b5e38bb0812|Hypercar": {
+    "tunerfest": "Bugatti Chiron Interceptor Unit",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Chiron Interception Unit",
+      "year": 2017
+    }
+  },
+  "c246885e-5891-4d26-8727-1910832e4789|Hypercar": {
+    "tunerfest": "Bugatti Chiron Super Sport 300+",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Chiron Super Sport 300+",
+      "year": 2019
+    }
+  },
+  "8e979967-da9d-4038-a215-a7de52345c4b|Hypercar": {
+    "tunerfest": "Bugatti Chiron Super Sport 300+ Divine Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Chiron Super Sport 300+ Divine Edition",
+      "year": 2019
+    }
+  },
+  "780ff171-4495-4195-817e-f9729267fd83|Hypercar": {
+    "tunerfest": "Bugatti Divo",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Divo",
+      "year": 2019
+    }
+  },
+  "c7cd74ed-7f29-46d1-8283-555531b48588|Hypercar": {
+    "tunerfest": "Bugatti Divo Emerald Storm Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Divo Emerald Storm Edition",
+      "year": 2019
+    }
+  },
+  "31932122-4978-4dc3-9100-97b45a0d806b|Hypercar": {
+    "tunerfest": "Bugatti Divo Magma Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Divo Magma Edition",
+      "year": 2019
+    }
+  },
+  "4f08f2a1-321d-47d0-88af-5a038186a482|Hypercar": {
+    "tunerfest": "Bugatti Eb110 Super Sport",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "EB110 Super Sport",
+      "year": 1992
+    }
+  },
+  "90fa00f1-6d0b-4071-8e42-3634484d7c6a|Hypercar": {
+    "tunerfest": "Bugatti Eb110 Super Sport Anodized Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "EB110 Super Sport Anodized Edition",
+      "year": 1992
+    }
+  },
+  "2f95073d-2e96-4b36-b37c-fde669811bfc|Hypercar": {
+    "tunerfest": "Bugatti La Voiture Noire",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "La Voiture Noire",
+      "year": 2019
+    }
+  },
+  "14b3e7da-a7c6-4a2f-ab4b-e6606bfadf80|Hypercar": {
+    "tunerfest": "Bugatti TOURBILLON",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Tourbillon",
+      "year": 2026
+    }
+  },
+  "cfb34da1-80bf-46bf-a73b-17f482828fe3|Hypercar": {
+    "tunerfest": "Bugatti Veyron 16.4 Grand Sport Vitesse",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Veyron 16.4 Grand Sport Vitesse",
+      "year": 2016
+    }
+  },
+  "358c5279-2fb0-4758-ac62-40d191a3efe7|Hypercar": {
+    "tunerfest": "Bugatti Veyron Barchetta",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Veyron Barchetta",
+      "year": 2015
+    }
+  },
+  "ded82ea3-2248-46b1-98b2-1495de6553ab|Hypercar": {
+    "tunerfest": "Bugatti Veyron Barchetta Velvet Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Veyron Barchetta Velvet Ed.",
+      "year": 2015
+    }
+  },
+  "f5d5863d-985b-4016-b9f4-7a6ac4824bed|Hypercar": {
+    "tunerfest": "Bugatti Veyron Deep Blue Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Veyron Deep Blue Edition",
+      "year": 2016
+    }
+  },
+  "3f290b22-7c25-4c25-9fae-050225fabb01|Hypercar": {
+    "tunerfest": "Bugatti Veyron Edition One",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Bugatti",
+      "model": "Veyron Edition One",
+      "year": 2016
+    }
+  },
+  "SF1JO0mWsGhz1DsAedyjYM|Hypercar": {
+    "tunerfest": "Cadillac CIEL Concept",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Cadillac",
+      "model": "Ciel Concept",
+      "year": 2011
+    }
+  },
+  "afb2300c-293e-40f3-b56a-e145494f9c9a|Hypercar": {
+    "tunerfest": "Chevrolet Corvette C7 ZR1",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Chevrolet",
+      "model": "Corvette C7 ZR1",
+      "year": 2019
+    }
+  },
+  "beb84066-5506-459f-9033-1db945b00de9|Hypercar": {
+    "tunerfest": "Chevrolet Corvette C7 ZR1 Convertible",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Chevrolet",
+      "model": "Corvette C7 ZR1 Convertible",
+      "year": 2019
+    }
+  },
+  "b6b5e8b6-e602-4605-b3df-343b8468a735|Hypercar": {
+    "tunerfest": "Chevrolet Corvette C7 ZR1 Gold Nugget Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Chevrolet",
+      "model": "Corvette C7 ZR1 Gold Nugget Edition",
+      "year": 2019
+    }
+  },
+  "dbfbd92c-e0d2-4421-ae52-16561ecd1abd|Hypercar": {
+    "tunerfest": "Chevrolet Corvette C7 ZR1 Long Range Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Chevrolet",
+      "model": "Corvette C7 ZR1 Convertible Long Range Edition",
+      "year": 2019
+    }
+  },
+  "a5c8b8cd-2e70-486b-a808-fc14b664e9ec|Hypercar": {
+    "tunerfest": "Chevrolet Corvette Z06 Convertible",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Chevrolet",
+      "model": "Corvette Z06 Convertible",
+      "year": 2023
+    }
+  },
+  "f4804288-ba64-4320-988d-56b0f727ec75|Hypercar": {
+    "tunerfest": "Citroen GT",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Citroën",
+      "model": "GT",
+      "year": 2008
+    }
+  },
+  "5a708397-a5da-414a-b903-29ad1de6d54c|Hypercar": {
+    "tunerfest": "Creators K.S. Death Racer Ed.",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Creators",
+      "model": "K.S. Death Racer Ed.",
+      "year": 2020
+    }
+  },
+  "fd85595c-25e5-48f7-9789-5cda79521237|Hypercar": {
+    "tunerfest": "Creators K.S. Masked Leader",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Creators",
+      "model": "K.S. Masked Leader",
+      "year": 2020
+    }
+  },
+  "59ed3b4c-bbb6-4013-84f0-f4925f6e9a73|Hypercar": {
+    "tunerfest": "Creators Tempesta",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Creators",
+      "model": "Tempesta",
+      "year": 2022
+    }
+  },
+  "8af4f903-7a3a-4d17-aaba-35aac8b8a2dc|Hypercar": {
+    "tunerfest": "Creators Tempesta Rival Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Creators",
+      "model": "Tempesta Rival Ed.",
+      "year": 2022
+    }
+  },
+  "5a739a6e-fccd-494a-8079-6ddb9eca41c3|Hypercar": {
+    "tunerfest": "Delage D12",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Delage",
+      "model": "D12",
+      "year": 2025
+    }
+  },
+  "SF1JO0mWsGhz1DsAedyp2a|Hypercar": {
+    "tunerfest": "Ferrari 12CILINDRI",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "12Cilindri",
+      "year": 2000
+    }
+  },
+  "95e0e360-b320-454b-a079-bf63dcb8c499|Hypercar": {
+    "tunerfest": "Ferrari 458 Speciale",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "458 Speciale",
+      "year": 2014
+    }
+  },
+  "ab7b4fa8-9104-4ef7-9bdc-c98d5702be5d|Hypercar": {
+    "tunerfest": "Ferrari 488 Pista",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "488 Pista",
+      "year": 2018
+    }
+  },
+  "1f401513-c440-4f7e-a1d8-847f2a6c8710|Hypercar": {
+    "tunerfest": "Ferrari 812 Superfast",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "812 Superfast",
+      "year": 2017
+    }
+  },
+  "a0135027-8738-46c1-a9aa-6dcdea1137b0|Hypercar": {
+    "tunerfest": "Ferrari Enzo Ferrari",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "Enzo Ferrari",
+      "year": 2002
+    }
+  },
+  "061bdf70-2379-49f4-b956-2e51dffca67f|Hypercar": {
+    "tunerfest": "Ferrari F12tdf",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "F12tdf",
+      "year": 2016
+    }
+  },
+  "6eb82499-a5b2-40e8-9641-559375b3626e|Hypercar": {
+    "tunerfest": "Ferrari F8 Spider",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "F8 Spider",
+      "year": 2020
+    }
+  },
+  "f5c09f90-5ef5-459e-b79d-8da3f0586d54|Hypercar": {
+    "tunerfest": "Ferrari F80",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "F80",
+      "year": 2025
+    }
+  },
+  "985fcc36-51ca-45a0-a86e-2cd9cc0278e2|Hypercar": {
+    "tunerfest": "Ferrari LaFerrari",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "LAFERRARI",
+      "year": 2014
+    }
+  },
+  "44f8d94f-6875-42f5-b6df-5bef38eff53d|Hypercar": {
+    "tunerfest": "Ferrari SF90 Assetto Fiorano",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "SF90 Stradale Assetto Fiorano",
+      "year": 2020
+    }
+  },
+  "6ed8494b-0750-4711-8b5a-e71246452625|Hypercar": {
+    "tunerfest": "Ferrari SF90 Stradale",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ferrari",
+      "model": "SF90 Stradale",
+      "year": 2020
+    }
+  },
+  "15069e48-0178-454c-a969-28c925158b5b|Hypercar": {
+    "tunerfest": "Ford GT",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ford",
+      "model": "GT",
+      "year": 2017
+    }
+  },
+  "8e890cf4-e6e6-4c80-b16c-6a121002321c|Hypercar": {
+    "tunerfest": "Ford GT Interception Unit",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ford",
+      "model": "GT Interception Unit",
+      "year": 2017
+    }
+  },
+  "664c1add-5aa2-4473-b9f4-8a8178734740|Hypercar": {
+    "tunerfest": "Genty Automobile Akylone",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Genty",
+      "model": "Akylone",
+      "year": 2024
+    }
+  },
+  "95531d4f-5b5d-4bbd-a9c5-04bb7f7e7cef|Hypercar": {
+    "tunerfest": "Gordon Murray Automotive T.33",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Gordon Murray Automobile",
+      "model": "T.33",
+      "year": 2024
+    }
+  },
+  "8e77da12-23ce-45a8-bac1-eb65623ec8b8|Hypercar": {
+    "tunerfest": "Gordon Murray Automotive T.33 Spider",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Gordon Murray Automobile",
+      "model": "T.33 Spider",
+      "year": 2024
+    }
+  },
+  "e242954f-c58a-4d9e-982a-eca46eeb729b|Hypercar": {
+    "tunerfest": "Gordon Murray Automotive T.50",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Gordon Murray Automobile",
+      "model": "T.50",
+      "year": 2023
+    }
+  },
+  "3f7ddf7b-1120-4bdc-b633-3f22e61ad90a|Hypercar": {
+    "tunerfest": "Hennesey Chevrolet Camaro ZL1 \"THE EXORCIST\"",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Hennessy",
+      "model": "Chevrolet Camaro ZL1 \"The Exorcist\"",
+      "year": 2022
+    }
+  },
+  "772467d0-17cf-46c0-b6fc-4cfd964c08d9|Hypercar": {
+    "tunerfest": "Hennesey Venom F5",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Hennessey",
+      "model": "Venom F5",
+      "year": 2020
+    }
+  },
+  "ba0e471f-03f9-4c9f-baa5-a327675b1922|Hypercar": {
+    "tunerfest": "Hyperion XP-1 Warp Drive",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Hyperion",
+      "model": "XP-1 Warp Drive",
+      "year": 2022
+    }
+  },
+  "377cbf15-4387-4c19-ab43-315a5849ebeb|Hypercar": {
+    "tunerfest": "Ivory-Tower Aezus",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ivory-Tower",
+      "model": "Aezus",
+      "year": 2024
+    }
+  },
+  "09c7567d-6c4b-4f18-a2f7-28c493168c7e|Hypercar": {
+    "tunerfest": "Ivory-Tower Aezus Chase Squad Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ivory-Tower",
+      "model": "Aezus Chase Squad Ed.",
+      "year": 2024
+    }
+  },
+  "e4573481-b2e9-4e40-b83b-e2dc00e59c68|Hypercar": {
+    "tunerfest": "Ivory-Tower Aezus Stealth Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Ivory-Tower",
+      "model": "Aezus – Stealth Edition",
+      "year": 2024
+    }
+  },
+  "20343097-a8a5-491c-acce-b851483d26a4|Hypercar": {
+    "tunerfest": "Jaguar C-X75 Concept",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Jaguar",
+      "model": "C-X75 Concept",
+      "year": 2013
+    }
+  },
+  "aace9f92-decb-4225-911a-b9aca874d5af|Hypercar": {
+    "tunerfest": "Jaguar C-X75 Concept Exo Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Jaguar",
+      "model": "C-X75 Concept Exo Edition",
+      "year": 2013
+    }
+  },
+  "0d05c894-9b01-45a0-98e7-2cfc1c8953f3|Hypercar": {
+    "tunerfest": "Jaguar C-X75 Concept Lunar Year Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Jaguar",
+      "model": "C-X75 Concept Lunar Year Edition",
+      "year": 2013
+    }
+  },
+  "c5ff7422-46e1-4954-9bb6-d912072c198b|Hypercar": {
+    "tunerfest": "Jaguar XJ220",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Jaguar",
+      "model": "XJ220",
+      "year": 1992
+    }
+  },
+  "b5dd8ead-f691-4c6c-825a-45114efe6637|Hypercar": {
+    "tunerfest": "Koenigsegg Agera R",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "Agera R",
+      "year": 2012
+    }
+  },
+  "7f5ea18f-00c5-4bb9-a1c5-4a41113efd81|Hypercar": {
+    "tunerfest": "Koenigsegg CCR",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "CCR",
+      "year": 2004
+    }
+  },
+  "86437db6-7372-4135-be61-d15673d2feb6|Hypercar": {
+    "tunerfest": "Koenigsegg Gemera",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "Gemera",
+      "year": 2020
+    }
+  },
+  "daa8f9d0-bbbb-4dee-bd9b-409842cf00d9|Hypercar": {
+    "tunerfest": "Koenigsegg Gemera OutClassed Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "Gemera Outclassed Edition",
+      "year": 2020
+    }
+  },
+  "1e73ee2f-f167-49ad-9313-8408e1a9e2d5|Hypercar": {
+    "tunerfest": "Koenigsegg Jesko",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "Jesko",
+      "year": 2020
+    }
+  },
+  "e111e2ac-5ca4-4c94-90fd-00a58a900906|Hypercar": {
+    "tunerfest": "Koenigsegg One:1",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "One:1",
+      "year": 2014
+    }
+  },
+  "0c12eb52-8d0a-494d-9ea1-4faf3c7af825|Hypercar": {
+    "tunerfest": "Koenigsegg Regera",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Koenigsegg",
+      "model": "Regera",
+      "year": 2015
+    }
+  },
+  "b624e34e-47b0-49b6-a9e7-6c5946c6b1dd|Hypercar": {
+    "tunerfest": "KTM X-Bow GTX",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "KTM",
+      "model": "X-Bow GTX",
+      "year": 2020
+    }
+  },
+  "a4c93fd9-b06e-44b9-8ee2-7439e5d50ac6|Hypercar": {
+    "tunerfest": "Lamborghini Aventador LP 700-4",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Aventador LP 700-4",
+      "year": 2012
+    }
+  },
+  "f51c0b66-4a9a-40d0-bf73-b1f5c974563e|Hypercar": {
+    "tunerfest": "Lamborghini Centenario Roadster",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Centenario Roadster",
+      "year": 2016
+    }
+  },
+  "712a23db-8673-4c3f-bdc1-0dc4c8f6fc0b|Hypercar": {
+    "tunerfest": "Lamborghini Countach LPI 800-4",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Countach LPI 800-4",
+      "year": 2021
+    }
+  },
+  "26504fab-34f6-4bd6-ad58-46d639a3c261|Hypercar": {
+    "tunerfest": "Lamborghini Egoista",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Egoista",
+      "year": 2013
+    }
+  },
+  "9f674992-2cd9-45a0-a7b9-418099f5b4b8|Hypercar": {
+    "tunerfest": "Lamborghini FENOMENO",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Fenomeno",
+      "year": 2025
+    }
+  },
+  "89239395-b5a8-4ecf-bc6e-a4b56dee7822|Hypercar": {
+    "tunerfest": "Lamborghini Huracan Performante",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Huracan Performante",
+      "year": 2018
+    }
+  },
+  "bbac37c4-b87b-4f0f-9322-f4c7877bfa57|Hypercar": {
+    "tunerfest": "Lamborghini Reventón",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Reventon",
+      "year": 2007
+    }
+  },
+  "c2b9052f-2a24-4b83-b9d2-99f05bfd841e|Hypercar": {
+    "tunerfest": "Lamborghini Revuelto",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Revuelto",
+      "year": 2023
+    }
+  },
+  "da5f1c1e-d912-4998-9762-8bdf53751994|Hypercar": {
+    "tunerfest": "Lamborghini SC20",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "SC20",
+      "year": 2020
+    }
+  },
+  "d41d91f4-d682-4282-88fa-a0ade01efe63|Hypercar": {
+    "tunerfest": "Lamborghini Sian Roadster",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Sian Roadster",
+      "year": 2020
+    }
+  },
+  "7a49634a-db7a-4c3d-ba7d-6ea0c793f22a|Hypercar": {
+    "tunerfest": "Lamborghini Temerario",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Temerario",
+      "year": 2024
+    }
+  },
+  "412a9eac599c|Hypercar": {
+    "tunerfest": "Lamborghini TEMERARIO ALLEGGERITA PACKAGE",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Temerario Alleggerita Package",
+      "year": 2025
+    }
+  },
+  "e4717b65-e78e-4305-8b7a-dc896ba93388|Hypercar": {
+    "tunerfest": "Lamborghini Terzo Millennio",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Terzo Millennio",
+      "year": 2017
+    }
+  },
+  "51ab6d1e-8991-4a8b-865f-257e5056a3ef|Hypercar": {
+    "tunerfest": "Lamborghini Veneno",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Veneno",
+      "year": 2013
+    }
+  },
+  "026956ee-280c-41c5-8b40-a4f803226197|Hypercar": {
+    "tunerfest": "Lamborghini Veneno Interception Unit",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lamborghini",
+      "model": "Veneno Interception Unit",
+      "year": 2013
+    }
+  },
+  "6b657ff4-9876-429c-a899-71dcb4535f6e|Hypercar": {
+    "tunerfest": "Liberty Walk McLaren 720S SPIDER",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Liberty Walk",
+      "model": "Mclaren 720S Spider",
+      "year": 2019
+    }
+  },
+  "7e98c071-fd58-44d6-9f3d-97e89af9a783|Hypercar": {
+    "tunerfest": "Lotus Evija",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lotus",
+      "model": "Evija",
+      "year": 2022
+    }
+  },
+  "80c5ff0c-1a66-41a7-a680-b36eb3444261|Hypercar": {
+    "tunerfest": "Lotus Evija Pure Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Lotus",
+      "model": "Evija Pure Edition",
+      "year": 2022
+    }
+  },
+  "e50a1f7a-3203-42bb-85ed-2fdbd5033f53|Hypercar": {
+    "tunerfest": "Maserati Alfieri Concept",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Maserati",
+      "model": "Alfieri",
+      "year": 2014
+    }
+  },
+  "e9be0cac-0159-4954-9d86-7213aa8d1447|Hypercar": {
+    "tunerfest": "Maserati MC12",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Maserati",
+      "model": "MC12",
+      "year": 2004
+    }
+  },
+  "6e089cfc-0a29-4e49-98d3-0845cfc031b4|Hypercar": {
+    "tunerfest": "Maserati MC20",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Maserati",
+      "model": "MC20",
+      "year": 2021
+    }
+  },
+  "7202f9d6-5509-4997-9d75-696e95cb3518|Hypercar": {
+    "tunerfest": "Maserati MC20 Cielo",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Maserati",
+      "model": "MC20 Cielo",
+      "year": 2023
+    }
+  },
+  "f01b47a9-1af6-4319-bd25-d4e7d49493b2|Hypercar": {
+    "tunerfest": "McLaren 12C",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "12C",
+      "year": 2013
+    }
+  },
+  "5077f05f-6ffb-49a8-8adc-f1addfaac8d1|Hypercar": {
+    "tunerfest": "McLaren 720s Spider",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "720S Spider",
+      "year": 2019
+    }
+  },
+  "0f2c556a-ac9c-4da7-8b1f-f1e8b0c7635f|Hypercar": {
+    "tunerfest": "McLaren 720s Spider Blast Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "720S Spider Blast Edition",
+      "year": 2019
+    }
+  },
+  "347fed2f-26ea-433c-94df-51c2a9449361|Hypercar": {
+    "tunerfest": "McLaren 765LT",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "765LT",
+      "year": 2020
+    }
+  },
+  "4d09eb4c-113e-43b3-9335-59709e418e2a|Hypercar": {
+    "tunerfest": "McLaren Elva",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "Elva",
+      "year": 2021
+    }
+  },
+  "3d725880-0cc2-4acf-a617-e90a1e816d14|Hypercar": {
+    "tunerfest": "McLaren F1",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "F1",
+      "year": 1993
+    }
+  },
+  "73c7a488-f47b-431b-9224-a189fc80a7a6|Hypercar": {
+    "tunerfest": "McLaren P1",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "P1",
+      "year": 2013
+    }
+  },
+  "a4f16073-e36f-4d27-b3f8-19677cadeb81|Hypercar": {
+    "tunerfest": "McLaren P1 Gold Line Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "P1 Gold Line Edition",
+      "year": 2013
+    }
+  },
+  "5a6d4ab0-99f1-4446-b066-fcececcaf665|Hypercar": {
+    "tunerfest": "McLaren Senna",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "McLaren",
+      "model": "Senna",
+      "year": 2018
+    }
+  },
+  "62136f15-c169-4307-abd3-850ea10640e9|Hypercar": {
+    "tunerfest": "Mercedes-AMG One",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Mercedes-AMG",
+      "model": "AMG-One",
+      "year": 2022
+    }
+  },
+  "a9f3fa28-7d24-4882-92bd-71ce582ac87f|Hypercar": {
+    "tunerfest": "Mercedes-AMG ONE Motorsport Styling Package Star Pattern",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Mercedes-AMG",
+      "model": "One Motorsport Styling Package Star Pattern",
+      "year": 2022
+    }
+  },
+  "525ccbef-d00a-47d8-919d-dd390ac9265e|Hypercar": {
+    "tunerfest": "Mercedes-Benz Vision EQ Silver Arrow",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Mercedes-Benz",
+      "model": "Vision EQ Silver Arrow",
+      "year": 2018
+    }
+  },
+  "31c3dafc-ecf8-4c47-9753-3e3281b4f49a|Hypercar": {
+    "tunerfest": "Nissan GT-R50 by Italdesign",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Nissan",
+      "model": "GT-R50 by Italdesign",
+      "year": 2021
+    }
+  },
+  "38849208-5f10-493d-a078-4443ed44e9fc|Hypercar": {
+    "tunerfest": "Nissan R390 GT1 Road Version",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Nissan",
+      "model": "R390 GT1 Road Version",
+      "year": 1998
+    }
+  },
+  "e8f897df-e3a5-47cb-b6ee-c3eb8d948bb5|Hypercar": {
+    "tunerfest": "Noble M500",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Noble",
+      "model": "M500",
+      "year": 2022
+    }
+  },
+  "f4cfd80b-80d1-4039-9fbe-df4d572ac597|Hypercar": {
+    "tunerfest": "Noble M600",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Noble",
+      "model": "M600",
+      "year": 2010
+    }
+  },
+  "8f434414-35ca-4beb-8aa9-b35ea6b2bd4d|Hypercar": {
+    "tunerfest": "Noble M600 Lunar Year Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Noble",
+      "model": "M600 Lunar Year Ed.",
+      "year": 2020
+    }
+  },
+  "594fecff-812e-43ad-95de-676721c831d1|Hypercar": {
+    "tunerfest": "Pagani Huayra",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Pagani",
+      "model": "Huayra",
+      "year": 2012
+    }
+  },
+  "4bbae9a5-f05f-4ad7-948b-37c3635132d6|Hypercar": {
+    "tunerfest": "Pagani Huayra Rubicone Edizione",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Pagani",
+      "model": "Huayra Rubicone Edizione",
+      "year": 2012
+    }
+  },
+  "GjzErfUiwRdm6q9DT23qs9|Hypercar": {
+    "tunerfest": "Pagani IMOLA",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Pagani",
+      "model": "Imola",
+      "year": 2021
+    }
+  },
+  "83a33fb8-7c7b-444e-9d9c-d09809ef9334|Hypercar": {
+    "tunerfest": "Pagani Utopia",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Pagani",
+      "model": "Utopia",
+      "year": 2023
+    }
+  },
+  "c8017d7f-2134-40cb-ade9-7d1250f47d4b|Hypercar": {
+    "tunerfest": "Pagani Zonda F",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Pagani",
+      "model": "Zonda F",
+      "year": 2005
+    }
+  },
+  "ecbe777b-eac6-4177-8c60-616c91845d68|Hypercar": {
+    "tunerfest": "Pagani Zonda F Primary Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Pagani",
+      "model": "Zonda F Primary Edition",
+      "year": 2005
+    }
+  },
+  "ae7c5e58-cca2-4697-94cd-29d534d251a3|Hypercar": {
+    "tunerfest": "Porsche 911 GT1 Straßenversion (993)",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "911 GT1 Straβenversion (993)",
+      "year": 1996
+    }
+  },
+  "643370bf-0e0a-4040-979c-8c7c3f56b2fc|Hypercar": {
+    "tunerfest": "Porsche 911 GT3 RS Chase Squad Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "911 GT3 RS Chase Squad Ed.",
+      "year": 2023
+    }
+  },
+  "cc6277dd-9f68-46d1-a7ff-1407d3850d40|Hypercar": {
+    "tunerfest": "Porsche 918 Spyder",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "918 Spyder",
+      "year": 2015
+    }
+  },
+  "ad428f7b-4915-47bd-a93c-5571bf73209b|Hypercar": {
+    "tunerfest": "Porsche 918 Spyder Silvery Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "918 Spyder Silvery Edition",
+      "year": 2015
+    }
+  },
+  "3c26373e-b6e3-4fa1-8572-4d7c5226f443|Hypercar": {
+    "tunerfest": "Porsche 919 Street",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "919 Street",
+      "year": 2017
+    }
+  },
+  "89bf0edc-e4c8-4e06-8188-a0c839a60f5e|Hypercar": {
+    "tunerfest": "Porsche Carrera GT",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "Carrera GT",
+      "year": 2003
+    }
+  },
+  "471d20e0-a1eb-4244-9a5f-e67347d97c65|Hypercar": {
+    "tunerfest": "Porsche Carrera GT Ahead Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "Carrera GT AHEAD Edition",
+      "year": 2003
+    }
+  },
+  "aa253312-23e8-42a9-8ec1-800c55da6ba8|Hypercar": {
+    "tunerfest": "Porsche Carrera GT Green Flash Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Porsche",
+      "model": "Carrera GT Green Flash Edition",
+      "year": 2003
+    }
+  },
+  "5bcaace7-28b6-4c4b-8619-ca2d1ef3779c|Hypercar": {
+    "tunerfest": "Proto Flashback",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "PROTO",
+      "model": "FLASHBACK",
+      "year": 1986
+    }
+  },
+  "2a43b546-a2c1-43b8-aa61-30f94de82c36|Hypercar": {
+    "tunerfest": "Proto Lucky-One",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "PROTO",
+      "model": "Lucky-One",
+      "year": 2022
+    }
+  },
+  "e4fd4750-dbb0-47de-8bab-9288db87a1af|Hypercar": {
+    "tunerfest": "Proto Lucky-One Marble Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "PROTO",
+      "model": "LUCKY-ONE Marble Edition",
+      "year": 2022
+    }
+  },
+  "b2c0f9d9-9786-4f24-9f8e-15210669e77a|Hypercar": {
+    "tunerfest": "Renault TreZor Concept",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Renault",
+      "model": "TreZor",
+      "year": 2016
+    }
+  },
+  "394d13e3-d7c2-4d24-b853-e258271628b3|Hypercar": {
+    "tunerfest": "Rimac Nevera",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Rimac",
+      "model": "Nevera",
+      "year": 2022
+    }
+  },
+  "2157f09e-3339-409b-ad44-1eca75c05fad|Hypercar": {
+    "tunerfest": "Rimac Nevera Time Attack Ed.",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Rimac",
+      "model": "Nevera Time Attack Ed.",
+      "year": 2023
+    }
+  },
+  "3a7d13fc-31b8-4c86-9e9a-5954a46d8759|Hypercar": {
+    "tunerfest": "Saleen S7 Twin-Turbo",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Saleen",
+      "model": "S7 Twin-Turbo",
+      "year": 2005
+    }
+  },
+  "2ad07f11-122b-47f1-94ea-694afe5040f0|Hypercar": {
+    "tunerfest": "Saleen S7 Twin-Turbo Glacier Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Saleen",
+      "model": "S7 Twin-Turbo Glacier Edition",
+      "year": 2005
+    }
+  },
+  "b1fff8d7-356c-4ebe-a5d6-5e5957f087aa|Hypercar": {
+    "tunerfest": "Touring Superleggera Arese RH95",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Touring Superleggera",
+      "model": "Arese RH95",
+      "year": 2025
+    }
+  },
+  "5ec062317c9f|Hypercar": {
+    "tunerfest": "W Motors Fenyr Supersport",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "W Motors",
+      "model": "Fenyr Supersport",
+      "year": 2021
+    }
+  },
+  "e23a322a-7752-4d0c-bbfb-505103e61c32|Hypercar": {
+    "tunerfest": "W Motors Fenyr Supersport",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "W Motors",
+      "model": "Fenyr Supersport",
+      "year": 2021
+    }
+  },
+  "b4744317-38e9-42f6-a300-0fd5db9f0dd5|Hypercar": {
+    "tunerfest": "W Motors Fenyr Supersport Radiant ED.",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "W Motors",
+      "model": "Fenyr Supersport Radiant Ed.",
+      "year": 2021
+    }
+  },
+  "99fc6d9b-61d2-488b-a206-6ba3826a03c6|Hypercar": {
+    "tunerfest": "W Motors Lykan Hypersport",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "W Motors",
+      "model": "Lykan Hypersport",
+      "year": 2017
+    }
+  },
+  "1e0e633b-29a5-419d-a27c-9f1deb6a6fc2|Hypercar": {
+    "tunerfest": "W Motors Lykan Hypersport Chase Squad Edition",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "W Motors",
+      "model": "Lykan Hypersport Chase Squad Ed.",
+      "year": 2017
+    }
+  },
+  "SF1JO0mWsGhz1DsAedyvlk|Hypercar": {
+    "tunerfest": "Zenvo AURORA AGIL",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Zenvo",
+      "model": "Aurora Agil",
+      "year": 2026
+    }
+  },
+  "6ae32473-174a-4e64-a358-36b5e6f4b471|Hypercar": {
+    "tunerfest": "Zenvo TSR-S",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Zenvo",
+      "model": "TSR-S",
+      "year": 2020
+    }
+  },
+  "122ebf3c-1140-4cea-b082-2bbaf4b1ef2e|Hypercar": {
+    "tunerfest": "Zenvo TSR-S Shmee150",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Zenvo",
+      "model": "TSR-SSHMEE150",
+      "year": 2020
+    }
+  },
+  "f9ee1e67-cf34-4f04-bba6-e392c298da48|Monster Truck": {
+    "tunerfest": "Abarth 500·",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Abarth",
+      "model": 500,
+      "year": 1930
+    }
+  },
+  "56763ace-5ca5-417d-95dc-b6e02cb6670e|Monster Truck": {
+    "tunerfest": "Chevrolet Camaro SS",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Chevrolet",
+      "model": "Camaro SS",
+      "year": 2010
+    }
+  },
+  "94feaa0c-d61e-4d5d-891f-07e8c2e3bd6b|Monster Truck": {
+    "tunerfest": "Chevrolet Silverado 1500",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Chevrolet",
+      "model": "Silverado 1500",
+      "year": 2010
+    }
+  },
+  "682ff0bf-0ca6-4944-a803-1495c6b7c0da|Monster Truck": {
+    "tunerfest": "Delorean DMC-12",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "DeLorean",
+      "model": "DMC-12 Monster Truck Edition",
+      "year": 1981
+    }
+  },
+  "dc3acdec-1e97-4d08-b3e0-e447a3e5a5eb|Monster Truck": {
+    "tunerfest": "Dodge Challenger SRT-8 392 ",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Dodge",
+      "model": "Challenger SRT-8 392",
+      "year": 2012
+    }
+  },
+  "3b2a7be6-059a-426a-8698-1774d440b624|Monster Truck": {
+    "tunerfest": "Ford F-150 SVT Raptor",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Ford",
+      "model": "F-150 SVT Raptor",
+      "year": 2010
+    }
+  },
+  "7132c2e0-8322-4476-9c51-789146269ad0|Monster Truck": {
+    "tunerfest": "Ford F150 RAPTOR RACE TRUCK RED BULL ED.",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Ford",
+      "model": "F-150 Raptor Race Truck Red Bull Ed.",
+      "year": 2017
+    }
+  },
+  "7ee09db7-9cb7-408c-bed8-65daf3c44921|Monster Truck": {
+    "tunerfest": "Ford Mustang GT",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Ford",
+      "model": "Mustang GT",
+      "year": 2011
+    }
+  },
+  "3da4e42c-b656-480d-9e84-b41be9d19673|Monster Truck": {
+    "tunerfest": "Hummer H1 Alpha",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Hummer",
+      "model": "H1 Alpha",
+      "year": 2006
+    }
+  },
+  "27299385-f5e3-45a5-963d-710e6156f2cd|Monster Truck": {
+    "tunerfest": "Jeep Grand Cherokee SRT8",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Jeep®",
+      "model": "Grand Cherokee SRT8® 2012",
+      "year": 2012
+    }
+  },
+  "e13d02d5-eba9-484b-9415-7ea380fb60dd|Monster Truck": {
+    "tunerfest": "Nissan 370Z (Z34)",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Nissan",
+      "model": "370Z (Z34)",
+      "year": 2013
+    }
+  },
+  "f83b4cda-e4a6-4a0f-b0f1-84d8ce0a1f41|Monster Truck": {
+    "tunerfest": "Nissan Skyline GT-R (R34)",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34)",
+      "year": 2002
+    }
+  },
+  "0000852b-ab2a-466c-bd9b-e001dfb700b7|Monster Truck": {
+    "tunerfest": "Proto HuP One",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "PROTO",
+      "model": "HuP ONE",
+      "year": 1930
+    }
+  },
+  "bde4beb2-3332-4b12-808b-12f2d2261cc6|Monster Truck": {
+    "tunerfest": "Volkswagen Kombi High School Edition",
+    "ref": {
+      "category": "Monster Truck",
+      "brand": "Volkswagen",
+      "model": "Kombi High School Edition",
+      "year": 1966
+    }
+  },
+  "71742fea-4434-4b93-a884-c215a6345640|Motocross": {
+    "tunerfest": "Kawasaki KX450F",
+    "ref": {
+      "category": "Motocross",
+      "brand": "Kawasaki",
+      "model": "KX450F",
+      "year": 2015
+    }
+  },
+  "36747b80-120e-4fba-bf44-9488ffda288d|Motocross": {
+    "tunerfest": "KTM 450 EXC",
+    "ref": {
+      "category": "Motocross",
+      "brand": "KTM",
+      "model": "450 EXC",
+      "year": 2015
+    }
+  },
+  "35b936b0-deb3-4142-aa38-5943738e2af6|Motocross": {
+    "tunerfest": "KTM 450 EXC Night Hawk Edition",
+    "ref": {
+      "category": "Motocross",
+      "brand": "KTM",
+      "model": "450 EXC Nighthawk Edition",
+      "year": 2015
+    }
+  },
+  "a6589376-fa59-491a-9b2d-e9283dc50070|Motocross": {
+    "tunerfest": "KTM 450 EXC Red Bull Edition",
+    "ref": {
+      "category": "Motocross",
+      "brand": "KTM",
+      "model": "450 EXC Redbull",
+      "year": 2015
+    }
+  },
+  "b34fc95a-cc59-445c-a2e6-8cfe72d0bf19|Motocross": {
+    "tunerfest": "KTM 450 EXC Robbie Maddison Edition",
+    "ref": {
+      "category": "Motocross",
+      "brand": "KTM",
+      "model": "450 EXC Robbie Maddison Edition",
+      "year": 2015
+    }
+  },
+  "1ec7f416-49fd-4d87-ab8c-21d25772e00d|Motocross": {
+    "tunerfest": "Suzuki RM-Z450",
+    "ref": {
+      "category": "Motocross",
+      "brand": "Suzuki",
+      "model": "RM-Z 450",
+      "year": 2016
+    }
+  },
+  "ca42516a-e0cc-42f4-8c9c-5a19e91206d9|Motocross": {
+    "tunerfest": "Yamaha YZ450F",
+    "ref": {
+      "category": "Motocross",
+      "brand": "Yamaha",
+      "model": "YZ450F",
+      "year": 2018
+    }
+  },
+  "accb5823-432d-4cef-abf4-9d050f0111e8|Racing": {
+    "tunerfest": "Acura NSX GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Acura",
+      "model": "NSX GT3 ",
+      "year": 2017
+    }
+  },
+  "7942b1d2-23e6-4c15-8cd4-bd273e075506|Racing": {
+    "tunerfest": "Alfa Romeo 8C Competizione",
+    "ref": {
+      "category": "Racing",
+      "brand": "Alfa Romeo",
+      "model": "8C Competizione",
+      "year": 2007
+    }
+  },
+  "tc4RDa5HMhGDlAky9dI2pI|Racing": {
+    "tunerfest": "Alpine ALPENGLOW Hy6 Concept",
+    "ref": {
+      "category": "Racing",
+      "brand": "Alpine",
+      "model": "Alpenglow Hy6 Concept",
+      "year": 2024
+    }
+  },
+  "fadb8f1d-0a96-468d-ab03-c14524bee21d|Racing": {
+    "tunerfest": "Aston Martin Vulcan",
+    "ref": {
+      "category": "Racing",
+      "brand": "Aston Martin",
+      "model": "Vulcan",
+      "year": 2016
+    }
+  },
+  "f6736587-d067-4411-bd73-a6aaefcfd1fb|Racing": {
+    "tunerfest": "Aston Martin Vulcan The Duke",
+    "ref": {
+      "category": "Racing",
+      "brand": "Aston Martin",
+      "model": "Vulcan The Duke",
+      "year": 2016
+    }
+  },
+  "da85415b-5ac2-486a-a8fa-acbc230af9a0|Racing": {
+    "tunerfest": "Audi R8 LMS GT2",
+    "ref": {
+      "category": "Racing",
+      "brand": "Audi",
+      "model": "R8 LMS GT2",
+      "year": 2020
+    }
+  },
+  "50923b35-b5d3-41b7-87ea-84f631b958fe|Racing": {
+    "tunerfest": "Audi RS3 LMS",
+    "ref": {
+      "category": "Racing",
+      "brand": "Audi",
+      "model": "RS 3 LMS",
+      "year": 2017
+    }
+  },
+  "3cbfa7e7-a9b0-4284-b281-13ca7acc6969|Racing": {
+    "tunerfest": "Bentley Continental Supersports",
+    "ref": {
+      "category": "Racing",
+      "brand": "Bentley",
+      "model": "Continental Supersports",
+      "year": 2010
+    }
+  },
+  "4lZaZbO38hp3YCZzsbLDFK|Racing": {
+    "tunerfest": "BMW 3.0 CSL",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "3.0 CSL",
+      "year": 1975
+    }
+  },
+  "4lZaZbO38hp3YCZzsTmLNa|Racing": {
+    "tunerfest": "BMW M Hybrid V8 No.15",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "M Hybrid V8 No.15",
+      "year": 2024
+    }
+  },
+  "4dbeba97-6492-49ea-b396-15e3f5f72261|Racing": {
+    "tunerfest": "BMW M Hybrid V8 No.20",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "M Hybrid V8 No.20",
+      "year": 2024
+    }
+  },
+  "1cd0d8c6-d5b8-46fa-a837-b048168cc57c|Racing": {
+    "tunerfest": "BMW M Performance M4 Racing",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "M Performance M4 Racing",
+      "year": 2014
+    }
+  },
+  "a9eb7cbb-62fc-4d05-8a99-c856ef14dabe|Racing": {
+    "tunerfest": "BMW M6 GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "M6 GT3 ",
+      "year": 2016
+    }
+  },
+  "772f08be-13a4-4f8f-8946-354fd7c92998|Racing": {
+    "tunerfest": "BMW S1000RR",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "S1000RR",
+      "year": 2015
+    }
+  },
+  "8b45dae9-eece-4a57-b3f6-5bac5a817353|Racing": {
+    "tunerfest": "BMW Z4 GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "BMW",
+      "model": "Z4 GT3 ",
+      "year": 2011
+    }
+  },
+  "2b3c28c8-681b-41e6-b12e-dc9a7c3de449|Racing": {
+    "tunerfest": "Bugatti Bolide",
+    "ref": {
+      "category": "Racing",
+      "brand": "Bugatti",
+      "model": "Bolide",
+      "year": 2020
+    }
+  },
+  "63d4db01-4e89-4fe8-868d-bef7840e6705|Racing": {
+    "tunerfest": "Bugatti Vision GT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Bugatti",
+      "model": "Vision GT",
+      "year": 2015
+    }
+  },
+  "ae6ae730-a073-4be0-b88d-3c5e0123b150|Racing": {
+    "tunerfest": "Cadillac Escalade",
+    "ref": {
+      "category": "Racing",
+      "brand": "Cadillac",
+      "model": "Escalade",
+      "year": 2012
+    }
+  },
+  "ccb58677-0fbe-496c-b47f-0969a2a7c53e|Racing": {
+    "tunerfest": "Chevrolet Camaro RS",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Camaro RS",
+      "year": 1969
+    }
+  },
+  "1781631a-bd48-4a12-8cbd-a56c83c320bc|Racing": {
+    "tunerfest": "Chevrolet Camaro SS",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Camaro SS",
+      "year": 2010
+    }
+  },
+  "8098fe93-1c78-4e5f-96d7-82faaf1d4a9b|Racing": {
+    "tunerfest": "Chevrolet Corvette C3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Corvette C3",
+      "year": 1968
+    }
+  },
+  "20a8ffe3-bcab-4243-8647-1631eaa6179a|Racing": {
+    "tunerfest": "Chevrolet Corvette C3 F1R3 Ed.",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Corvette C3 F1R3 Ed.",
+      "year": 1968
+    }
+  },
+  "9b384e7f-aecf-429c-9f64-bd940ed58b8b|Racing": {
+    "tunerfest": "Chevrolet Corvette C6R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Corvette C6R",
+      "year": 2005
+    }
+  },
+  "913d01bc-5f38-42b7-ac10-a43276e54bac|Racing": {
+    "tunerfest": "Chevrolet Corvette C8.R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Corvette C8.R",
+      "year": 2020
+    }
+  },
+  "21376b8e-8c74-46a1-9410-bdac019aad44|Racing": {
+    "tunerfest": "Chevrolet Impala Sport Sedan",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Impala Sport Sedan",
+      "year": 1967
+    }
+  },
+  "7ca7d027-68ed-48c3-83e4-745f8ec81210|Racing": {
+    "tunerfest": "Chevrolet Silverado 1500",
+    "ref": {
+      "category": "Racing",
+      "brand": "Chevrolet",
+      "model": "Silverado 1500",
+      "year": 2009
+    }
+  },
+  "8b310067-3a8e-4d10-a522-d6631b79c2f6|Racing": {
+    "tunerfest": "Dodge Challenger SRT-8 392",
+    "ref": {
+      "category": "Racing",
+      "brand": "Dodge",
+      "model": "Challenger SRT-8 392",
+      "year": 2012
+    }
+  },
+  "dbb9758e-7ded-4321-9aea-ec6bd8e68a9c|Racing": {
+    "tunerfest": "Dodge Charger R/T Hemi",
+    "ref": {
+      "category": "Racing",
+      "brand": "Dodge",
+      "model": "Charger R/T Hemi",
+      "year": 1969
+    }
+  },
+  "21b651df-db16-4633-a99f-346ac21f576e|Racing": {
+    "tunerfest": "Dodge Charger SRT-8",
+    "ref": {
+      "category": "Racing",
+      "brand": "Dodge",
+      "model": "Charger SRT-8 ",
+      "year": 2012
+    }
+  },
+  "515c9a12-0627-431b-a643-e71415f7a98f|Racing": {
+    "tunerfest": "Dodge Viper Competition Coupe ",
+    "ref": {
+      "category": "Racing",
+      "brand": "Dodge",
+      "model": "Viper Competition Coupe",
+      "year": 2003
+    }
+  },
+  "0b4a3048-32fc-4fff-bcf9-d328ef173b85|Racing": {
+    "tunerfest": "Ducati Panigale R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ducati",
+      "model": "Panigale R ",
+      "year": 2015
+    }
+  },
+  "66835eed-443b-4b45-ad6a-283e4562ebc1|Racing": {
+    "tunerfest": "Ferrari 365 GTB4 Competizione",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "365 GTB/4 Competizione (Daytona)",
+      "year": 1971
+    }
+  },
+  "b279c25c-097e-4c31-9658-d5f3bf32238f|Racing": {
+    "tunerfest": "Ferrari 458 Italia GT2",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "458 Italia GT2",
+      "year": 2011
+    }
+  },
+  "aaea1fc4-0999-47f5-bf41-4bf49865f9c4|Racing": {
+    "tunerfest": "Ferrari 488 GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "488 GT3",
+      "year": 2016
+    }
+  },
+  "88fc16b1-bf9e-4806-96df-0f4813c08408|Racing": {
+    "tunerfest": "Ferrari 488 GT3 AF Corse",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "488 GT3 AF Corse",
+      "year": 2016
+    }
+  },
+  "75d5c4ac-eba0-441c-a7fa-7760e0982074|Racing": {
+    "tunerfest": "Ferrari 599XX Evo",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "599XX Evo",
+      "year": 2011
+    }
+  },
+  "f40cb053-4a0c-40f1-bccb-d23e80331981|Racing": {
+    "tunerfest": "Ferrari F40 LM",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "F40 LM",
+      "year": 1989
+    }
+  },
+  "fc43ca41-cfb7-4786-8e68-1c5d930f9401|Racing": {
+    "tunerfest": "Ferrari FXX K",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ferrari",
+      "model": "FXX K",
+      "year": 2014
+    }
+  },
+  "9d57beab-34f3-46ad-bb8d-cb1ca8bff7a4|Racing": {
+    "tunerfest": "Ford F-150 SVT Raptor",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ford",
+      "model": "F-150 SVT Raptor",
+      "year": 2010
+    }
+  },
+  "a33bf747-6615-4e37-8b27-e634c0f4a8d4|Racing": {
+    "tunerfest": "Ford Focus RS",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ford",
+      "model": "Focus RS",
+      "year": 2010
+    }
+  },
+  "038d612c-c9a6-4024-81a7-4005b6d964c8|Racing": {
+    "tunerfest": "Ford GT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ford",
+      "model": "GT",
+      "year": 2005
+    }
+  },
+  "fa70fde3-f019-43f1-b83a-81e6ef6ec5c7|Racing": {
+    "tunerfest": "Ford GT Airfoil Edition",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ford",
+      "model": "GT Airfoil Edition",
+      "year": 2016
+    }
+  },
+  "061212f4-dec0-478f-8469-131825a1ad23|Racing": {
+    "tunerfest": "Ford GT Le Mans Race Car",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ford",
+      "model": "GT Le Mans Race Car",
+      "year": 2016
+    }
+  },
+  "12cf3b43-3f81-483b-998c-679e53d3d8c1|Racing": {
+    "tunerfest": "Ford Mustang GT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ford",
+      "model": "Mustang GT",
+      "year": 2011
+    }
+  },
+  "3b3fb4ae-8780-4601-9f8f-2631e1b3f0c0|Racing": {
+    "tunerfest": "Forsberg Racing Nissan GT-R Nismo GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Forsberg Racing",
+      "model": "Nissan GT-R Nismo GT3",
+      "year": 2020
+    }
+  },
+  "371d676d-b621-4926-b1e7-6dce48f13c34|Racing": {
+    "tunerfest": "Gordon Murray Automotive T.50s",
+    "ref": {
+      "category": "Racing",
+      "brand": "Gordon Murray Automobile",
+      "model": "T.50s",
+      "year": 2024
+    }
+  },
+  "8007c455-bc14-480d-9d16-b419a82a9ad1|Racing": {
+    "tunerfest": "Hoonigan Audi S1 e-tron quattro Hoonitron",
+    "ref": {
+      "category": "Racing",
+      "brand": "Hoonigan",
+      "model": "AUDI S1 e-tron quattro Hoonitron",
+      "year": 2021
+    }
+  },
+  "32286b94-5fbf-4b4b-bdbb-480be4100131|Racing": {
+    "tunerfest": "Ivory-Tower AEZUS GT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Ivory-Tower",
+      "model": "Aezus GT",
+      "year": 2025
+    }
+  },
+  "ca324d8f-d5d3-4fd4-bd11-f0e668feb00e|Racing": {
+    "tunerfest": "Kawasaki GPZ 900 R `Ninja`",
+    "ref": {
+      "category": "Racing",
+      "brand": "Kawasaki",
+      "model": "GPZ 900 R Ninja",
+      "year": 1984
+    }
+  },
+  "8b93e747-c3ed-4a75-9c18-470ef666d320|Racing": {
+    "tunerfest": "Kawasaki Ninja H2",
+    "ref": {
+      "category": "Racing",
+      "brand": "Kawasaki",
+      "model": "Ninja H2",
+      "year": 2015
+    }
+  },
+  "d5d0073c-14af-43f2-924d-e65c80a259ff|Racing": {
+    "tunerfest": "Kawasaki Z1000 ABS",
+    "ref": {
+      "category": "Racing",
+      "brand": "Kawasaki",
+      "model": "Z1000 ABS",
+      "year": 2015
+    }
+  },
+  "eda7fa1a-ec61-4a32-a95b-9ccdd3c0070c|Racing": {
+    "tunerfest": "Koenigsegg CCGT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Koenigsegg",
+      "model": "CCGT",
+      "year": 2007
+    }
+  },
+  "8174a3cb-0b3e-4e11-a1ac-f98305fc09df|Racing": {
+    "tunerfest": "KTM 1190 RC8 R Power Track Edition",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "1190 RC8 R Track Power Track Edition",
+      "year": 2015
+    }
+  },
+  "fac6cdc6-bdae-4b09-9c16-74e49b2a0d66|Racing": {
+    "tunerfest": "KTM 1190 RC8 R Track",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "1190 RC8 R Track",
+      "year": 2015
+    }
+  },
+  "862d4d91-a9ec-4d6f-92a5-771ff6fcca92|Racing": {
+    "tunerfest": "KTM RC16 Red Bull Team",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "RC16 - Red Bull Team",
+      "year": 2022
+    }
+  },
+  "43272df1-02ac-4534-8fe1-5c36d534511a|Racing": {
+    "tunerfest": "KTM RC16 Tech 3 Team",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "RC16 - Tech 3 Team",
+      "year": 2022
+    }
+  },
+  "1911e9d4-aa35-4a72-862e-767a212e3b0c|Racing": {
+    "tunerfest": "KTM X-Bow GT2",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "X-Bow GT2",
+      "year": 2020
+    }
+  },
+  "a5161fdb-0e53-42c2-9173-7ebab7fc45f9|Racing": {
+    "tunerfest": "KTM X-Bow GT4",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "X-Bow GT4",
+      "year": 2016
+    }
+  },
+  "29c35a03-d76c-4e89-90db-424b570de242|Racing": {
+    "tunerfest": "KTM X-Bow GT4 Raw Edition",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "X-Bow GT4 Raw Edition",
+      "year": 2016
+    }
+  },
+  "f57eb940-36fe-4ee0-9932-409c62ab541a|Racing": {
+    "tunerfest": "KTM X-Bow R Experience Red Bull Ring",
+    "ref": {
+      "category": "Racing",
+      "brand": "KTM",
+      "model": "X-BOW R Experience Red Bull Ring",
+      "year": 2016
+    }
+  },
+  "32e42f95-8f04-483e-b97d-d68be0d219df|Racing": {
+    "tunerfest": "Lamborghini Essenza SCV12",
+    "ref": {
+      "category": "Racing",
+      "brand": "Lamborghini",
+      "model": "Essenza SCV12",
+      "year": 2020
+    }
+  },
+  "f07fc410-4c72-4c7a-a048-dbcb3ede2542|Racing": {
+    "tunerfest": "Lamborghini Gallardo LP 570-4 Super Trofeo",
+    "ref": {
+      "category": "Racing",
+      "brand": "Lamborghini",
+      "model": "Gallardo LP 570-4 Super Trofeo",
+      "year": 2013
+    }
+  },
+  "c0d8354e-7299-4c51-9cb7-88fefc1c72fb|Racing": {
+    "tunerfest": "Lamborghini Huracan LP620-2 Super Trofeo",
+    "ref": {
+      "category": "Racing",
+      "brand": "Lamborghini",
+      "model": "Huracan LP620-2 Super Trofeo",
+      "year": 2015
+    }
+  },
+  "af6708c2-948b-4a19-9f9b-56d0d210853e|Racing": {
+    "tunerfest": "Lamborghini Murcielago R-GT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Lamborghini",
+      "model": "Murcielago RGT",
+      "year": 2003
+    }
+  },
+  "05f2aba8-7248-4df8-b927-d416f7601862|Racing": {
+    "tunerfest": "Maserati Gran Turismo S",
+    "ref": {
+      "category": "Racing",
+      "brand": "Maserati",
+      "model": "GranTurismo S",
+      "year": 2009
+    }
+  },
+  "4e4ad350-31c3-4189-bdc4-bc7d49a149e4|Racing": {
+    "tunerfest": "Maserati MC12 Versione Corse",
+    "ref": {
+      "category": "Racing",
+      "brand": "Maserati",
+      "model": "MC12 versione Corse",
+      "year": 2006
+    }
+  },
+  "5657bf4d-85ca-4043-a31c-d15918992b91|Racing": {
+    "tunerfest": "Mazda MX-5 ",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mazda",
+      "model": "MX5",
+      "year": 2016
+    }
+  },
+  "897d93d2-c913-4f5c-8dc7-cd8f7d66ae61|Racing": {
+    "tunerfest": "McLaren 12C GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "McLaren",
+      "model": "12C GT3",
+      "year": 2014
+    }
+  },
+  "ff45a770-d051-4941-9651-0c8f8c084466|Racing": {
+    "tunerfest": "McLaren Senna GTR",
+    "ref": {
+      "category": "Racing",
+      "brand": "McLaren",
+      "model": "Senna GTR",
+      "year": 2020
+    }
+  },
+  "a4fe5e19-97fa-40a8-9286-333cb4bb9946|Racing": {
+    "tunerfest": "Mercedes-AMG C 63 Touring Car",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-AMG",
+      "model": "C 63 Touring Car ",
+      "year": 2016
+    }
+  },
+  "0f9ae589-994a-4814-b757-ec8dc82c7d5a|Racing": {
+    "tunerfest": "Mercedes-AMG C-coupé Touring Car",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-AMG",
+      "model": "C-Coupé Touring Car ",
+      "year": 2012
+    }
+  },
+  "bb9d08e8-de7b-411d-a3b0-4ffc3ca39299|Racing": {
+    "tunerfest": "Mercedes-AMG GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-AMG",
+      "model": "GT3",
+      "year": 2015
+    }
+  },
+  "37a86b8e-35aa-4a34-8e0a-ab3105047b2c|Racing": {
+    "tunerfest": "Mercedes-AMG SL 63",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-AMG",
+      "model": "SL 63 ",
+      "year": 2009
+    }
+  },
+  "787baed3-4b83-4803-b4c4-199d2ef81565|Racing": {
+    "tunerfest": "Mercedes-AMG SLS GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-AMG",
+      "model": "SLS GT3",
+      "year": 2011
+    }
+  },
+  "4aaec026-edca-4098-8fae-e8ea7da8b3d3|Racing": {
+    "tunerfest": "Mercedes-Benz 300 SLR Uhlenhaut Coupe",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-Benz",
+      "model": "300 SLR UHLENHAUT COUPE ",
+      "year": 1955
+    }
+  },
+  "fcfd9960-7feb-483f-aca4-23a2b39e8ce5|Racing": {
+    "tunerfest": "Mercedes-Benz SLR Mclaren 722 GT",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mercedes-Benz",
+      "model": "SLR McLaren 722 GT",
+      "year": 2007
+    }
+  },
+  "5373f26c-4500-46aa-96a9-ae67795e007b|Racing": {
+    "tunerfest": "Mini Cooper S",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mini",
+      "model": "Cooper S ",
+      "year": 2010
+    }
+  },
+  "58236fd0-d095-493a-a983-092253f38dea|Racing": {
+    "tunerfest": "Mini Cooper S Checkered Edition",
+    "ref": {
+      "category": "Racing",
+      "brand": "Mini",
+      "model": "Cooper S Checkered Edition",
+      "year": 2010
+    }
+  },
+  "50baf63f-f16f-4dbd-91cb-4b5787264016|Racing": {
+    "tunerfest": "Nissan 370Z (Z34)",
+    "ref": {
+      "category": "Racing",
+      "brand": "Nissan",
+      "model": "370Z (Z34) Racing Ed.",
+      "year": 2013
+    }
+  },
+  "488ec7b4-7ed3-4cc9-810d-c5be4d3799e2|Racing": {
+    "tunerfest": "Nissan GT-R Nismo GT3",
+    "ref": {
+      "category": "Racing",
+      "brand": "Nissan",
+      "model": "GT-R Nismo GT3",
+      "year": 2018
+    }
+  },
+  "45d8856f-081c-4e85-b1c1-59d4a650625e|Racing": {
+    "tunerfest": "Nissan Skyline GT-R (R34)",
+    "ref": {
+      "category": "Racing",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34) Racing Ed.",
+      "year": 2002
+    }
+  },
+  "ce605a36-dc86-4c55-a7e8-d90daff91718|Racing": {
+    "tunerfest": "Pagani Zonda R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Pagani",
+      "model": "Zonda R",
+      "year": 2008
+    }
+  },
+  "5a50b5316c26|Racing": {
+    "tunerfest": "Pontiac GTO THE JUDGE LapMaster SE",
+    "ignore": "nur in Street Tier 2"
+  },
+  "d6441e98-7337-4b72-97cf-c4b52db23a38|Racing": {
+    "tunerfest": "Porsche 911 Carrera RSR Turbo ",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "911 Carrera RSR Turbo",
+      "year": 1974
+    }
+  },
+  "5e25a8b1-4854-4726-95ab-25099bf74142|Racing": {
+    "tunerfest": "Porsche 911 Carrera RSR Turbo Pulse Performance Ed.",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "911 Carrera RSR Turbo Pulse Performance Ed.",
+      "year": 1974
+    }
+  },
+  "189f768e-65c5-4611-8f7d-de9da4c53803|Racing": {
+    "tunerfest": "Porsche 911 GT3 Cup",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "911 GT3 Cup",
+      "year": 2017
+    }
+  },
+  "928564a0-b765-4064-86ca-22c20984c894|Racing": {
+    "tunerfest": "Porsche 917K",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "917K ",
+      "year": 1970
+    }
+  },
+  "94ad3e9a-562a-4b54-bb00-282b0aca2b1a|Racing": {
+    "tunerfest": "Porsche 919 Street Clubsport",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "919 Clubsport",
+      "year": 2017
+    }
+  },
+  "JwaCUGi8mcawHGLDqaMOKf|Racing": {
+    "tunerfest": "Porsche 935",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "935",
+      "year": 2019
+    }
+  },
+  "10c9cdc0-e663-4134-a2c2-3604d3371b17|Racing": {
+    "tunerfest": "Porsche 935 2.0 Coupé `Baby`",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "935 2.0 Coupé Baby",
+      "year": 1977
+    }
+  },
+  "8dc8cb26-87bf-454c-bcd2-0b8de21720eb|Racing": {
+    "tunerfest": "Porsche 935 2.0 Coupé `Baby` Old-Timer Edition",
+    "ref": {
+      "category": "Racing",
+      "brand": "Porsche",
+      "model": "935 2.0 Coupé Baby Old-Timer Edition",
+      "year": 1977
+    }
+  },
+  "04d57b6f-65eb-4a41-8ca9-eb30704dfa83|Racing": {
+    "tunerfest": "Proto HuP One",
+    "ref": {
+      "category": "Racing",
+      "brand": "PROTO",
+      "model": "HuP ONE Racing Ed.",
+      "year": 1930
+    }
+  },
+  "1be0621d-2b2f-46e5-b7fa-d6d26b82b8cd|Racing": {
+    "tunerfest": "Radical RXC 600R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Radical",
+      "model": "RXC 600R",
+      "year": 2024
+    }
+  },
+  "a2402258-02c5-449d-8e10-61ed24d6364a|Racing": {
+    "tunerfest": "Radical SR10 XXR",
+    "ref": {
+      "category": "Racing",
+      "brand": "Radical",
+      "model": "SR10 XXR",
+      "year": 2024
+    }
+  },
+  "2988ca24-157d-42e0-8069-1a873a0eb3fa|Racing": {
+    "tunerfest": "Renault R.S.01",
+    "ref": {
+      "category": "Racing",
+      "brand": "Renault",
+      "model": "R.S.01",
+      "year": 2016
+    }
+  },
+  "3f330e14-1b7e-4d84-b2e4-6868b1b1c9a3|Racing": {
+    "tunerfest": "Saleen S1 GT4 Cup",
+    "ref": {
+      "category": "Racing",
+      "brand": "Saleen",
+      "model": "S1 GT4 Cup",
+      "year": 2020
+    }
+  },
+  "b7e52c38-f4dc-44bf-b826-c4449619e812|Racing": {
+    "tunerfest": "Saleen S7R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Saleen",
+      "model": "S7R",
+      "year": 2000
+    }
+  },
+  "f90510df-13a2-4020-b1e8-5add6044e21d|Racing": {
+    "tunerfest": "Shelby GT 500",
+    "ref": {
+      "category": "Racing",
+      "brand": "Shelby",
+      "model": "GT500",
+      "year": 1967
+    }
+  },
+  "0b381b01-07ec-4fea-9701-2bf16d9e49e5|Racing": {
+    "tunerfest": "Spyker C8 LaViolette GT2-R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Spyker",
+      "model": "C8 LaViolette GT2-R",
+      "year": 2008
+    }
+  },
+  "fd97b59f-4d75-4d33-bdc4-e323bc703dce|Racing": {
+    "tunerfest": "Suzuki GSX-RR",
+    "ref": {
+      "category": "Racing",
+      "brand": "Suzuki",
+      "model": "GSX-RR ",
+      "year": 2016
+    }
+  },
+  "89c84f34-6378-4576-b4f7-29cadbb31f2c|Racing": {
+    "tunerfest": "Volkswagen Electric R",
+    "ref": {
+      "category": "Racing",
+      "brand": "Volkswagen",
+      "model": "Electric R (ID.R)",
+      "year": 2019
+    }
+  },
+  "7f2eb990-93ef-4c5c-9964-8cb6f0354379|Racing": {
+    "tunerfest": "Yamaha YZR-M1",
+    "ref": {
+      "category": "Racing",
+      "brand": "Yamaha",
+      "model": "YZR-M1 2016",
+      "year": 2016
+    }
+  },
+  "036c0d42-e939-42d6-89d1-7a2476f11183|Rally": {
+    "tunerfest": "Abarth 124 Rally",
+    "ref": {
+      "category": "Rally",
+      "brand": "Abarth",
+      "model": "124 Rally ",
+      "year": 2017
+    }
+  },
+  "03f802fd-43ec-44bd-a0bf-dc199868a888|Rally": {
+    "tunerfest": "Audi S1 EKS RX Quattro",
+    "ref": {
+      "category": "Rally",
+      "brand": "Audi",
+      "model": "S1 EKS RX quattro",
+      "year": 2017
+    }
+  },
+  "MeykurRIOdWeCCxeoAluOg|Rally": {
+    "tunerfest": "Audi Sport quattro S1 Pikes Peak",
+    "ref": {
+      "category": "Rally",
+      "brand": "Audi",
+      "model": "Sport quattro S1 Pikes Peak",
+      "year": 1987
+    }
+  },
+  "c0e231c2-6270-4246-bd32-692a2747a3b2|Rally": {
+    "tunerfest": "Cadillac Escalade Enforcer Unit",
+    "ref": {
+      "category": "Rally",
+      "brand": "Cadillac",
+      "model": "Escalade Enforcer Edition",
+      "year": 2012
+    }
+  },
+  "f45d1725-1fbb-481a-ab20-e6150093f475|Rally": {
+    "tunerfest": "Chevrolet Camaro RS",
+    "ref": {
+      "category": "Rally",
+      "brand": "Chevrolet",
+      "model": "Camaro RS",
+      "year": 1969
+    }
+  },
+  "11a295aa-f3d7-42c3-84f3-b18c1becebc8|Rally": {
+    "tunerfest": "Chevrolet Camaro SS",
+    "ref": {
+      "category": "Rally",
+      "brand": "Chevrolet",
+      "model": "Camaro SS",
+      "year": 2010
+    }
+  },
+  "1cc4510d-5ddd-4673-90c8-633863118e0c|Rally": {
+    "tunerfest": "Chevrolet Camaro Z28 Enforcer Unit",
+    "ref": {
+      "category": "Rally",
+      "brand": "Chevrolet",
+      "model": "Camaro Z28  Enforcer Unit",
+      "year": 1971
+    }
+  },
+  "8a9e7a70-5f79-4860-af0d-3f14f7431e17|Rally": {
+    "tunerfest": "Citroen C3 Racing",
+    "ref": {
+      "category": "Rally",
+      "brand": "Citroën",
+      "model": "C3 Racing ",
+      "year": 2017
+    }
+  },
+  "e7cfe94f-78f5-4fd8-8a65-78fee3a5b2a5|Rally": {
+    "tunerfest": "Creators Tkachenko Ice Hunter",
+    "ref": {
+      "category": "Rally",
+      "brand": "Creators",
+      "model": "Tkachenko Ice Hunter",
+      "year": 2021
+    }
+  },
+  "983d6168-0ef4-4a4d-b187-e9c1366429d1|Rally": {
+    "tunerfest": "Dodge Challenger SRT-8 392",
+    "ref": {
+      "category": "Rally",
+      "brand": "Dodge",
+      "model": "Challenger SRT-8 392",
+      "year": 2012
+    }
+  },
+  "3df9ba7d-9ef0-4968-993f-818ee8403d23|Rally": {
+    "tunerfest": "Dodge Charger R/T Hemi",
+    "ref": {
+      "category": "Rally",
+      "brand": "Dodge",
+      "model": "Charger R/T Hemi",
+      "year": 1969
+    }
+  },
+  "848937a1-8a39-4250-b6bb-f29c7512d377|Rally": {
+    "tunerfest": "Dodge Charger SRT-8 ",
+    "ref": {
+      "category": "Rally",
+      "brand": "Dodge",
+      "model": "Charger SRT-8 ",
+      "year": 2012
+    }
+  },
+  "7cb900e3-23b5-484f-90aa-c0a8294ea51e|Rally": {
+    "tunerfest": "Ford Fiesta",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "FIESTA ",
+      "year": 2017
+    }
+  },
+  "cb73c901-348e-4de6-81ee-8dcc1418783b|Rally": {
+    "tunerfest": "Ford Fiesta RED BULL Ed.",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "Fiesta Red Bull Ed.",
+      "year": 2017
+    }
+  },
+  "f673a2d0-767e-4947-a51a-d10fd1861d13|Rally": {
+    "tunerfest": "Ford Focus RS",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "Focus RS",
+      "year": 2010
+    }
+  },
+  "8d925678-521f-4e50-a3a1-ca894c561500|Rally": {
+    "tunerfest": "Ford Focus RS RX",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "Focus RS RX",
+      "year": 2016
+    }
+  },
+  "d3b1953c-30d2-4b7c-a0ba-a19daa63664a|Rally": {
+    "tunerfest": "Ford Focus RS RX Glow Performance Ed.",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "Focus RS RX Glow Motorsport Ed.",
+      "year": 2016
+    }
+  },
+  "826abaed-2dfc-4f93-b083-dce9ee9ee2f8|Rally": {
+    "tunerfest": "Ford Mustang GT",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "Mustang GT",
+      "year": 2011
+    }
+  },
+  "fbb2c14e-bdf0-4d71-a285-ea21fc72c5c0|Rally": {
+    "tunerfest": "Ford PUMA Hybrid Rally 1",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ford",
+      "model": "Puma Hybrid Rally1",
+      "year": 2022
+    }
+  },
+  "2dec08d4-f3a3-49d7-85a0-9f5f09808854|Rally": {
+    "tunerfest": "Ivory-Tower Ogmios Rally Spec",
+    "ref": {
+      "category": "Rally",
+      "brand": "Ivory-Tower",
+      "model": "Ogmios Rally Spec",
+      "year": 2025
+    }
+  },
+  "12bfdc40-1b45-4942-b822-af247f26e358|Rally": {
+    "tunerfest": "Lamborghini HURACAN STERRATO",
+    "ref": {
+      "category": "Rally",
+      "brand": "Lamborghini",
+      "model": "Sterrato",
+      "year": 2022
+    }
+  },
+  "e566f085-3ced-4686-9b44-84f201be790c|Rally": {
+    "tunerfest": "Lancia Delta S4",
+    "ref": {
+      "category": "Rally",
+      "brand": "Lancia",
+      "model": "Delta S4",
+      "year": 1985
+    }
+  },
+  "3293facb-e362-479c-af6b-549efc72eca1|Rally": {
+    "tunerfest": "Lancia Delta S4 Hoodlum Racing Crew Ed.",
+    "ref": {
+      "category": "Rally",
+      "brand": "Lancia",
+      "model": "Delta S4 Hoodlum Racing Crew Ed.",
+      "year": 1985
+    }
+  },
+  "d7d94efa-4c01-4538-abf3-4b15b885a440|Rally": {
+    "tunerfest": "Lancia Rally 037",
+    "ref": {
+      "category": "Rally",
+      "brand": "Lancia",
+      "model": "Rally 037",
+      "year": 1982
+    }
+  },
+  "d3922fb0-1830-4fbf-8505-bc299ba65d87|Rally": {
+    "tunerfest": "Lancia Stratos HF GR4",
+    "ref": {
+      "category": "Rally",
+      "brand": "Lancia",
+      "model": "Stratos HF GR4",
+      "year": 1976
+    }
+  },
+  "8878ea10-c596-4377-9f8a-8dbb4caceb95|Rally": {
+    "tunerfest": "Lotus Exige S",
+    "ref": {
+      "category": "Rally",
+      "brand": "Lotus",
+      "model": "Exige S",
+      "year": 2013
+    }
+  },
+  "f359178c-d329-42b7-8cac-a0c8d97408f7|Rally": {
+    "tunerfest": "Mazda RX-7 Evo Group B",
+    "ref": {
+      "category": "Rally",
+      "brand": "Mazda",
+      "model": "RX-7 Evo Group B",
+      "year": 1985
+    }
+  },
+  "96e50d6d-cf64-4ff3-94c5-a5db64b7e971|Rally": {
+    "tunerfest": "Mini Cooper S",
+    "ref": {
+      "category": "Rally",
+      "brand": "Mini",
+      "model": "Cooper S ",
+      "year": 2010
+    }
+  },
+  "641ecdff-7d41-449c-b548-b035aedf9a30|Rally": {
+    "tunerfest": "Mini Cooper S Countryman ALL4",
+    "ref": {
+      "category": "Rally",
+      "brand": "Mini",
+      "model": "Cooper S Countryman ALL4 ",
+      "year": 2013
+    }
+  },
+  "ee880a9b-a9ba-4102-8f10-f74d7f5b54ac|Rally": {
+    "tunerfest": "Mitsubishi Lancer WRC05",
+    "ref": {
+      "category": "Rally",
+      "brand": "Mitsubishi",
+      "model": "Lancer WRC05",
+      "year": 2005
+    }
+  },
+  "e2263973-c5fa-4b92-89dc-c4ae9d312774|Rally": {
+    "tunerfest": "Nissan 370Z (Z34)",
+    "ref": {
+      "category": "Rally",
+      "brand": "Nissan",
+      "model": "370Z (Z34)",
+      "year": 2013
+    }
+  },
+  "530c0985-da11-4739-91cd-6cba08c8b298|Rally": {
+    "tunerfest": "Nissan 370Z East African Safari Z Forsberg Racing",
+    "ref": {
+      "category": "Rally",
+      "brand": "Forsberg Racing",
+      "model": "Nissan 370Z East African Safari Z",
+      "year": 2020
+    }
+  },
+  "03e96020-7bc8-4876-b64d-460f6f13f0c9|Rally": {
+    "tunerfest": "Nissan Fairlady Z 432 (PS30)",
+    "ref": {
+      "category": "Rally",
+      "brand": "Nissan",
+      "model": "Fairlady Z 432 (PS30)",
+      "year": 1970
+    }
+  },
+  "c0eb42fe-9125-4304-bdff-53239bc5a0d1|Rally": {
+    "tunerfest": "Nissan Skyline GT-R (R34)",
+    "ref": {
+      "category": "Rally",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34)",
+      "year": 2002
+    }
+  },
+  "2e95a9e3-dc48-4816-9630-30603c7d808c|Rally": {
+    "tunerfest": "Peugeot 205 T16 Evo2",
+    "ref": {
+      "category": "Rally",
+      "brand": "Peugeot",
+      "model": "205 T16 Evo 2",
+      "year": 1984
+    }
+  },
+  "99eab7d9-c41c-46bf-91ab-b93bb3a5d46a|Rally": {
+    "tunerfest": "Porsche 911 GT3 RS RD Limited Edition",
+    "ref": {
+      "category": "Rally",
+      "brand": "Porsche",
+      "model": "911 GT3 RS RD Limited Edition",
+      "year": 2016
+    }
+  },
+  "bb1ec028-215c-4927-89ea-c0dff26189cd|Rally": {
+    "tunerfest": "Renault Maxi 5 Turbo",
+    "ref": {
+      "category": "Rally",
+      "brand": "Renault",
+      "model": "Maxi 5 Turbo",
+      "year": 1985
+    }
+  },
+  "2b81f606-bc1b-43fc-85b9-abdbd01c23ef|Rally": {
+    "tunerfest": "Shelby GT500 Americar Edition",
+    "ref": {
+      "category": "Rally",
+      "brand": "Shelby",
+      "model": "GT500 American Edition",
+      "year": 1967
+    }
+  },
+  "0f847e7d-97b2-4819-87ed-2c0f93a9ec7b|Rally Raid": {
+    "tunerfest": "Ariel Nomad",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ariel",
+      "model": "Nomad",
+      "year": 2015
+    }
+  },
+  "06dfa7ec-d15c-45ae-8ca1-1bdb6d0b733f|Rally Raid": {
+    "tunerfest": "Audi RS Q e-tron",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Audi",
+      "model": "RS Q e-tron",
+      "year": 2024
+    }
+  },
+  "903e6d4c-13e1-4894-8858-e80c6fdd9d29|Rally Raid": {
+    "tunerfest": "BMW R1200GS Adventure ",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "BMW",
+      "model": "R1200GS Adventure",
+      "year": 2014
+    }
+  },
+  "1a1437e8-c8b3-4acf-9b0e-91914847dc6e|Rally Raid": {
+    "tunerfest": "BMW Z4 sDrive35is",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "BMW",
+      "model": "Z4 sDrive35is",
+      "year": 2011
+    }
+  },
+  "52f26d4f-f116-4b0c-8b11-8ac158754c12|Rally Raid": {
+    "tunerfest": "Cadillac Escalade",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Cadillac",
+      "model": "Escalade",
+      "year": 2012
+    }
+  },
+  "2c2f5382-23db-492c-9097-f731b128f74c|Rally Raid": {
+    "tunerfest": "Chevrolet Camaro RS",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Chevrolet",
+      "model": "Camaro RS",
+      "year": 1969
+    }
+  },
+  "123a9e32-0021-41f8-a331-6750e799640b|Rally Raid": {
+    "tunerfest": "Chevrolet Camaro SS",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Chevrolet",
+      "model": "Camaro SS",
+      "year": 2010
+    }
+  },
+  "40987c7e-e6c4-4260-b5f6-0a5f23b14c85|Rally Raid": {
+    "tunerfest": "Chevrolet Silverado 1500 Evo 1",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Chevrolet",
+      "model": "Silverado 1500 Evo1",
+      "year": 2010
+    }
+  },
+  "6aa2251d-f249-4c28-9ee9-609d4927ccea|Rally Raid": {
+    "tunerfest": "Chevrolet Silverado 1500 Evo 2",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Chevrolet",
+      "model": "Silverado 1500 Evo2",
+      "year": 2010
+    }
+  },
+  "24acd07d-384b-43f7-b37b-43229cc8d127|Rally Raid": {
+    "tunerfest": "Chevrolet Silverado 1500 Intrepid Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Chevrolet",
+      "model": "Silverado 1500 Intrepid Outdoors",
+      "year": 2010
+    }
+  },
+  "6ce01777-68c3-4524-a8cb-a2e99b0e697b|Rally Raid": {
+    "tunerfest": "Creators Hunter 51",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Creators",
+      "model": "Hunter 51",
+      "year": 2021
+    }
+  },
+  "0c230776-0415-4570-a368-d68e8e6c88c0|Rally Raid": {
+    "tunerfest": "Dodge Challenger SRT-8 392 ",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Dodge",
+      "model": "Challenger SRT-8 392",
+      "year": 2012
+    }
+  },
+  "b50dc6a5-309d-44ed-9cef-04c89a20bd0d|Rally Raid": {
+    "tunerfest": "Dodge Charger R/T Hemi MAD Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Dodge",
+      "model": "Charger R/T® Hemi Mad Ed.",
+      "year": 1969
+    }
+  },
+  "005cfd95-ec35-4616-b53f-1687fb58d0d9|Rally Raid": {
+    "tunerfest": "Ducati Hypermotard",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ducati",
+      "model": "Hypermotard",
+      "year": 2015
+    }
+  },
+  "1c724713-ae93-4556-a9c1-8c1cb71b89b6|Rally Raid": {
+    "tunerfest": "Ducati Monster 1200 S",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ducati",
+      "model": "Monster 1200 S",
+      "year": 2015
+    }
+  },
+  "0e019017-308f-4705-80c0-6c62648360df|Rally Raid": {
+    "tunerfest": "Ford Bronco",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "Bronco",
+      "year": 2021
+    }
+  },
+  "77099820-b1c6-4a9a-9ff8-a70b102bd8e5|Rally Raid": {
+    "tunerfest": "Ford Bronco Hawaii Scenic Tour Ed.",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "Bronco Hawaii Scenic Tour Ed.",
+      "year": 2021
+    }
+  },
+  "aedb3d9c-31fe-4b06-a920-c24f142510bd|Rally Raid": {
+    "tunerfest": "Ford F-150 Raptor Race Truck",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "F-150 Raptor Race Truck ",
+      "year": 2017
+    }
+  },
+  "af37cefd-45ff-4979-aa89-e2f57b12f4e0|Rally Raid": {
+    "tunerfest": "Ford F-150 Raptor Race Truck Ghost Recon Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "F-150 Raptor Race Truck Ghost Recon Edition",
+      "year": 2017
+    }
+  },
+  "f81bf74e-5a7a-4d45-b39c-3ebe95e88bff|Rally Raid": {
+    "tunerfest": "Ford F-150 SVT Raptor Evo 1 Enforcer Unit",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "F-150 SVT Raptor EVO1 Enforcer Edition",
+      "year": 2010
+    }
+  },
+  "b7bd021d-2492-4198-91bc-be0f4b27eeb2|Rally Raid": {
+    "tunerfest": "Ford F-150 SVT Raptor Evo 2",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "F-150 SVT Raptor EVO2",
+      "year": 2010
+    }
+  },
+  "6d2ecf42-3399-4fae-89f0-7acf09014dd0|Rally Raid": {
+    "tunerfest": "Ford F-150 SVT Raptor From Outer Space",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "F-150 SVT Raptor from Outer Space",
+      "year": 2010
+    }
+  },
+  "7fad28db-7aed-4641-a3d9-652739a7018e|Rally Raid": {
+    "tunerfest": "Ford Focus RS 2010",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "Focus RS",
+      "year": 2010
+    }
+  },
+  "402bb3b7-ba8a-441c-8c5d-cb2e2b947622|Rally Raid": {
+    "tunerfest": "Ford Mustang GT",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ford",
+      "model": "Mustang GT",
+      "year": 2011
+    }
+  },
+  "b3a9c959-89b3-4807-af63-68f538aac513|Rally Raid": {
+    "tunerfest": "GMC Hummer EV",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "GMC",
+      "model": "Hummer EV",
+      "year": 2022
+    }
+  },
+  "85ebcbbf-615d-4a38-9295-3dc9b142a6a0|Rally Raid": {
+    "tunerfest": "Honda AFRICA TWIN Adventure Sports ES",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Honda",
+      "model": "Africa Twin Adventure Sports ES",
+      "year": 2021
+    }
+  },
+  "0122d65c-4ba8-4c6b-bb5c-70793d7419a5|Rally Raid": {
+    "tunerfest": "Hummer H1 Alpha Evo 1",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Hummer",
+      "model": "H1 Alpha Evo1",
+      "year": 2006
+    }
+  },
+  "b53f8e81-298c-4153-a699-7126b2ad8508|Rally Raid": {
+    "tunerfest": "Hummer H1 Alpha Evo 2",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Hummer",
+      "model": "H1 Alpha Evo2",
+      "year": 2006
+    }
+  },
+  "4ddaea7b-ec29-4a3b-8a0e-e56925480058|Rally Raid": {
+    "tunerfest": "Hummer H1 Alpha US Wildlife Watchers",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Hummer",
+      "model": "H1 Alpha US Wildlife Watchers",
+      "year": 2006
+    }
+  },
+  "ee4cfe61-509c-4262-8b24-a9da4feee77e|Rally Raid": {
+    "tunerfest": "Hummer HX Concept",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Hummer",
+      "model": "HX Concept",
+      "year": 2008
+    }
+  },
+  "bf917b80-5b1d-4702-946e-3012a9356f8a|Rally Raid": {
+    "tunerfest": "Hummer HX Concept Enforcer Unit",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Hummer",
+      "model": "HX Concept Enforcer Edition",
+      "year": 2008
+    }
+  },
+  "ef9e3977-b568-4212-b7b7-5af2c1345878|Rally Raid": {
+    "tunerfest": "HYUNDAI CRATER Concept",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Hyundai",
+      "model": "Crater Concept",
+      "year": 2025
+    }
+  },
+  "03801cec-7011-4b3c-9f74-a61d4c886051|Rally Raid": {
+    "tunerfest": "Ivory-Tower IVT Falcon S-1000",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ivory-Tower",
+      "model": "IVT Falcon S-1000",
+      "year": 2023
+    }
+  },
+  "4bb7d82c-acd3-45a4-a36c-56477528b198|Rally Raid": {
+    "tunerfest": "Ivory-Tower IVT Falcon S-1000 Adventure Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Ivory-Tower",
+      "model": "IVT Falcon S-1000 Adventure Edition",
+      "year": 2023
+    }
+  },
+  "5577d7b0-cfcb-42bf-8a61-826a3efd442b|Rally Raid": {
+    "tunerfest": "Jeep Gladiator",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Gladiator",
+      "year": 2021
+    }
+  },
+  "uPSDqivAKvT44doNI8xkxp|Rally Raid": {
+    "tunerfest": "Jeep GLADIATOR onX Offroad Ed.",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Gladiator onX Offroad Edition",
+      "year": 2021
+    }
+  },
+  "3361e5ed-3c31-4b32-a4d9-5837514b1958|Rally Raid": {
+    "tunerfest": "Jeep Grand Cherokee SRT8 ",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Grand Cherokee SRT8® ",
+      "year": 2012
+    }
+  },
+  "203394c0-a121-44f1-aa50-0340ebf1f892|Rally Raid": {
+    "tunerfest": "Jeep MOAB Quicksand Concept",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "MOAB Quicksand Concept",
+      "year": 2017
+    }
+  },
+  "43ba63c3-53b7-4fc8-8476-5ac0418fea5e|Rally Raid": {
+    "tunerfest": "Jeep Wrangler 392 Adventure Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Wrangler 392 Adventure Ed.",
+      "year": 2021
+    }
+  },
+  "d4d2477f-10eb-4658-ae79-c0433c442740|Rally Raid": {
+    "tunerfest": "Jeep Wrangler 392 Winch Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Wrangler 392 Winch Edition",
+      "year": 2021
+    }
+  },
+  "117630a6-3101-4e59-8334-b43f6f02a511|Rally Raid": {
+    "tunerfest": "Jeep Wrangler Evo 1",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Wrangler Evo1",
+      "year": 2012
+    }
+  },
+  "886ef40f-5d7b-4674-9375-27daa465818d|Rally Raid": {
+    "tunerfest": "Jeep Wrangler Evo 2",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Wrangler Evo2",
+      "year": 2012
+    }
+  },
+  "b709b80b-5ad8-458f-8ebb-520572be2b71|Rally Raid": {
+    "tunerfest": "Jeep Wrangler Unlimited Rubicon 392",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Jeep®",
+      "model": "Wrangler Unlimited Rubicon 392",
+      "year": 2021
+    }
+  },
+  "c9f42102-3dd2-4901-87c8-205b1398622f|Rally Raid": {
+    "tunerfest": "Kawasaki KX450F",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Kawasaki",
+      "model": "KX450F",
+      "year": 2015
+    }
+  },
+  "d591656d-e74a-4627-9bb2-0b5b66a44e55|Rally Raid": {
+    "tunerfest": "KTM 450 Rally",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "KTM",
+      "model": "450 Rally",
+      "year": 2015
+    }
+  },
+  "e009596b-2028-4ab4-9336-4efd9464782a|Rally Raid": {
+    "tunerfest": "KTM 525 XC (Race Spec)",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "KTM",
+      "model": "525 XC (Race Spec)",
+      "year": 2011
+    }
+  },
+  "1dcd9330-79a1-48dd-8667-31bff3129fbd|Rally Raid": {
+    "tunerfest": "Land Rover Defender Works V8 70th Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Land Rover",
+      "model": "Defender 90 Works V8 70th Edition",
+      "year": 2018
+    }
+  },
+  "14302351-f095-4b42-907f-fa88176558d9|Rally Raid": {
+    "tunerfest": "Land Rover Defender Works V8 Intrepid Outdoors",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Land Rover",
+      "model": "Defender Works V8 Intrepid Outdoors",
+      "year": 2018
+    }
+  },
+  "9411492a-bb71-440d-ac3f-5024e8962a30|Rally Raid": {
+    "tunerfest": "Land Rover Defender Works V8 Pierce Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Land Rover",
+      "model": "Defender Works V8 Pierce Edition",
+      "year": 2018
+    }
+  },
+  "7a5f8e17-e922-443d-b421-4b0ac6e245f3|Rally Raid": {
+    "tunerfest": "Mazda MX-5 Miata NA",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Mazda",
+      "model": "MX-5 MIATA NA",
+      "year": 1989
+    }
+  },
+  "f65a5903-0bf6-4947-8dd4-02e72021086f|Rally Raid": {
+    "tunerfest": "Mazda MX-5 Miata NA Spearhog Ed.",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Mazda",
+      "model": "MX-5 MIATA NA Spearhog Ed.",
+      "year": 1989
+    }
+  },
+  "0c92caff-e507-4937-ab5b-f4ac8e724366|Rally Raid": {
+    "tunerfest": "Mercedes-AMG G 63 AMG 6x6",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Mercedes-Benz",
+      "model": "G63 AMG 6x6",
+      "year": 2013
+    }
+  },
+  "ce443b0d-3540-4225-8eec-c83819968765|Rally Raid": {
+    "tunerfest": "Mercedes-Benz X-Class",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Mercedes-Benz",
+      "model": "X-Class",
+      "year": 2017
+    }
+  },
+  "751e0533-1918-4ec4-bb1a-9018873310bf|Rally Raid": {
+    "tunerfest": "Mini Countryman ALL4 Racing",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Mini",
+      "model": "Countryman ALL4 Racing",
+      "year": 2013
+    }
+  },
+  "af09ed4f-9596-4a9d-8253-c0ae5101fcf0|Rally Raid": {
+    "tunerfest": "Nissan 370Z (Z34)",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Nissan",
+      "model": "370Z (Z34)",
+      "year": 2013
+    }
+  },
+  "3ca2d1d3-2a59-454c-9741-facc2aaecc9f|Rally Raid": {
+    "tunerfest": "Nissan Skyline GT-R (R34)",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34)",
+      "year": 2002
+    }
+  },
+  "38934788-f8eb-41df-ba8b-8f3985a647f7|Rally Raid": {
+    "tunerfest": "Peugeot 3008 DKR Maxi ",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Peugeot",
+      "model": "3008 DKR Maxi",
+      "year": 2018
+    }
+  },
+  "fd4f39e7-16ba-4fb3-bea7-6c60d685e7d4|Rally Raid": {
+    "tunerfest": "Phazr RC Coyote",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "PHAZR RC",
+      "model": "Coyote",
+      "year": 2026
+    }
+  },
+  "af24ff01-3ab1-445d-997a-2d31d610cf27|Rally Raid": {
+    "tunerfest": "Phazr RC CROFT CRAWLER",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "PHAZR RC",
+      "model": "Croft Crawler",
+      "year": 2026
+    }
+  },
+  "960ccac2-0547-40ad-a817-96d2648fc4dd|Rally Raid": {
+    "tunerfest": "Phazr RC General",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "PHAZR RC",
+      "model": "General",
+      "year": 2026
+    }
+  },
+  "29ad6041-8d6c-44a3-811a-1ce85acb4467|Rally Raid": {
+    "tunerfest": "Pontiac GTO The judge",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Pontiac",
+      "model": "GTO The Judge",
+      "year": 1969
+    }
+  },
+  "bc736bce-648c-44f7-9007-7c6d9ff81aad|Rally Raid": {
+    "tunerfest": "Pontiac GTO The judge Sparrow Competition Ed.",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Pontiac",
+      "model": "GTO The Judge Sparrow Competition Ed.",
+      "year": 1969
+    }
+  },
+  "c6daa840-c370-4b0e-8a7a-666456bfe54b|Rally Raid": {
+    "tunerfest": "Porsche 959 Raid",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Porsche",
+      "model": "959 Raid",
+      "year": 1985
+    }
+  },
+  "a5b4f5be-4720-4f61-9104-b7b237a46401|Rally Raid": {
+    "tunerfest": "Proto Buggy",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "PROTO",
+      "model": "Buggy",
+      "year": 2017
+    }
+  },
+  "10a99cd1-62e3-489a-9ad9-1285026a78a9|Rally Raid": {
+    "tunerfest": "Ram 1500 Rebel TRX Concept ",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "RAM",
+      "model": "1500 Rebel TRX Concept",
+      "year": 2017
+    }
+  },
+  "7eb0c26a-2b55-4754-8f17-dea9ec75d33c|Rally Raid": {
+    "tunerfest": "Ram 1500 Rebel TRX Concept Enforcer Unit",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "RAM",
+      "model": "1500 Rebel TRX Concept Enforcer Edition",
+      "year": 2017
+    }
+  },
+  "394af109-6035-439a-a9d5-a77423a6b562|Rally Raid": {
+    "tunerfest": "Ruf 3400 K",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "RUF",
+      "model": "3400 K",
+      "year": 2007
+    }
+  },
+  "a53fd314-9fc7-45ec-be3f-dadcb2b6a6bf|Rally Raid": {
+    "tunerfest": "Suzuki JIMNY Winch Edition",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Suzuki",
+      "model": "Jimny Winch Edition",
+      "year": 2018
+    }
+  },
+  "761eb3e9-740e-4a9d-aac4-fca6e5f1765c|Rally Raid": {
+    "tunerfest": "Suzuki QUADRACER R450Z",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Suzuki",
+      "model": "QuadRacer R450Z",
+      "year": 2008
+    }
+  },
+  "6ec6841e-e35d-4d77-a2b8-326fde473d3f|Rally Raid": {
+    "tunerfest": "Toyota Tacoma",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Toyota",
+      "model": "Tacoma",
+      "year": 2021
+    }
+  },
+  "82fc1837-ffa6-4bd7-88df-81ef8e7009ee|Rally Raid": {
+    "tunerfest": "Traxxas X-MAXX ULTIMATE",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "PHAZR RC",
+      "model": "Traxxas X-Maxx Ultimate",
+      "year": 2025
+    }
+  },
+  "513b3311-38e4-474b-9908-5b941c000df4|Rally Raid": {
+    "tunerfest": "Volkswagen Beetle",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Volkswagen",
+      "model": "Beetle",
+      "year": 1967
+    }
+  },
+  "79601640-69e3-4012-8552-079e7fda6445|Rally Raid": {
+    "tunerfest": "Volkswagen Beetle Hoodlum Racing Crew Ed.",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Volkswagen",
+      "model": "Beetle Hoodlum Racing Crew Ed.",
+      "year": 1967
+    }
+  },
+  "95af99f4-e4db-4019-bb7a-820b3dc0482a|Rally Raid": {
+    "tunerfest": "Volkswagen ID. Buggy",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Volkswagen",
+      "model": "ID Buggy",
+      "year": 2019
+    }
+  },
+  "6632f6e5-3be0-432d-a2a1-a6f2c590275b|Rally Raid": {
+    "tunerfest": "Volkswagen Race Touareg 3",
+    "ref": {
+      "category": "Rally Raid",
+      "brand": "Volkswagen",
+      "model": "Race Touareg 3",
+      "year": 2011
+    }
+  },
+  "b142168e-01de-4ae8-b8cc-760fc0a2cf48|Street Tier 1": {
+    "tunerfest": "Abarth 124 Spider",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Abarth",
+      "model": "124 Spider",
+      "year": 2017
+    }
+  },
+  "1538948d-dfe2-4c0c-ac96-e9b55c7bfb13|Street Tier 1": {
+    "tunerfest": "Abarth 500",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Abarth",
+      "model": 500,
+      "year": 2008
+    }
+  },
+  "34d3ce89-d63e-4fca-a49c-58c5c26bc2a2|Street Tier 1": {
+    "tunerfest": "Alfa Romeo 33 Stradale",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Alfa Romeo",
+      "model": "33 Stradale",
+      "year": 1968
+    }
+  },
+  "f21990fb-4605-4955-8ecf-1799bc61c4b2|Street Tier 1": {
+    "tunerfest": "Aston Martin DB5",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Aston Martin",
+      "model": "DB5",
+      "year": 1963
+    }
+  },
+  "92c87706-4e9a-4b81-a78a-82b1ff98ba1d|Street Tier 1": {
+    "tunerfest": "Audi RS 2 Avant",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Audi",
+      "model": "RS 2 Avant",
+      "year": 1993
+    }
+  },
+  "9a3546a3-1b42-4e1d-920d-51e04c8d73ed|Street Tier 1": {
+    "tunerfest": "Audi RS 3 Sportback",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Audi",
+      "model": "RS 3 Sportback",
+      "year": 2022
+    }
+  },
+  "e4304a7b-29e7-45aa-ada3-d8d255d0878c|Street Tier 1": {
+    "tunerfest": "BMW 507",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "507",
+      "year": 1955
+    }
+  },
+  "6e606f12-20d9-4518-adbb-6d5906786723|Street Tier 1": {
+    "tunerfest": "BMW M2",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "M2",
+      "year": 2017
+    }
+  },
+  "01186937-f7e0-4075-985c-9df692d0aef9|Street Tier 1": {
+    "tunerfest": "BMW M2 Beehive Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "M2 Beehive Edition",
+      "year": 2017
+    }
+  },
+  "Z7jWOZ59CIMbipgF4ADfht|Street Tier 1": {
+    "tunerfest": "BMW M3 E46",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "M3",
+      "year": 2000
+    }
+  },
+  "d02254fb-fe8a-4f92-9f98-012c271b295d|Street Tier 1": {
+    "tunerfest": "BMW M3 Erlkoning Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "M3 Erlkönig Ed.",
+      "year": 1990
+    }
+  },
+  "c70d40bc-957a-4a6d-beda-3b5c9ec06745|Street Tier 1": {
+    "tunerfest": "BMW M3 Sport Evolution",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "M3 Sport Evolution",
+      "year": 1990
+    }
+  },
+  "c4955e0a-55f8-4f09-a5be-bf07000ccff4|Street Tier 1": {
+    "tunerfest": "BMW R1200GS Adventure",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "R1200GS Adventure",
+      "year": 2014
+    }
+  },
+  "1caa09a1-ae53-47b4-bca5-48f8fabdd66e|Street Tier 1": {
+    "tunerfest": "BMW X6 M",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "X6M",
+      "year": 2010
+    }
+  },
+  "5ff1ebd5-70dc-4a96-8d3d-793966c77776|Street Tier 1": {
+    "tunerfest": "BMW Z4 sDrive35is",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "BMW",
+      "model": "Z4 sDrive35is 2011",
+      "year": 2011
+    }
+  },
+  "d0f1f257-140c-4ef9-a19d-8deb86a92598|Street Tier 1": {
+    "tunerfest": "Bugatti Type 57 SC Atlantic",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Bugatti",
+      "model": "Type 57 SC Atlantic",
+      "year": 1936
+    }
+  },
+  "e738f0f8-2630-4b26-a5a9-5d6752a1c7b7|Street Tier 1": {
+    "tunerfest": "Buick GNX",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Buick",
+      "model": "GNX",
+      "year": 1987
+    }
+  },
+  "c29b5428-0899-41da-b5cd-57fa6ea152f7|Street Tier 1": {
+    "tunerfest": "Buick GNX El Sereno Lowrider Edicion",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Buick",
+      "model": "GNX El Sereno Lowrider Ed.",
+      "year": 1987
+    }
+  },
+  "ba0bed6d-cb08-4778-961c-47bd9200cc62|Street Tier 1": {
+    "tunerfest": "Buick GNX West Side Lowrider Edicion",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Buick",
+      "model": "GNX West Side Lowrider Ed.",
+      "year": 1987
+    }
+  },
+  "ae113d2b-100d-45a5-b2b3-6f4456ab18a7|Street Tier 1": {
+    "tunerfest": "Cadillac Coupe Deville",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Cadillac",
+      "model": "Coupe Deville",
+      "year": 1949
+    }
+  },
+  "96dbd76a-fb57-40bf-a99e-16e46b2a553c|Street Tier 1": {
+    "tunerfest": "Cadillac Coupe Deville Marco's Cab",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Cadillac",
+      "model": "Coupe Deville Marco's Cab",
+      "year": 1949
+    }
+  },
+  "63e3acfa-c969-4d39-8e1f-74838db060c8|Street Tier 1": {
+    "tunerfest": "Cadillac Cyclone XP 74 Concept",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Cadillac",
+      "model": "Cyclone XP-74 Concept",
+      "year": 1959
+    }
+  },
+  "f260c238-3692-490e-be7a-bb50bcaa7c02|Street Tier 1": {
+    "tunerfest": "Cadillac Eldorado Brougham",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Cadillac",
+      "model": "Eldorado Brougham",
+      "year": 1957
+    }
+  },
+  "f57d2129-3c8c-495d-af2b-1db66ee2dbd6|Street Tier 1": {
+    "tunerfest": "Cadillac Escalade",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Cadillac",
+      "model": "Escalade",
+      "year": 2012
+    }
+  },
+  "b2b54742-1255-43d7-b5d7-7ded2e36dfbf|Street Tier 1": {
+    "tunerfest": "Chevrolet 3100 The Rocket Co",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "3100 The Rocket Co.",
+      "year": 1951
+    }
+  },
+  "fd338a20-4fab-4c0e-bfeb-10242bcc400d|Street Tier 1": {
+    "tunerfest": "Chevrolet 3100·",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": 3100,
+      "year": 1951
+    }
+  },
+  "48d7e25f-d20b-4941-ae54-c84aced5604a|Street Tier 1": {
+    "tunerfest": "Chevrolet CAMARO RS",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Camaro RS",
+      "year": 1969
+    }
+  },
+  "d44b03e3-57ba-44be-9bc1-e06531f811db|Street Tier 1": {
+    "tunerfest": "Chevrolet CAMARO RS Ghost Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Camaro RS Ghost Edition",
+      "year": 1969
+    }
+  },
+  "64a11757-8056-4f62-a48e-5070bed558da|Street Tier 1": {
+    "tunerfest": "Chevrolet CAMARO Z28",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Camaro Z28 ",
+      "year": 1971
+    }
+  },
+  "93ae7e25-d387-4684-bdc9-b3bd701676c0|Street Tier 1": {
+    "tunerfest": "Chevrolet CAPRICE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Caprice",
+      "year": 1971
+    }
+  },
+  "c399c428-87c6-48db-a800-ce3b08d291d5|Street Tier 1": {
+    "tunerfest": "Chevrolet CAPRICE Weasel D. Customs Donk Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Caprice Weasel D. Customs Donk Ed.",
+      "year": 1971
+    }
+  },
+  "50d40460-93de-4769-8073-95c230bfcc98|Street Tier 1": {
+    "tunerfest": "Chevrolet CHEVELLE SS",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Chevelle SS",
+      "year": 1970
+    }
+  },
+  "5abf6b26-a8d0-4591-9520-3dad0259f222|Street Tier 1": {
+    "tunerfest": "Chevrolet CORVETTE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Corvette",
+      "year": 1953
+    }
+  },
+  "a05c7435-a044-47e8-8ba1-62a2910ef88a|Street Tier 1": {
+    "tunerfest": "Chevrolet CORVETTE C2",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Corvette C2",
+      "year": 1963
+    }
+  },
+  "89bcb136-2c97-4c9c-a76e-1c01aaf3dffc|Street Tier 1": {
+    "tunerfest": "Chevrolet CORVETTE C2 2,0 Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Corvette C2 2.0 Edition",
+      "year": 1963
+    }
+  },
+  "4e7668ad-22cc-410e-9283-4a0f178917f4|Street Tier 1": {
+    "tunerfest": "Chevrolet CORVETTE C3",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Corvette C3",
+      "year": 1968
+    }
+  },
+  "0b516b02-57ce-4677-96e7-844b048f88c2|Street Tier 1": {
+    "tunerfest": "Chevrolet CORVETTE GRAND SPORT",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Corvette Grand Sport",
+      "year": 1963
+    }
+  },
+  "6b32bee9-674a-4900-b757-0ef7fed9a37b|Street Tier 1": {
+    "tunerfest": "Chevrolet CORVETTE GRAND SPORT Armored Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Corvette Grand Sport Armored Edition",
+      "year": 1963
+    }
+  },
+  "47fe2521-20b3-4741-89c4-82fecce7bf20|Street Tier 1": {
+    "tunerfest": "Chevrolet IMPALA LowRider Naranja Edición",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Impala LowRider Naranja Edicion",
+      "year": 1967
+    }
+  },
+  "37853907-d857-4cca-a7db-a646a382e36d|Street Tier 1": {
+    "tunerfest": "Chevrolet IMPALA LowRider Red Duchess Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Impala LowRider Red Duchess Edition",
+      "year": 1967
+    }
+  },
+  "55395f8d-c734-4a26-a4fc-c9205d62f33c|Street Tier 1": {
+    "tunerfest": "Chevrolet IMPALA SPORT SEDAN",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Impala Sport Sedan",
+      "year": 1967
+    }
+  },
+  "cc889d4f-d2aa-4262-bb79-b624221ac52e|Street Tier 1": {
+    "tunerfest": "Chevrolet SILVERADO 1500",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chevrolet",
+      "model": "Silverado 1500",
+      "year": 2010
+    }
+  },
+  "0f9cc439-ad64-42a0-9cd4-512900c78d19|Street Tier 1": {
+    "tunerfest": "Chrysler 300 SRT8 Limousine",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Chrysler",
+      "model": "300C SRT8 Limousine",
+      "year": 2013
+    }
+  },
+  "830d2d7c-7777-4bc7-8191-1b24391beb2c|Street Tier 1": {
+    "tunerfest": "Delorean DMC-12",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "DeLorean",
+      "model": "DMC-12",
+      "year": 1981
+    }
+  },
+  "7118c0d6-3435-4ff6-81fc-147174a7a5d6|Street Tier 1": {
+    "tunerfest": "Delorean DMC-12 Rad Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "DeLorean",
+      "model": "DMC-12 RAD Edition",
+      "year": 1981
+    }
+  },
+  "b7af4c95-4d11-4b14-870e-a88927fb63c4|Street Tier 1": {
+    "tunerfest": "Dodge CHALLENGER R/T",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Dodge",
+      "model": "Challenger R/T",
+      "year": 1970
+    }
+  },
+  "787b0f8e-4ef1-49e2-bd83-8e0686ff528b|Street Tier 1": {
+    "tunerfest": "Dodge CHALLENGER R/T Riff Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Dodge",
+      "model": "Challenger R/T Riff Edition",
+      "year": 1970
+    }
+  },
+  "0bfaee34-bf5c-456a-b240-4f8e29120bd3|Street Tier 1": {
+    "tunerfest": "Dodge CHARGER R/T HEMI",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Dodge",
+      "model": "Charger R/T Hemi®",
+      "year": 1969
+    }
+  },
+  "0673b0a0-90cb-43b2-aa6b-95466b194796|Street Tier 1": {
+    "tunerfest": "Dodge CHARGER R/T HEMI Masked Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Dodge",
+      "model": "Charger R/T Hemi® Masked Edition",
+      "year": 1969
+    }
+  },
+  "e172816c-113a-43bc-a937-d7177799bb78|Street Tier 1": {
+    "tunerfest": "Ducati Hypermotard",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ducati",
+      "model": "Hypermotard",
+      "year": 2015
+    }
+  },
+  "5K9V4gEg7mr1Ec2gC5Ek7j|Street Tier 1": {
+    "tunerfest": "Ferrari 250 GTO",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ferrari",
+      "model": "250 GTO",
+      "year": 1962
+    }
+  },
+  "87e0367d-75ae-45bd-9cc2-4bc24a6a2781|Street Tier 1": {
+    "tunerfest": "Ferrari 308 GTS",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ferrari",
+      "model": "308 GTS",
+      "year": 1977
+    }
+  },
+  "396c2787-10ba-4ef9-a8e5-0c3ec157e486|Street Tier 1": {
+    "tunerfest": "Fiat 500 F",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Fiat",
+      "model": "500 F",
+      "year": 1968
+    }
+  },
+  "dde354d5-3532-4387-b610-139d6a8f9376|Street Tier 1": {
+    "tunerfest": "Ford CROWN VICTORIA",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Crown Victoria",
+      "year": 2008
+    }
+  },
+  "76c56fc7-cfe9-44c0-8784-b8df1776b38b|Street Tier 1": {
+    "tunerfest": "Ford CROWN VICTORIA Interception Unit",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Crown Victoria Interception Unit",
+      "year": 2008
+    }
+  },
+  "20553f70-b2f3-4ff5-8504-e149b843730d|Street Tier 1": {
+    "tunerfest": "Ford CROWN VICTORIA Limousine",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Crown Victoria Limousine",
+      "year": 2008
+    }
+  },
+  "abde61de-6cb8-48e9-9a12-20861fadb9a6|Street Tier 1": {
+    "tunerfest": "Ford CROWN VICTORIA Marco's Cab",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Crown Victoria Marco's Cab",
+      "year": 2008
+    }
+  },
+  "ddc589c8-4e67-4c7d-8de0-aa12f9cbf016|Street Tier 1": {
+    "tunerfest": "Ford F-150 SVT RAPTOR",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "F-150 SVT Raptor",
+      "year": 2010
+    }
+  },
+  "9d8a3a8c-bc70-4734-b477-f13129b3e991|Street Tier 1": {
+    "tunerfest": "Ford Focus RS 2010",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Focus RS",
+      "year": 2010
+    }
+  },
+  "105d6e86-2724-484a-a258-a1de251b90b7|Street Tier 1": {
+    "tunerfest": "Ford Focus RS 2016",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Focus RS",
+      "year": 2016
+    }
+  },
+  "fc349d47-9942-4d2c-8fbd-d0fff9912aff|Street Tier 1": {
+    "tunerfest": "Ford MUSTANG BOSS 429",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Mustang Boss 429",
+      "year": 1969
+    }
+  },
+  "c725fbe5-ce6a-4d72-9585-d970116aad44|Street Tier 1": {
+    "tunerfest": "Ford MUSTANG BOSS 429 Lime Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "MUSTANG BOSS 429 Lime Edition",
+      "year": 1969
+    }
+  },
+  "89a1d87e-bb57-4ae2-a9f7-b261c5f649b9|Street Tier 1": {
+    "tunerfest": "Ford MUSTANG Mach-E GT",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Ford",
+      "model": "Mustang Mach-E GT",
+      "year": 2021
+    }
+  },
+  "c1835565-5711-48e7-aaf5-081a496abb38|Street Tier 1": {
+    "tunerfest": "Harley-Devidson Iron 883",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Harley Davidson",
+      "model": "Iron 883",
+      "year": 2017
+    }
+  },
+  "08d2ba82-d8ee-4573-9b94-0600ed94e7d4|Street Tier 1": {
+    "tunerfest": "Harley-Devidson Street Glide",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Harley Davidson",
+      "model": "Street Glide ",
+      "year": 2017
+    }
+  },
+  "40b0128e-4375-479f-a90d-e15dd200d208|Street Tier 1": {
+    "tunerfest": "Honda Civic Type R 2016",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Honda",
+      "model": "Civic Type R",
+      "year": 2016
+    }
+  },
+  "e12a0c1f-7ed0-45a9-b427-1c447eace921|Street Tier 1": {
+    "tunerfest": "Honda Civic Type R 2021",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Honda",
+      "model": "Civic Type R",
+      "year": 2021
+    }
+  },
+  "137ec4c1-45eb-41be-b14b-74e9eeaced11|Street Tier 1": {
+    "tunerfest": "Honda CIVIC TYPE R FITTED Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Honda",
+      "model": "Civic Type R Fitted Edition",
+      "year": 2021
+    }
+  },
+  "cfec73e2-2b24-42d0-a85f-1eed32659777|Street Tier 1": {
+    "tunerfest": "Honda CIVIC TYPE R Red Panther Ed.",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Honda",
+      "model": "Civic Type R Red Panther Ed.",
+      "year": 2021
+    }
+  },
+  "c7b7f10b-3b04-4eb3-a26e-04c2809551fd|Street Tier 1": {
+    "tunerfest": "Honda INTEGRA TYPE R",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Honda",
+      "model": "Integra Type R",
+      "year": 1998
+    }
+  },
+  "e69e7982-2ff5-40f8-b18d-588c8f1de1d7|Street Tier 1": {
+    "tunerfest": "Hoonigan CHEVROLET CAPRICE Donk",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Hoonigan",
+      "model": "Chevrolet Caprice Donk",
+      "year": 1971
+    }
+  },
+  "c3a89973-ddf9-4ebf-84a9-2712b6f56a15|Street Tier 1": {
+    "tunerfest": "Hummer H1 ALPHA",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Hummer",
+      "model": "H1 Alpha",
+      "year": 2006
+    }
+  },
+  "6dbcec03-c2a9-4817-b9b9-82e3aea0bd3a|Street Tier 1": {
+    "tunerfest": "Indian Chief Dark Horse",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Indian®",
+      "model": "Chief Dark Horse",
+      "year": 2015
+    }
+  },
+  "42b00ee7-e689-41a7-9540-4306cf26fad6|Street Tier 1": {
+    "tunerfest": "Indian Scout",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Indian®",
+      "model": "Scout 2015",
+      "year": 2015
+    }
+  },
+  "af534f40-9e5c-439b-bc07-65f9411af808|Street Tier 1": {
+    "tunerfest": "Indian Scout The Cruiser Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Indian®",
+      "model": "Scout The Cruiser Edition",
+      "year": 2015
+    }
+  },
+  "b041a4d9-332f-453b-8a95-4f8869534606|Street Tier 1": {
+    "tunerfest": "Jaguar D-TYPE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jaguar",
+      "model": "D-Type",
+      "year": 1955
+    }
+  },
+  "02fd1a26-743b-41fb-aa5d-4540e8d9bad4|Street Tier 1": {
+    "tunerfest": "Jaguar E-Type Roadster Temptation Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jaguar",
+      "model": "E-Type Roadster Temptation Edition",
+      "year": 1961
+    }
+  },
+  "0ffebbdd-4e9f-4c57-8ae5-80ee09a04bf8|Street Tier 1": {
+    "tunerfest": "Jaguar E-Type Series 1 Coupe",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jaguar",
+      "model": "E-Type Series 1 Coupé",
+      "year": 1961
+    }
+  },
+  "713537fd-95ae-44be-bf00-606b4f88cd22|Street Tier 1": {
+    "tunerfest": "Jaguar E-Type Series 1 Coupe The Champion Editon",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jaguar",
+      "model": "E-Type Series 1 Coupé The Champion Edition",
+      "year": 1961
+    }
+  },
+  "fb4aac33-de7a-4efa-be9d-8715bfa66280|Street Tier 1": {
+    "tunerfest": "Jaguar E-Type Series 1 Roadster",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jaguar",
+      "model": "E-Type Series 1 Roadster",
+      "year": 1961
+    }
+  },
+  "de0e962c-b265-42ce-b163-464be2d3560f|Street Tier 1": {
+    "tunerfest": "Jeep GRAND CHEROKEE SRT 8",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jeep®",
+      "model": "Grand Cherokee SRT8®",
+      "year": 2012
+    }
+  },
+  "c235d367-67a8-41d6-a64b-2c07e7d46778|Street Tier 1": {
+    "tunerfest": "Jeep WRANGLER",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jeep®",
+      "model": "Wrangler",
+      "year": 2012
+    }
+  },
+  "f8256888-59f3-4195-9730-d56408b8fcda|Street Tier 1": {
+    "tunerfest": "Jeep WRANGLER Pioneer Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Jeep®",
+      "model": "Wrangler - Pioneer Edition",
+      "year": 2012
+    }
+  },
+  "edd6cc08-3a13-414f-bad8-9637349ba82b|Street Tier 1": {
+    "tunerfest": "Kawasaki KX450F",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Kawasaki",
+      "model": "KX450F",
+      "year": 2015
+    }
+  },
+  "cd27aae2-c9fc-47e7-88b9-fee262525998|Street Tier 1": {
+    "tunerfest": "KTM 450 EXC",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "KTM",
+      "model": "450 EXC",
+      "year": 2015
+    }
+  },
+  "uV3j67C7dN4EorDYuHDpJi|Street Tier 1": {
+    "tunerfest": "Lancia DELTA HF INTEGRALE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Lancia",
+      "model": "Delta HF Integrale",
+      "year": 1993
+    }
+  },
+  "9073daed-8c7c-449a-ab56-43daff87511e|Street Tier 1": {
+    "tunerfest": "Lancia STRATOS HF STRADALE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Lancia",
+      "model": "Stratos HF Stradale",
+      "year": 1975
+    }
+  },
+  "c0784d00-3521-4add-ab03-8a4ca1f17800|Street Tier 1": {
+    "tunerfest": "Land Rover DEFENDER 110 V8",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Land Rover",
+      "model": "Defender 110 V8",
+      "year": 2022
+    }
+  },
+  "f3d3c86d-e068-405d-a734-f2a34fd4a770|Street Tier 1": {
+    "tunerfest": "Maserati Ghibli 4.9 SS Coupe",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Maserati",
+      "model": "Ghibli 4.9 SS Coupe",
+      "year": 1969
+    }
+  },
+  "de3f146c-e5b2-46fd-87c7-7b1d656d2b38|Street Tier 1": {
+    "tunerfest": "Mazda COSMO SPORT",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "COSMO Sport",
+      "year": 1967
+    }
+  },
+  "857334e1-7597-4c94-9127-0506c0ba9f2d|Street Tier 1": {
+    "tunerfest": "Mazda MX-5 Miata NA",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "MX-5 MIATA NA",
+      "year": 1989
+    }
+  },
+  "140bf3a5-a813-4d7c-afdd-bb1a3e3dbf1d|Street Tier 1": {
+    "tunerfest": "Mazda RX-3",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "RX-3",
+      "year": 1972
+    }
+  },
+  "ec32ccf2-d2f0-40c6-bb07-e0eb1ddc160f|Street Tier 1": {
+    "tunerfest": "Mazda RX-3 Raigyo Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "RX-3 Raigyo Edition",
+      "year": 1972
+    }
+  },
+  "f4af42d7-876b-48c4-8c54-39a309f303e7|Street Tier 1": {
+    "tunerfest": "Mazda RX-3 Supercharged Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "RX-3 Supercharged Edition",
+      "year": 1972
+    }
+  },
+  "bbcbfaa8-23ed-403f-949b-2eb98c9575b9|Street Tier 1": {
+    "tunerfest": "Mazda RX-7 Turbo 10th Anniversary",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "RX-7 Turbo 10th Anniversary",
+      "year": 1988
+    }
+  },
+  "65594b6d-f428-4ead-b722-0a2e06249f44|Street Tier 1": {
+    "tunerfest": "Mazda RX-7 Turbo Outline Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "RX-7 Turbo Outline Edition",
+      "year": 1988
+    }
+  },
+  "2624199e-0fbe-428f-850c-1bfde463c57b|Street Tier 1": {
+    "tunerfest": "Mazda RX-7 Turbo Sakura Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mazda",
+      "model": "RX-7 Turbo Sakura Edition",
+      "year": 1988
+    }
+  },
+  "0ab8832d-678d-4d49-9f5a-93112b1ba50f|Street Tier 1": {
+    "tunerfest": "Mercedes-Benz 300 SLR UHLENHAUT COUPE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mercedes-Benz",
+      "model": "300 SLR Uhlenhaut Coupe",
+      "year": 1955
+    }
+  },
+  "c160bc89-80bd-43ef-8623-2cace622ed27|Street Tier 1": {
+    "tunerfest": "Mercedes-Benz GLC 250 4MATIC Coupé",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mercedes-Benz",
+      "model": "GLC 250 4MATIC Coupé",
+      "year": 2016
+    }
+  },
+  "bd7d070d-a5a3-40df-b9b1-c982864bb332|Street Tier 1": {
+    "tunerfest": "Mini COOPER S 1969",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mini",
+      "model": "Cooper S",
+      "year": 1969
+    }
+  },
+  "f627d89a-d5ff-43e9-80b0-7c1262957dad|Street Tier 1": {
+    "tunerfest": "Mini COOPER S 2010",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mini",
+      "model": "Cooper S ",
+      "year": 2010
+    }
+  },
+  "8980156b-c5b5-4602-9e29-ecf9a9234e62|Street Tier 1": {
+    "tunerfest": "Mini COOPER S COUNTRYMAN ALL4",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mini",
+      "model": "Cooper S Countryman ALL4",
+      "year": 2013
+    }
+  },
+  "f4cf3f5e-85c8-4faf-9c8d-f2a860124c71|Street Tier 1": {
+    "tunerfest": "Mini JOHN COOPER WORKS GP",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mini",
+      "model": "John Cooper Works GP",
+      "year": 2020
+    }
+  },
+  "0a55de4c-ad85-460c-ab83-cd4dbce893b8|Street Tier 1": {
+    "tunerfest": "Mitsubishi ECLIPSE GSX",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mitsubishi",
+      "model": "Eclipse GSX",
+      "year": 1999
+    }
+  },
+  "97841831-9da4-4496-9330-b91c491e72a4|Street Tier 1": {
+    "tunerfest": "Mitsubishi ECLIPSE Star Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mitsubishi",
+      "model": "Eclipse Star Edition",
+      "year": 1999
+    }
+  },
+  "5dcf29ed-6da1-4454-8949-203ddc4c3761|Street Tier 1": {
+    "tunerfest": "Mitsubishi FTO GP Version R",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mitsubishi",
+      "model": "FTO GP Version R",
+      "year": 1997
+    }
+  },
+  "145ff840-21c2-4b78-abd6-cbe483f20ae8|Street Tier 1": {
+    "tunerfest": "Mitsubishi FTO GP Version R Nebula Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Mitsubishi",
+      "model": "FTO Version R Nebula Edition",
+      "year": 1997
+    }
+  },
+  "984ce942-b795-4543-9889-96bfe750af2b|Street Tier 1": {
+    "tunerfest": "Nissan 240 SX (S14)",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Nissan",
+      "model": "240 SX (S14)",
+      "year": 1998
+    }
+  },
+  "bba7ac2f-a536-43bd-ae3c-6f4f25f85335|Street Tier 1": {
+    "tunerfest": "Nissan 240 SX (S14) KRC JAPAN",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "KRC japan",
+      "model": "Nissan 240SX (S14)",
+      "year": 1998
+    }
+  },
+  "c9ec4596-9bb7-4a2e-889f-0d5a61480dce|Street Tier 1": {
+    "tunerfest": "Nissan 300 ZX (Z32)",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Nissan",
+      "model": "300 ZX (Z32)",
+      "year": 1994
+    }
+  },
+  "8548241e-bea3-40a5-bf98-fd033c9ecb92|Street Tier 1": {
+    "tunerfest": "Nissan 300 ZX (Z32) Kaido-ou Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Nissan",
+      "model": "300 ZX (Z32) Kaido-ou Edition",
+      "year": 1994
+    }
+  },
+  "88d82f2c-3277-4a8c-be7f-375bb4d1ea99|Street Tier 1": {
+    "tunerfest": "Nissan 300 ZX (Z32) Malu Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Nissan",
+      "model": "300 ZX (Z32) Malu Edition",
+      "year": 1994
+    }
+  },
+  "1ae3cee4-586f-4c8d-b291-36724770a913|Street Tier 1": {
+    "tunerfest": "Nissan Fairlady Z 432 (PS30)",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Nissan",
+      "model": "Fairlady Z 432 (PS30)",
+      "year": 1970
+    }
+  },
+  "95c4cb62-4236-4c92-a049-a2d056576878|Street Tier 1": {
+    "tunerfest": "Nissan Fairlady Z 432 (PS30) Under The Stars Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Nissan",
+      "model": "Fairlady Z 432 (PS30) Under The Stars Edition",
+      "year": 1970
+    }
+  },
+  "3c67bfe6-ca29-496c-9c24-e091bf404a60|Street Tier 1": {
+    "tunerfest": "Phazr RC Comet",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PHAZR RC",
+      "model": "Comet",
+      "year": 2026
+    }
+  },
+  "76204cac-0c3f-45ce-87db-7fa6963200fd|Street Tier 1": {
+    "tunerfest": "Phazr RC RAYCER 30",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PHAZR RC",
+      "model": "Raycer 30",
+      "year": 2026
+    }
+  },
+  "69885c40-1567-40fd-ae5a-67aa9f5b429c|Street Tier 1": {
+    "tunerfest": "Phazr RC Rust Bucket",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PHAZR RC",
+      "model": "Rust Bucket",
+      "year": 2026
+    }
+  },
+  "38fPxCPke6LJ2b4NEK27dx|Street Tier 1": {
+    "tunerfest": "Phazr RC Trickshot",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PHAZR RC",
+      "model": "Trickshot",
+      "year": 2026
+    }
+  },
+  "3bac9a02-4e7e-4177-b287-0af370a9ab97|Street Tier 1": {
+    "tunerfest": "Plymouth ROAD RUNNER",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Plymouth",
+      "model": "Road Runner",
+      "year": 1970
+    }
+  },
+  "26b74059-184a-4959-907b-bd250dedb3e4|Street Tier 1": {
+    "tunerfest": "Plymouth ROAD RUNNER Freedom Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Plymouth",
+      "model": "Road Runner Freedom Edition",
+      "year": 1970
+    }
+  },
+  "e60c1fa2-2c6e-4005-bc6f-bcd4e09a6173|Street Tier 1": {
+    "tunerfest": "Plymouth ROAD RUNNER La Verde Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Plymouth",
+      "model": "Road Runner La Verde Edition",
+      "year": 1970
+    }
+  },
+  "f30965e4-ebbb-4f05-9bda-8107e6288828|Street Tier 1": {
+    "tunerfest": "Pontiac Firebird T/A 1977",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Pontiac",
+      "model": "Firebird",
+      "year": 1977
+    }
+  },
+  "d4d27806-92bf-4cd4-b74c-e1bc04f7c67a|Street Tier 1": {
+    "tunerfest": "Pontiac Firebird T/A 1982",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Pontiac",
+      "model": "Firebird",
+      "year": 1982
+    }
+  },
+  "90336c7c-b2c6-4f0b-9b1e-72c6d626bf18|Street Tier 1": {
+    "tunerfest": "Pontiac Firebird T/A Golden Wings Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Pontiac",
+      "model": "Firebird Golden Wing Edition",
+      "year": 1977
+    }
+  },
+  "4fb71c9d-d8ff-462d-a280-844c71017369|Street Tier 1": {
+    "tunerfest": "Pontiac GTO",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Pontiac",
+      "model": "GTO",
+      "year": 1966
+    }
+  },
+  "ec1adb91-73fa-4195-92fd-147c24e59729|Street Tier 1": {
+    "tunerfest": "Pontiac GTO THE JUDGE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Pontiac",
+      "model": "GTO The Judge",
+      "year": 1969
+    }
+  },
+  "15a32203-f28b-4a18-975d-c032067e781b|Street Tier 1": {
+    "tunerfest": "Porsche 356·",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Porsche",
+      "model": "356",
+      "year": 1948
+    }
+  },
+  "89b40372-71cd-4bda-86c4-e47ef21fd5d5|Street Tier 1": {
+    "tunerfest": "Porsche 550 Spyder",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Porsche",
+      "model": "550 Spyder",
+      "year": 1955
+    }
+  },
+  "7d27af08-6943-4aa6-94ad-a3c244c32c10|Street Tier 1": {
+    "tunerfest": "Porsche 911 Carrera RS 2.7",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Porsche",
+      "model": "911 Carrera RS 2.7",
+      "year": 1972
+    }
+  },
+  "d6badd81-fa44-47fd-8f99-be7605d5bd17|Street Tier 1": {
+    "tunerfest": "Porsche 911 Director's Cut Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Porsche",
+      "model": "911 Director’S Cut Edition",
+      "year": 1964
+    }
+  },
+  "0a846d81-fbdd-48e5-99e6-7e540cb9c9c1|Street Tier 1": {
+    "tunerfest": "Porsche 911·",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Porsche",
+      "model": 911,
+      "year": 1964
+    }
+  },
+  "6047710e-456f-467e-af12-35f9c06bb54d|Street Tier 1": {
+    "tunerfest": "Proto HuP ONE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PROTO",
+      "model": "HuP One",
+      "year": 1930
+    }
+  },
+  "6b64ef8d-2424-4675-925b-aef4cd6730ac|Street Tier 1": {
+    "tunerfest": "Proto HuP ONE Burning Wheels Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PROTO",
+      "model": "HuP One Burning Wheels Edition",
+      "year": 1930
+    }
+  },
+  "6167eea7-4d50-4e1a-9b00-f03a7776f8bb|Street Tier 1": {
+    "tunerfest": "Proto HuP ONE Clumsy Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PROTO",
+      "model": "HuP One Clumsy Edition",
+      "year": 1930
+    }
+  },
+  "4dea50ac-0a8d-4fa9-8f79-d3e6e7ad5cd2|Street Tier 1": {
+    "tunerfest": "Proto HuP ONE Marco's Cab",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "PROTO",
+      "model": "HuP One Marco's Cab",
+      "year": 1930
+    }
+  },
+  "569749a9-941b-41fb-874b-7cac52a772c2|Street Tier 1": {
+    "tunerfest": "Renault MEGANE RS",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Renault",
+      "model": "Megane RS",
+      "year": 2018
+    }
+  },
+  "749dcd71-4d52-4594-9bd5-2d4d2989daeb|Street Tier 1": {
+    "tunerfest": "Shelby COBRA 427",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Shelby",
+      "model": "Cobra 427",
+      "year": 1964
+    }
+  },
+  "ddea5403-21a9-478e-9dad-0976705c0681|Street Tier 1": {
+    "tunerfest": "Shelby GT 500",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Shelby",
+      "model": "GT500",
+      "year": 1967
+    }
+  },
+  "0a310d5a-5a59-4929-b150-f36629284e6d|Street Tier 1": {
+    "tunerfest": "Suzuki JIMNY",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Suzuki",
+      "model": "Jimny",
+      "year": 2018
+    }
+  },
+  "6efa58ed-d2b9-4d7d-9570-e6a164683825|Street Tier 1": {
+    "tunerfest": "Toyota 2000GT",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Toyota",
+      "model": "2000GT",
+      "year": 1967
+    }
+  },
+  "6907a9fa-ab90-4cc5-81ed-dafae5e98fc9|Street Tier 1": {
+    "tunerfest": "Toyota GR86",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Toyota",
+      "model": "GR86",
+      "year": 2022
+    }
+  },
+  "0941b15b-7ced-44e3-9f31-8fbc16805360|Street Tier 1": {
+    "tunerfest": "Volkswagen BEETLE",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Beetle",
+      "year": 1967
+    }
+  },
+  "b55abad1-e5fd-411b-8a7a-f6988f063fe3|Street Tier 1": {
+    "tunerfest": "Volkswagen BEETLE Kahakai Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Beetle Kahakai Edition",
+      "year": 1967
+    }
+  },
+  "716000ee-e756-4c78-8a90-aab855258e3c|Street Tier 1": {
+    "tunerfest": "Volkswagen GOLF GTI",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Golf GTI",
+      "year": 2014
+    }
+  },
+  "763580a7-cc7b-4f11-9577-d4b9503b5fba|Street Tier 1": {
+    "tunerfest": "Volkswagen GOLF GTI 1800",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Golf GTI 1800",
+      "year": 1982
+    }
+  },
+  "929328b0-5983-4f51-8427-e9a02c920602|Street Tier 1": {
+    "tunerfest": "Volkswagen GOLF GTI Dash Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "GOLF GTI Dash Edition",
+      "year": 2014
+    }
+  },
+  "fba6a51f-934f-47c6-a53a-69c4250a0b2a|Street Tier 1": {
+    "tunerfest": "Volkswagen Kombi 21 Window Bus",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Kombi 21 Window Bus",
+      "year": 1966
+    }
+  },
+  "5062c35c-c08e-4936-b8d4-e1c6e94e1ea0|Street Tier 1": {
+    "tunerfest": "Volkswagen Kombi DAK1NE Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Kombi DAK1NE Edition",
+      "year": 1966
+    }
+  },
+  "8c08f816-bf30-418a-beb4-e05a333438a8|Street Tier 1": {
+    "tunerfest": "Volkswagen Kombi Ghost Hunt Edition",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Kombi Ghost Hunt Edition",
+      "year": 1966
+    }
+  },
+  "8ddbcaf2-ae1e-4806-a782-f34bfec3a6a9|Street Tier 1": {
+    "tunerfest": "Volkswagen TOUAREG NF",
+    "ref": {
+      "category": "Street Tier 1",
+      "brand": "Volkswagen",
+      "model": "Touareg NF",
+      "year": 2011
+    }
+  },
+  "b0043ed5-fe90-4195-a61b-9e98a104d8d8|Street Tier 2": {
+    "tunerfest": "Acura NSX ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Acura",
+      "model": "NSX ",
+      "year": 2017
+    }
+  },
+  "a04fe177-0eb4-449c-a30b-ad326eb55290|Street Tier 2": {
+    "tunerfest": "Alfa Romeo 4C",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "4C",
+      "year": 2013
+    }
+  },
+  "4158fa2d-5178-4820-98ca-8994b2c288bb|Street Tier 2": {
+    "tunerfest": "Alfa Romeo 4C Serpente Edizione",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "4C Serpente Edizione",
+      "year": 2013
+    }
+  },
+  "1444bbb0-775f-4a69-a2e7-a49e490318c5|Street Tier 2": {
+    "tunerfest": "Alfa Romeo 8C Competizione",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "8C Competizione",
+      "year": 2007
+    }
+  },
+  "23f87d09-4988-46fd-82a4-d814dc3e7c5f|Street Tier 2": {
+    "tunerfest": "Alfa Romeo Giulia GTAm",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "Giulia GTAm",
+      "year": 2021
+    }
+  },
+  "2650b766-3951-4af7-af8b-d7313c441996|Street Tier 2": {
+    "tunerfest": "Alfa Romeo Giulia GTAm Rival Ed.",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "Giulia GTAm Rival Ed.",
+      "year": 2021
+    }
+  },
+  "068b085f-dc27-4827-ad36-deba1611f3a4|Street Tier 2": {
+    "tunerfest": "Alfa Romeo Giulia Quadrifoglio",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "Giulia Quadrifoglio",
+      "year": 2017
+    }
+  },
+  "9be6adf9-b918-4d94-9cc3-98e2f1fcbaa5|Street Tier 2": {
+    "tunerfest": "Alfa Romeo Giulia Quadrifoglio Outclassed Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alfa Romeo",
+      "model": "Giulia Quadrifoglio Outclassed Edition",
+      "year": 2017
+    }
+  },
+  "YWIgmQJfYTHI3k7jIwm4XT|Street Tier 2": {
+    "tunerfest": "Alpine A110 R ULTIME",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Alpine",
+      "model": "A110 R Ultime",
+      "year": 2025
+    }
+  },
+  "1411df87-ce16-4328-aab9-1eee7c57b674|Street Tier 2": {
+    "tunerfest": "Ariel Atom",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ariel",
+      "model": "Atom",
+      "year": 2015
+    }
+  },
+  "2c416357-f0a5-4025-86ec-b164373af4ab|Street Tier 2": {
+    "tunerfest": "Aston Martin DBS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Aston Martin",
+      "model": "DBS",
+      "year": 2022
+    }
+  },
+  "cf054ab3-dcbe-435b-a5c1-9e01de566993|Street Tier 2": {
+    "tunerfest": "Aston Martin V12 Vantage Zagato",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Aston Martin",
+      "model": "V12 Vantage Zagato",
+      "year": 2012
+    }
+  },
+  "921e5937-a1fe-4595-95e7-ec730e6b1d22|Street Tier 2": {
+    "tunerfest": "Aston Martin V8 Vantage S",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Aston Martin",
+      "model": "V8 Vantage S",
+      "year": 2012
+    }
+  },
+  "e127201b-8425-4aac-bf6d-83583741261c|Street Tier 2": {
+    "tunerfest": "Aston Martin Vanquish",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Aston Martin",
+      "model": "Vanquish",
+      "year": 2012
+    }
+  },
+  "3RB3ZcPXdqXKLikMulRTQp|Street Tier 2": {
+    "tunerfest": "Aston Martin Vantage ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Aston Martin",
+      "model": "V8 Vantage",
+      "year": 2024
+    }
+  },
+  "3549df23-167c-4e4e-84a6-da2624e53f35|Street Tier 2": {
+    "tunerfest": "Audi Audi Scotto's Coupe quattro HOONIGAN",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Hoonigan",
+      "model": "AUDI Scotto’s Coupé quattro",
+      "year": 1990
+    }
+  },
+  "06d8f1cd-85ad-42eb-ab91-383adcc174cf|Street Tier 2": {
+    "tunerfest": "Audi R8 Coupe V10 Plus",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "R8 Coupé V10 Plus",
+      "year": 2016
+    }
+  },
+  "6ad79224-922b-42ac-826d-ad0887f8351c|Street Tier 2": {
+    "tunerfest": "Audi R8 Spyder Motofest Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "R8 Spyder Motorfest Edition",
+      "year": 2021
+    }
+  },
+  "884b620e-1ae9-4f0a-bffa-050e86452f24|Street Tier 2": {
+    "tunerfest": "Audi R8 V10 Spyder",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "R8 V10 Spyder",
+      "year": 2021
+    }
+  },
+  "9e126aaa-0f51-429d-95f6-efdf96b81c16|Street Tier 2": {
+    "tunerfest": "Audi RS 5 Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS 5 Coupé",
+      "year": 2018
+    }
+  },
+  "ee64214e-6168-405e-8c9a-e2eb3227e7ee|Street Tier 2": {
+    "tunerfest": "Audi RS 5 Coupe USST Official Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS 5 Coupé USST Official Edition",
+      "year": 2018
+    }
+  },
+  "9cb1725b-1467-4c20-b2a3-d8856a1ae814|Street Tier 2": {
+    "tunerfest": "Audi RS 6 Avant",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS 6 Avant",
+      "year": 2021
+    }
+  },
+  "321ba4a8-144e-414c-9554-230eab7c7d4d|Street Tier 2": {
+    "tunerfest": "Audi RS 6 Avant Chase Squad Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS 6 Avant Chase Squad Ed.",
+      "year": 2021
+    }
+  },
+  "9cba2279-2bb0-46e2-93e2-5fdfe6e93369|Street Tier 2": {
+    "tunerfest": "Audi RS 6 Avant Yannimize Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS 6 Avant Yiannimize Ed.",
+      "year": 2021
+    }
+  },
+  "5bdd66bf-6836-4c82-8e86-0c28b98ebae7|Street Tier 2": {
+    "tunerfest": "Audi RS 7 Sportback",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS 7 Sportback",
+      "year": 2022
+    }
+  },
+  "1aa1d07b-f4b7-4ac9-9605-a61b17929754|Street Tier 2": {
+    "tunerfest": "Audi RS Q8",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "RS Q8",
+      "year": 2022
+    }
+  },
+  "b0cd2896-bb0b-4e91-ab0f-6b4bda257661|Street Tier 2": {
+    "tunerfest": "Audi TT RS Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "TT RS Coupe",
+      "year": 2017
+    }
+  },
+  "b5ae90c6-58ac-4007-97ee-4ac35db6dd1b|Street Tier 2": {
+    "tunerfest": "Audi TT RS Roadster",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Audi",
+      "model": "TT RS Roadster",
+      "year": 2022
+    }
+  },
+  "7b759dac-c2f1-42a2-9185-3a0e5416bee1|Street Tier 2": {
+    "tunerfest": "Bentley Continental Supersports",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Bentley",
+      "model": "Continental Supersports",
+      "year": 2010
+    }
+  },
+  "dd7f9f45-5f26-4e61-a56a-6d12116511ac|Street Tier 2": {
+    "tunerfest": "Bentley Mulliner Bacalar",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Bentley",
+      "model": "Mulliner Bacalar",
+      "year": 2020
+    }
+  },
+  "d2d8f27c-2b2d-4e38-b9e8-e39950d60c0f|Street Tier 2": {
+    "tunerfest": "BMW i8 Roadster",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "i8 Roadster",
+      "year": 2018
+    }
+  },
+  "8c82a346-2d88-4a0a-8ad7-300eab3e35aa|Street Tier 2": {
+    "tunerfest": "BMW i8 Roadster Stellar Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "i8 Roadster Stellar Edition",
+      "year": 2018
+    }
+  },
+  "d01a6c4f-1c36-4191-b802-4bc2bc33e2d2|Street Tier 2": {
+    "tunerfest": "BMW M2",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M2",
+      "year": 2023
+    }
+  },
+  "b50ca425-0a65-4abf-b3e1-8c97585d842f|Street Tier 2": {
+    "tunerfest": "BMW M2 CS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M2 CS",
+      "year": 2025
+    }
+  },
+  "8Lm5iX8W6jWU7c5742ZeNU|Street Tier 2": {
+    "tunerfest": "BMW M3 CS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M3 CS",
+      "year": 2023
+    }
+  },
+  "YsIV1wmhgdb0y278xNppME|Street Tier 2": {
+    "tunerfest": "BMW M3 Street Rider Ed.",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M3 Street Rider Edition",
+      "year": 2000
+    }
+  },
+  "a9832aea-0e68-4599-92df-862dabdabfbe|Street Tier 2": {
+    "tunerfest": "BMW M4",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M4",
+      "year": 2014
+    }
+  },
+  "60a5d9b7-ef1e-4456-9eb0-706a81213746|Street Tier 2": {
+    "tunerfest": "BMW M4 Competition Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M4 Competition Coupé",
+      "year": 2021
+    }
+  },
+  "cPvJv3BXFbSUjVK2ChkMXm|Street Tier 2": {
+    "tunerfest": "BMW M4 CSL",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M4 CSL",
+      "year": 2024
+    }
+  },
+  "4bb585e5-306d-4283-b44a-6297811a39b4|Street Tier 2": {
+    "tunerfest": "BMW M4 Liberty Walk Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M4 Liberty Walk Edition",
+      "year": 2021
+    }
+  },
+  "d65b5eab-2871-4a48-98e0-688188fc037e|Street Tier 2": {
+    "tunerfest": "BMW M5",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M5",
+      "year": 2011
+    }
+  },
+  "d55eb430-5d61-4bb1-b249-bc5dfd252c2e|Street Tier 2": {
+    "tunerfest": "BMW M5 CS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M5 CS",
+      "year": 2022
+    }
+  },
+  "9d345f1c-2279-4c17-a0cd-55ce971b6f81|Street Tier 2": {
+    "tunerfest": "BMW M5 CS Rival Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M5 CS Rival Ed.",
+      "year": 2022
+    }
+  },
+  "e8980232-3052-42ed-a333-a1c97fd44330|Street Tier 2": {
+    "tunerfest": "BMW M8 Competition Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M8 Competition Coupe",
+      "year": 2019
+    }
+  },
+  "67eeb2ae-e8fc-4b71-a4f1-7423306fe48a|Street Tier 2": {
+    "tunerfest": "BMW M8 Competition Coupe Interception Unit",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M8 Competition Coupe Interception Unit",
+      "year": 2019
+    }
+  },
+  "9447cee0-c32f-4b95-977e-08ef61532dc8|Street Tier 2": {
+    "tunerfest": "BMW M8 No Rules Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M8 No Rules Edition",
+      "year": 2019
+    }
+  },
+  "fd30583e-4ddb-441c-9c50-8b7d773fefd4|Street Tier 2": {
+    "tunerfest": "BMW M8 Performance Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "M8 Performance Edition",
+      "year": 2019
+    }
+  },
+  "a4758e58-7c01-40e5-a811-065d67ee5e2b|Street Tier 2": {
+    "tunerfest": "BMW S1000RR",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "S1000RR",
+      "year": 2015
+    }
+  },
+  "f74a325d-f7b9-4f5c-a88b-68439cd4599d|Street Tier 2": {
+    "tunerfest": "BMW Z4 M40i",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "Z4 M40i",
+      "year": 2019
+    }
+  },
+  "6bb389a6-08f2-4e6e-a546-2544cfadf2d5|Street Tier 2": {
+    "tunerfest": "BMW Z4 M40i Agent Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "Z4 M40i Agent Edition",
+      "year": 2019
+    }
+  },
+  "9279363b-9233-472a-b125-fd71924d86ce|Street Tier 2": {
+    "tunerfest": "BMW Z4 M40i MOTORFEST Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "BMW",
+      "model": "Z4 M40i Motorfest Edition",
+      "year": 2019
+    }
+  },
+  "e563b3b9-fe3a-49ee-97f9-8bc75b59f5f1|Street Tier 2": {
+    "tunerfest": "Cadillac CT5-V BLACKWING",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Cadillac",
+      "model": "CT5-V Blackwing",
+      "year": 2025
+    }
+  },
+  "cdb46d64-ad5b-4f35-8158-8eedcfb70ba9|Street Tier 2": {
+    "tunerfest": "Chevrolet 3100 Big-Block Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "3100 Big-Block Edition",
+      "year": 1951
+    }
+  },
+  "5325a59a-3d54-4ffa-9ceb-f60352599184|Street Tier 2": {
+    "tunerfest": "Chevrolet Big Block 632 Camaro Hoonigan",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Hoonigan",
+      "model": "CHEVROLET Big Block 632 Camaro",
+      "year": 1988
+    }
+  },
+  "4ffc8a12-7a78-4c55-b96f-207cf9c52d81|Street Tier 2": {
+    "tunerfest": "Chevrolet Camaro SS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Camaro SS",
+      "year": 2010
+    }
+  },
+  "0f4139a0-76af-4a91-9a4b-c078dc6a0b58|Street Tier 2": {
+    "tunerfest": "Chevrolet Camaro SS Bend Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Camaro SS Bend Edition",
+      "year": 2010
+    }
+  },
+  "b632a99c-907c-49f9-8afb-37f8eae3b261|Street Tier 2": {
+    "tunerfest": "Chevrolet Camaro Z28 Hoonigan Ed",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "CAMARO Z28 Hoonigan Ed",
+      "year": 1971
+    }
+  },
+  "7004690e-5f21-4bb6-a3a5-f58ce30599f4|Street Tier 2": {
+    "tunerfest": "Chevrolet Camaro ZL1",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Camaro ZL1",
+      "year": 2017
+    }
+  },
+  "52f86d1f-3c31-4ee7-bcdf-9247db330351|Street Tier 2": {
+    "tunerfest": "Chevrolet Camaro ZL1 Rift Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Camaro ZL1 Rift Edition",
+      "year": 2017
+    }
+  },
+  "ec5d5ce2-a72c-401e-b3b9-d0cd4271e52e|Street Tier 2": {
+    "tunerfest": "Chevrolet Corvette C7 Stingray",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Corvette C7 Stingray",
+      "year": 2014
+    }
+  },
+  "3c510acf-99fe-49f4-9494-4971bc6d48aa|Street Tier 2": {
+    "tunerfest": "Chevrolet Corvette C8 Stingray",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Corvette C8 Stingray",
+      "year": 2020
+    }
+  },
+  "09ff6354-37a9-4c31-84bb-ed04c5154e6c|Street Tier 2": {
+    "tunerfest": "Chevrolet Corvette C8 Stingray Donut Media Ed.",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Corvette C8 Stingray Donut Media Ed.",
+      "year": 2020
+    }
+  },
+  "2e113ff1-dab1-406d-9edb-1d895078011a|Street Tier 2": {
+    "tunerfest": "Chevrolet Corvette Stingray Interception Unit",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Corvette C8 Stingray Interception Unit",
+      "year": 2020
+    }
+  },
+  "a782aa6f-d642-49de-ac18-07d4059680a6|Street Tier 2": {
+    "tunerfest": "Chevrolet Corvette ZR1",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Corvette ZR1",
+      "year": 2009
+    }
+  },
+  "c1f49c37-33a1-4283-91cc-ff333d6dac2a|Street Tier 2": {
+    "tunerfest": "Chevrolet Impala American Custom Ed.",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chevrolet",
+      "model": "Impala American Custom Ed.",
+      "year": 1967
+    }
+  },
+  "354dfa17-52d6-42f6-8402-2155b751685d|Street Tier 2": {
+    "tunerfest": "Chrysler 300 SRT8",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chrysler",
+      "model": "300C SRT8",
+      "year": 2013
+    }
+  },
+  "2468de32-d67c-471a-a006-d7e589ca35bf|Street Tier 2": {
+    "tunerfest": "Chrysler 300 SRT8 Crown Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Chrysler",
+      "model": "300 SRT8 Crown Edition",
+      "year": 2013
+    }
+  },
+  "9f1081ca-ebe9-41c5-9338-28cfa8b00952|Street Tier 2": {
+    "tunerfest": "Delorean DMC-12 Rival Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "DeLorean",
+      "model": "DMC-12 Rival Ed.",
+      "year": 1981
+    }
+  },
+  "25c24b49-dfc5-4664-add2-d98301f599fb|Street Tier 2": {
+    "tunerfest": "Dodge Challenger SRT Demon",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Challenger SRT Demon",
+      "year": 2018
+    }
+  },
+  "a39c6aed-f541-4a12-b6e8-e017f16dee93|Street Tier 2": {
+    "tunerfest": "Dodge Challenger SRT Demon Awaken Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Challenger SRT Demon Awaken Edition",
+      "year": 2018
+    }
+  },
+  "86317fc8-0ff7-4b6e-82ce-c600976d3aa9|Street Tier 2": {
+    "tunerfest": "Dodge Challenger SRT Demon Interception Unit",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Challenger SRT Demon Interception Unit",
+      "year": 2018
+    }
+  },
+  "6c34848d-fa83-4c1b-8cdb-9481e609bc67|Street Tier 2": {
+    "tunerfest": "Dodge Challenger SRT Hellcat",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Challenger SRT Hellcat",
+      "year": 2017
+    }
+  },
+  "852cbc56-d959-4242-8f01-dd3b092ab21a|Street Tier 2": {
+    "tunerfest": "Dodge Challenger SRT-8 392",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Challenger SRT-8 392",
+      "year": 2012
+    }
+  },
+  "c72e5997-0c67-4843-b930-ea8d5daa5c58|Street Tier 2": {
+    "tunerfest": "Dodge Charger SRT Hellcat Redeye Widebody",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Charger SRT Hellcat Redeye Widebody",
+      "year": 2023
+    }
+  },
+  "2bda8a63-b060-4c8f-8e98-806136a64926|Street Tier 2": {
+    "tunerfest": "Dodge Charger SRT-8",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Charger SRT-8",
+      "year": 2012
+    }
+  },
+  "73a040ea-f4b8-4bb4-8532-542bc5e87cf3|Street Tier 2": {
+    "tunerfest": "Dodge Charger SRT-8 Lab Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Charger SRT-8 Lab Edition",
+      "year": 2012
+    }
+  },
+  "4ea2cb69-15f7-4469-92ac-bb02779488d5|Street Tier 2": {
+    "tunerfest": "Dodge Dodge Charger `TUSK` Ringbrothers",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ringbrothers",
+      "model": "Dodge Charger \"Tusk\"",
+      "year": 1969
+    }
+  },
+  "6b249325-c5f3-45ff-8a8e-521bab956373|Street Tier 2": {
+    "tunerfest": "Dodge SRT Viper GTS Lightning Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "SRT Viper GTS Lightning Edition",
+      "year": 2013
+    }
+  },
+  "31540973-d5a2-46df-a4a5-7eea953d5932|Street Tier 2": {
+    "tunerfest": "Dodge Viper SRT-10 Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Viper SRT-10 Coupe",
+      "year": 2010
+    }
+  },
+  "1dd239c6-a443-4b3d-88c2-ee4ee978f66a|Street Tier 2": {
+    "tunerfest": "Dodge Viper SRT-10 Coupe MAD Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Viper SRT-10 Coupe Mad Edition",
+      "year": 2010
+    }
+  },
+  "1eb4a971-511f-4825-9b17-8917a8441858|Street Tier 2": {
+    "tunerfest": "Dodge Viper SRT-10 GTS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Dodge",
+      "model": "Viper SRT-10 GTS",
+      "year": 2013
+    }
+  },
+  "3fe66b2b-e39a-4e3a-9b92-b38dca592c62|Street Tier 2": {
+    "tunerfest": "Ducati Diavel",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ducati",
+      "model": "Diavel",
+      "year": 2015
+    }
+  },
+  "a9e49229-88ce-4f48-8ed5-55b18aa0d9ed|Street Tier 2": {
+    "tunerfest": "Ducati DraXter",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ducati",
+      "model": "draXter",
+      "year": 2016
+    }
+  },
+  "eb84d09c-44e0-4f27-8339-ab0e815d1f60|Street Tier 2": {
+    "tunerfest": "Ducati Monster 1200 S",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ducati",
+      "model": "Monster 1200 S",
+      "year": 2015
+    }
+  },
+  "a344273b-c108-45c7-b429-4928a4e16dbe|Street Tier 2": {
+    "tunerfest": "Ducati Panigale R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ducati",
+      "model": "Panigale R",
+      "year": 2015
+    }
+  },
+  "5e64444e-a8e3-4b7e-9127-6709ea7cd999|Street Tier 2": {
+    "tunerfest": "Ferrari 512 TR ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ferrari",
+      "model": "512TR",
+      "year": 1991
+    }
+  },
+  "ae68ae18-a222-4eab-9221-d4fd84f9569f|Street Tier 2": {
+    "tunerfest": "Ferrari F12berlinetta",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ferrari",
+      "model": "F12berlinetta",
+      "year": 2013
+    }
+  },
+  "b799ccee-2b9c-456f-af38-f8bafab0aa44|Street Tier 2": {
+    "tunerfest": "Ferrari F40",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ferrari",
+      "model": "F40",
+      "year": 1987
+    }
+  },
+  "834e5ad3-bff9-4a40-ac48-e8af0c143292|Street Tier 2": {
+    "tunerfest": "Ferrari F50",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ferrari",
+      "model": "F50",
+      "year": 1995
+    }
+  },
+  "28f3925c-982a-4704-a86a-846c0adc9ff1|Street Tier 2": {
+    "tunerfest": "Ferrari GTO",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ferrari",
+      "model": "GTO",
+      "year": 1984
+    }
+  },
+  "e144413b-b25f-4b31-a602-8fb1fbc62511|Street Tier 2": {
+    "tunerfest": "Ferrari Roma",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ferrari",
+      "model": "Roma",
+      "year": 2020
+    }
+  },
+  "fff49626-452f-4fe7-9960-39613c2e4c0d|Street Tier 2": {
+    "tunerfest": "Ford GT",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "GT",
+      "year": 2005
+    }
+  },
+  "20925d29-6231-4325-a191-175a381bab1e|Street Tier 2": {
+    "tunerfest": "Ford GT Ruby Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "GT Ruby Edition",
+      "year": 2005
+    }
+  },
+  "b543d26a-30a0-40e9-a9aa-ad1bbf71eee1|Street Tier 2": {
+    "tunerfest": "Ford Mustang Dark Horse",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang Dark Horse",
+      "year": 2024
+    }
+  },
+  "6041296b-ad49-4f5c-8fc8-177f8e6ac24d|Street Tier 2": {
+    "tunerfest": "Ford Mustang Dark Horse Chase Squad Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang Dark Horse Chase Squad Ed.",
+      "year": 2024
+    }
+  },
+  "72bbf0e7-2f0f-4e5a-8fe4-0a7ccbe6d5a0|Street Tier 2": {
+    "tunerfest": "Ford Mustang GT",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang GT",
+      "year": 2011
+    }
+  },
+  "b8476662-ae4f-43c2-b54c-6358f44c2603|Street Tier 2": {
+    "tunerfest": "Ford Mustang GT Convertible",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang GT Convertible",
+      "year": 2024
+    }
+  },
+  "7981f10c-d09b-4635-bf38-2c9de63a4b05|Street Tier 2": {
+    "tunerfest": "Ford Mustang GT Convertible Motorfest Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang GT Convertible Motorfest Edition",
+      "year": 2024
+    }
+  },
+  "7d352c5a-0c82-4f44-a464-2db07c72f0f0|Street Tier 2": {
+    "tunerfest": "Ford Mustang GT Fastback",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang GT Fastback",
+      "year": 2015
+    }
+  },
+  "053b4322-4047-4408-ac1d-16a5e8aa8ed7|Street Tier 2": {
+    "tunerfest": "Ford Mustang GT Fastback Stunt Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang GT Fastback Stunt Edition",
+      "year": 2015
+    }
+  },
+  "6f7a51f5-30f2-44f8-8b74-93b60b78dbdc|Street Tier 2": {
+    "tunerfest": "Ford Mustang Shelby GT500",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang Shelby GT500",
+      "year": 2020
+    }
+  },
+  "d2c34766-5e14-4365-8aff-240e6b4a5b73|Street Tier 2": {
+    "tunerfest": "Ford Mustang Shelby GT500 Interception Unit ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang Shelby GT500 Interception Unit",
+      "year": 2020
+    }
+  },
+  "de4cf713-544d-400b-9e18-98f1fe34986c|Street Tier 2": {
+    "tunerfest": "Ford Mustang Shelby GT500 Road Force One",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang Shelby GT500 Road Force One",
+      "year": 2020
+    }
+  },
+  "0594bf23-5040-40df-b211-e85d6b08ab44|Street Tier 2": {
+    "tunerfest": "Ford Mustang Shelby GT500 Tribute Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Mustang Shelby GT500 Tribute Edition",
+      "year": 2020
+    }
+  },
+  "8dqveQE1qqKh3Gzqo0IE6V|Street Tier 2": {
+    "tunerfest": "Ford SHELBY GR-1 Concept",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Shelby GR-1 Concept",
+      "year": 2004
+    }
+  },
+  "6197901e-7b6b-41d9-89c2-3ad40bf45f1e|Street Tier 2": {
+    "tunerfest": "Ford Shelby GT500",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ford",
+      "model": "Shelby GT500",
+      "year": 2013
+    }
+  },
+  "89a79ff4-2003-40ef-bf44-b3d1454e86dc|Street Tier 2": {
+    "tunerfest": "Honda CB1000R Neo Sports Cafe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "CB1000R 2018 Neo Sports Café",
+      "year": 2018
+    }
+  },
+  "00a5ba54-643e-4f8f-9a04-c32c28d95c79|Street Tier 2": {
+    "tunerfest": "Honda CBR1000RR SP2",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "CBR1000RR SP2",
+      "year": 2018
+    }
+  },
+  "fecf5c5e-1701-416b-90e8-19dc8fea1ae7|Street Tier 2": {
+    "tunerfest": "Honda Nsx",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "NSX",
+      "year": 1992
+    }
+  },
+  "15178ddd-7bc6-4bf6-a5a2-2b8c5194ce08|Street Tier 2": {
+    "tunerfest": "Honda S2000 Kamea Hadar Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "S2000 Kamea Hadar Edition",
+      "year": 2009
+    }
+  },
+  "6749e45f-69f6-494c-9cbf-f68b13d85b07|Street Tier 2": {
+    "tunerfest": "Honda S2000 Motorfest Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "S2000 Motorfest Edition",
+      "year": 2009
+    }
+  },
+  "d0fb17f2-f909-445e-a0da-0e80b99ed6b9|Street Tier 2": {
+    "tunerfest": "Honda S2000 Red Panther Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "S2000 Red Panther Edition",
+      "year": 2009
+    }
+  },
+  "50c0a6ee-d294-441f-a1da-0505a6d36cbd|Street Tier 2": {
+    "tunerfest": "Honda S2000 Ultimate Ed.",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Honda",
+      "model": "S2000 Ultimate Edition",
+      "year": 2009
+    }
+  },
+  "de0d0bcc-4188-4604-8a2c-b9bcbb5425e7|Street Tier 2": {
+    "tunerfest": "Indian FTR 1200 S",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Indian®",
+      "model": "FTR 1200 S",
+      "year": 2019
+    }
+  },
+  "8c970993-a90f-486c-bd65-1804ee3e4111|Street Tier 2": {
+    "tunerfest": "Infiniti Q60 Project Black S Concept ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Infiniti",
+      "model": "Q60 Project Black S Concept",
+      "year": 2018
+    }
+  },
+  "65461786-6c8b-4ec0-8a8d-cc250bd8faa4|Street Tier 2": {
+    "tunerfest": "Ivory-Tower IVT Falcon R-1200 R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ivory-Tower",
+      "model": "IVT Falcon R-1200 R",
+      "year": 2023
+    }
+  },
+  "d288c8d4-0365-4d36-9ef7-0123176ae8ec|Street Tier 2": {
+    "tunerfest": "Ivory-Tower OGMIOS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ivory-Tower",
+      "model": "Ogmios",
+      "year": 2024
+    }
+  },
+  "5235df5b-b120-4aa2-a39d-0986772d9a20|Street Tier 2": {
+    "tunerfest": "Ivory-Tower OGMIOS Chase Squad Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ivory-Tower",
+      "model": "Ogmios Chase Squad Ed.",
+      "year": 2024
+    }
+  },
+  "7dac7497-ff68-4945-af0c-2d9885d00770|Street Tier 2": {
+    "tunerfest": "Jaguar F-Type SVR Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Jaguar",
+      "model": "F-Type SVR Coupe",
+      "year": 2017
+    }
+  },
+  "44b36195-57b7-4c3a-9eed-855720eb280c|Street Tier 2": {
+    "tunerfest": "Jaguar F-Type SVR Coupe Professional Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Jaguar",
+      "model": "F-Type SVR Coupe Professional Edition",
+      "year": 2017
+    }
+  },
+  "a91d3b74-5345-429d-87b9-262f055122d2|Street Tier 2": {
+    "tunerfest": "Jaguar XE SV Project 8",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Jaguar",
+      "model": "XE SV Project 8",
+      "year": 2018
+    }
+  },
+  "4afa301a-0e63-40d7-ba29-b1575c9273b4|Street Tier 2": {
+    "tunerfest": "Kawasaki GPZ 900 R Ninja",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Kawasaki",
+      "model": "GPZ 900 R Ninja",
+      "year": 1984
+    }
+  },
+  "048748e6-825d-48ae-a4f2-a6d4538a60ff|Street Tier 2": {
+    "tunerfest": "Kawasaki Ninja H2",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Kawasaki",
+      "model": "Ninja H2",
+      "year": 2015
+    }
+  },
+  "b88ddb23-c5ef-4280-ae0f-000de65fa979|Street Tier 2": {
+    "tunerfest": "Kawasaki Ninja H2 Light Rider Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Kawasaki",
+      "model": "Ninja H2 Light Rider Edition",
+      "year": 2015
+    }
+  },
+  "e43557e4-ffde-457b-9225-78807bfad788|Street Tier 2": {
+    "tunerfest": "Kawasaki Z1000 ABS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Kawasaki",
+      "model": "Z1000 ABS",
+      "year": 2015
+    }
+  },
+  "b8cbd377-8e51-49d3-981c-2c67a75f5b32|Street Tier 2": {
+    "tunerfest": "KTM 1190 RC8 R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "KTM",
+      "model": "1190 RC8 R",
+      "year": 2015
+    }
+  },
+  "416baa6b-9909-45a6-a60b-df3c3c045a79|Street Tier 2": {
+    "tunerfest": "KTM 1290 Super Duke R ABS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "KTM",
+      "model": "1290 SUPER DUKE R ABS",
+      "year": 2015
+    }
+  },
+  "97bc6756-4776-43a5-bfc8-0a0dbde14ad4|Street Tier 2": {
+    "tunerfest": "KTM X-Bow R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "KTM",
+      "model": "X-Bow R",
+      "year": 2016
+    }
+  },
+  "5befd1bf-ee81-4f53-85ff-caf961c7e6c0|Street Tier 2": {
+    "tunerfest": "Lamborghini Countach LP 5000 Quattrovalvole",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Countach LP 5000 Quattrovalvole",
+      "year": 1985
+    }
+  },
+  "dd1a7c05-c958-4ab6-8d49-dfedcf2f85f1|Street Tier 2": {
+    "tunerfest": "Lamborghini Diablo GT",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Diablo GT",
+      "year": 1999
+    }
+  },
+  "fb68edbc-5de1-4054-aaf3-dbd69cba3115|Street Tier 2": {
+    "tunerfest": "Lamborghini Diablo GT Pura Potenza Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Diablo GT Pura Potenza Edition",
+      "year": 1999
+    }
+  },
+  "fa0daf59-a4a0-4eb9-abab-d0179d8037f0|Street Tier 2": {
+    "tunerfest": "Lamborghini Gallardo LP 570-4 Superleggera",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Gallardo LP 570-4 Superleggera",
+      "year": 2011
+    }
+  },
+  "f18e2b9a-17fc-42ff-ac27-988029cb5a49|Street Tier 2": {
+    "tunerfest": "Lamborghini Huracan LP610-4",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Huracan LP610-4",
+      "year": 2014
+    }
+  },
+  "a1346d11-16c0-4656-871e-b5f85f25da62|Street Tier 2": {
+    "tunerfest": "Lamborghini Miura SV",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Miura SV",
+      "year": 1971
+    }
+  },
+  "b92abd51-1d9e-4d3d-8fdf-72fc118ea488|Street Tier 2": {
+    "tunerfest": "Lamborghini Murciélago LP640",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Murcielago LP640",
+      "year": 2006
+    }
+  },
+  "a556b0cb-6d52-4abb-bf88-d24412b60e07|Street Tier 2": {
+    "tunerfest": "Lamborghini Urus",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lamborghini",
+      "model": "Urus",
+      "year": 2017
+    }
+  },
+  "1e127324-1f04-4444-8165-3b90e4a2c0e2|Street Tier 2": {
+    "tunerfest": "Liberty Walk Honda NSX",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Liberty Walk",
+      "model": "Honda NSX",
+      "year": 1992
+    }
+  },
+  "0db9b65e-1252-4d04-9952-5f02ccf28c2b|Street Tier 2": {
+    "tunerfest": "Lotus Emira",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lotus",
+      "model": "Emira",
+      "year": 2022
+    }
+  },
+  "a78e9566-89e6-42b4-9caf-2c5a3e150dc7|Street Tier 2": {
+    "tunerfest": "Lotus Emira Gold Shadow",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lotus",
+      "model": "Emira Gold Shadow Edition",
+      "year": 2022
+    }
+  },
+  "77a2b532-6a48-437a-8315-9548dae73d27|Street Tier 2": {
+    "tunerfest": "Lotus Evora GTE",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lotus",
+      "model": "Evora GTE",
+      "year": 2012
+    }
+  },
+  "c28b8a4e-28ea-4c21-925f-21e4220ebea7|Street Tier 2": {
+    "tunerfest": "Lotus Evora GTE Overcut Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lotus",
+      "model": "Evora GTE Overcut Edition",
+      "year": 2012
+    }
+  },
+  "da894021-2573-41f9-a7f3-6fab50a1dcfd|Street Tier 2": {
+    "tunerfest": "Lotus Exige S",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Lotus",
+      "model": "Exige S",
+      "year": 2013
+    }
+  },
+  "4731c5c7-f0cd-4cd7-8efd-75bc990be8f4|Street Tier 2": {
+    "tunerfest": "Maserati Gran Turismo S",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Maserati",
+      "model": "GranTurismo S",
+      "year": 2009
+    }
+  },
+  "f0e748d6-35ff-4d15-a47d-78b3574f5609|Street Tier 2": {
+    "tunerfest": "Maserati Levante Trofeo",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Maserati",
+      "model": "Levante Trofeo",
+      "year": 2021
+    }
+  },
+  "210c64d7-73e9-4cac-8baa-1c04dec82ec5|Street Tier 2": {
+    "tunerfest": "Mazda MX-5",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "MX-5",
+      "year": 2016
+    }
+  },
+  "840a20b7-da8a-4cc4-b8d8-f53e14d8587d|Street Tier 2": {
+    "tunerfest": "Mazda RX-8",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX-8",
+      "year": 2010
+    }
+  },
+  "27423347-1549-411c-99b7-47d6d3b713dc|Street Tier 2": {
+    "tunerfest": "Mazda RX-8 Gold Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX-8 Gold Edition",
+      "year": 2010
+    }
+  },
+  "fca07365-d4bf-42c0-ad9b-f6281e4a243c|Street Tier 2": {
+    "tunerfest": "Mazda RX-8 Pearl Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX-8 Pearl Edition",
+      "year": 2010
+    }
+  },
+  "d74488f0-83d8-4c03-b22f-ce5e7ca5c715|Street Tier 2": {
+    "tunerfest": "Mazda RX-8 Thunderwave Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX-8 Thunderwave Edition",
+      "year": 2010
+    }
+  },
+  "81dec89b-af38-4c7a-afc4-a25a10738f66|Street Tier 2": {
+    "tunerfest": "Mazda RX7",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX7",
+      "year": 2002
+    }
+  },
+  "34215b29-400b-4344-917f-552d18afcfb6|Street Tier 2": {
+    "tunerfest": "Mazda RX7 Red Fury Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX7 Red Fury Edition",
+      "year": 2002
+    }
+  },
+  "aa21498d-ca48-41a6-9e3d-734cecfe6d7c|Street Tier 2": {
+    "tunerfest": "Mazda RX7 Shirogane Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mazda",
+      "model": "RX7 Shirogane Edition",
+      "year": 2002
+    }
+  },
+  "160d59bb-7103-4765-b83e-b860c82d8ca9|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG C 63 Coupé Black Series",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-AMG",
+      "model": "C 63 Coupé Black Series",
+      "year": 2012
+    }
+  },
+  "f4b7e361-4b15-4469-b83d-23970ec8703b|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG C 63 S Coupé",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-AMG",
+      "model": "C 63 S Coupé",
+      "year": 2016
+    }
+  },
+  "f3ddc29f-9a04-4678-8165-874def76c239|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG GT",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-AMG",
+      "model": "GT",
+      "year": 2015
+    }
+  },
+  "HuvgF36z1wEyDsLSb5ohaV|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG GT 63 4MATIC+ Coupe",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes",
+      "model": "GT 63 4MATIC+ Coupé",
+      "year": 2023
+    }
+  },
+  "e78a48c1-12e7-4cbc-ac30-05f8f33548be|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG SL 63",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-AMG",
+      "model": "SL 63",
+      "year": 2009
+    }
+  },
+  "9535eb6c-6fec-4840-8394-f0f82742572c|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG SL 63 4Matic+",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-AMG",
+      "model": "SL 63 4MATIC+",
+      "year": 2022
+    }
+  },
+  "23d0397c-1819-415c-8e3a-117b4c921655|Street Tier 2": {
+    "tunerfest": "Mercedes-AMG SLS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-AMG",
+      "model": "SLS",
+      "year": 2010
+    }
+  },
+  "7bcf536f-501c-442b-8d3d-b21a8cc8f3f6|Street Tier 2": {
+    "tunerfest": "Mercedes-Benz SLR Mclaren 722 Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mercedes-Benz",
+      "model": "SLR McLaren 722 Edition",
+      "year": 2007
+    }
+  },
+  "ef69241a-d4e7-4885-aba4-dd6b4bc0c6da|Street Tier 2": {
+    "tunerfest": "Mitsubishi 3000GT VR4",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "3000GT VR4",
+      "year": 1994
+    }
+  },
+  "8f17d2f4-e52f-46de-84c2-8652f7e28586|Street Tier 2": {
+    "tunerfest": "Mitsubishi 3000GT VR4 Interception Unit ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "3000GT VR4 Interception Unit",
+      "year": 1994
+    }
+  },
+  "e5aba994-3956-4225-b0c4-5db6f44c43f8|Street Tier 2": {
+    "tunerfest": "Mitsubishi 3000GT VR4 No Rules Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "3000GT VR4 No Rules Edition",
+      "year": 1994
+    }
+  },
+  "7f1b1c3d-45e1-4e63-a797-ed03743f3f41|Street Tier 2": {
+    "tunerfest": "Mitsubishi Lancer Evolution IX",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution IX",
+      "year": 2006
+    }
+  },
+  "d5dd9486-0f82-4a0c-8597-e42adbbcf31c|Street Tier 2": {
+    "tunerfest": "Mitsubishi Lancer Evolution VI GSR",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution VI GSR",
+      "year": 1999
+    }
+  },
+  "637fe21a-39e5-4f05-a414-0aa8d2a88185|Street Tier 2": {
+    "tunerfest": "Mitsubishi Lancer Evolution VI GSR Hoonigan Ed",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution VI GSR Hoonigan Ed",
+      "year": 1999
+    }
+  },
+  "80064434-0cf6-412d-af65-1f1a3420463f|Street Tier 2": {
+    "tunerfest": "Mitsubishi Lancer Evolution X",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution X",
+      "year": 2014
+    }
+  },
+  "4ff2bc33-77d9-4a02-8803-9b71766f20a2|Street Tier 2": {
+    "tunerfest": "Mitsubishi Lancer Evolution X Black Knight Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution X Black Knight Edition",
+      "year": 2014
+    }
+  },
+  "dbb35d04-9a39-4190-bb4e-0905b93fc3d4|Street Tier 2": {
+    "tunerfest": "Mitsubishi Lancer Evolution X Red Fury Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Mitsubishi",
+      "model": "Lancer Evolution X Red Fury Edition",
+      "year": 2014
+    }
+  },
+  "c05905c1-ec35-4a0a-83d5-78bcedaefa40|Street Tier 2": {
+    "tunerfest": "MV Augusta Brutale Dragster 800 RR",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "MV Agusta",
+      "model": "Brutale Dragster 800 RR",
+      "year": 2016
+    }
+  },
+  "a20cdaa5-d119-4f87-b7d4-ee457e5b861c|Street Tier 2": {
+    "tunerfest": "MV Augusta F4 RR",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "MV Agusta",
+      "model": "F4 RR",
+      "year": 2017
+    }
+  },
+  "65526e4e-58d9-422c-8611-2fd3e57916a4|Street Tier 2": {
+    "tunerfest": "Nissan 350Z Roadster",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "350Z Roadster",
+      "year": 2004
+    }
+  },
+  "f985e42c-cec0-47a6-b40a-4a445df30240|Street Tier 2": {
+    "tunerfest": "Nissan 350Z Roadster Ultimate Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "350Z Roadster Ultimate Ed.",
+      "year": 2004
+    }
+  },
+  "c6ec5091-08af-4546-929f-bfbac9aafbef|Street Tier 2": {
+    "tunerfest": "Nissan 370Z (Z34)",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "370Z (Z34)",
+      "year": 2013
+    }
+  },
+  "c4268ca7-4bdf-4ab9-8efe-c4f61c59a598|Street Tier 2": {
+    "tunerfest": "Nissan 370Z Nismo",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "370Z Nismo",
+      "year": 2016
+    }
+  },
+  "f608372c-1b87-4f7a-9fa6-a4c4667f69a6|Street Tier 2": {
+    "tunerfest": "Nissan Gold Leader Z Forsberg Racing",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Forsberg Racing",
+      "model": "Gold Leader Z",
+      "year": 1975
+    }
+  },
+  "afa457ec-4fd3-4c7a-bf3f-42af3671b561|Street Tier 2": {
+    "tunerfest": "Nissan GT-R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "GT-R ",
+      "year": 2015
+    }
+  },
+  "19642513-8308-449c-a380-87c8428175a1|Street Tier 2": {
+    "tunerfest": "Nissan GT-R Haru Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "GT-R Haru Edition",
+      "year": 2015
+    }
+  },
+  "c73d289b-bac8-48fc-90ca-aecac679fa0a|Street Tier 2": {
+    "tunerfest": "Nissan GT-R Nismo",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "GT-R Nismo",
+      "year": 2020
+    }
+  },
+  "421db2fb-51c2-4991-a1a8-2acd3e7cabb1|Street Tier 2": {
+    "tunerfest": "Nissan Nissan 370Z Dominion Edition Forsberg Racing",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Forsberg Racing",
+      "model": "Nissan 370Z Dominion Edition",
+      "year": 2022
+    }
+  },
+  "ce6605fa-c2a7-4122-a27f-caf4b5be0816|Street Tier 2": {
+    "tunerfest": "Nissan Skyline GT-R (R32)",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R32)",
+      "year": 1989
+    }
+  },
+  "375a8951-f5b1-41ed-a443-07bcb918c5f1|Street Tier 2": {
+    "tunerfest": "Nissan Skyline GT-R (R34)",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34)",
+      "year": 2002
+    }
+  },
+  "c744d735-81e7-475a-b344-24cca529e9ee|Street Tier 2": {
+    "tunerfest": "Nissan Skyline GT-R (R34) BlackPanthaa Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34) Blackpanthaa Ed.",
+      "year": 2002
+    }
+  },
+  "e3450e01-f40e-4794-97cd-076722fc8127|Street Tier 2": {
+    "tunerfest": "Nissan Skyline GT-R (R34) High Octane Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34) High Octane Edition",
+      "year": 2002
+    }
+  },
+  "adeea2e1-ac69-4e2b-a01f-594583affece|Street Tier 2": {
+    "tunerfest": "Nissan Skyline GT-R (R34) Lucky Dragon Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "Skyline GT-R (R34) Lucky Dragon Edition",
+      "year": 2002
+    }
+  },
+  "03791f7d-26a9-4151-8dc7-ad0079261030|Street Tier 2": {
+    "tunerfest": "Nissan Z",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Nissan",
+      "model": "Z",
+      "year": 2023
+    }
+  },
+  "ed3a8971-3d89-4466-9231-0e166aa80fba|Street Tier 2": {
+    "tunerfest": "Pontiac GTO Rival Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Pontiac",
+      "model": "GTO Rival Ed.",
+      "year": 1966
+    }
+  },
+  "5a50b5316c26|Street Tier 2": {
+    "tunerfest": "Pontiac GTO THE JUDGE LapMaster SE",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Pontiac",
+      "model": "GTO The Judge LapMaster SE",
+      "year": 1969
+    }
+  },
+  "4c5df6bf-6e53-439a-a774-3fbd963e878d|Street Tier 2": {
+    "tunerfest": "Porsche 718 Spyder",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "718 Spyder",
+      "year": 2021
+    }
+  },
+  "3c56b85b-9e27-4c84-a26b-a18a9e7dc03c|Street Tier 2": {
+    "tunerfest": "Porsche 718 Spyder Fitted Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "718 Spyder Fitted Edition",
+      "year": 2021
+    }
+  },
+  "d0b4d073-2fd8-4007-81ba-f5a4315947bc|Street Tier 2": {
+    "tunerfest": "Porsche 911 Carrera 4S (992)",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 (992) Carrera 4S",
+      "year": 2020
+    }
+  },
+  "90dd265a-e0d3-4ed9-bd10-47f657f73423|Street Tier 2": {
+    "tunerfest": "Porsche 911 Carrera 4S Timeless Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 (992) Carrera 4S Timeless Edition",
+      "year": 2020
+    }
+  },
+  "b44a9d3f-a670-48d5-9409-dc0298668062|Street Tier 2": {
+    "tunerfest": "Porsche 911 GT (993)",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 (993) GT",
+      "year": 1996
+    }
+  },
+  "a7484c19-5c07-4050-abb2-8b74a033d5e3|Street Tier 2": {
+    "tunerfest": "Porsche 911 GT3 RS",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 GT3 RS",
+      "year": 2016
+    }
+  },
+  "128d0c31-e82a-4b11-af11-377a81dafdde|Street Tier 2": {
+    "tunerfest": "Porsche 911 GT3 RS 2023",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 GT3 RS",
+      "year": 2023
+    }
+  },
+  "a414df55-b91a-4ada-ab3c-5ced763b70ac|Street Tier 2": {
+    "tunerfest": "Porsche 911 GT3 RS Splatter Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 GT3 RS Splatter Edition",
+      "year": 2016
+    }
+  },
+  "c08959d2-ea40-43a0-bdc9-b0d4b0094850|Street Tier 2": {
+    "tunerfest": "Porsche 911 GT3 RS Tribute to Carrera RS Package",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 GT3 RS Tribute to Carrera RS",
+      "year": 2023
+    }
+  },
+  "ee735f17-cd2e-4943-b98c-38c1768eca55|Street Tier 2": {
+    "tunerfest": "Porsche 911 Speedster",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 Speedster",
+      "year": 2019
+    }
+  },
+  "6499f09f-bf6a-42f9-a63f-ed2ecfce0bb2|Street Tier 2": {
+    "tunerfest": "Porsche 911 Speedster Winter Agent Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 Speedster Winter Agent Edition",
+      "year": 2019
+    }
+  },
+  "e6983ae1-8074-4758-b769-1ed7040be662|Street Tier 2": {
+    "tunerfest": "Porsche 911 Turbo 3.6",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "911 Turbo",
+      "year": 1993
+    }
+  },
+  "1704f151-39d5-49c8-bb9f-956d059e81c2|Street Tier 2": {
+    "tunerfest": "Porsche 928 S4",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "928 S4",
+      "year": 1991
+    }
+  },
+  "eac63031-9b3e-4eea-b5f6-01011d010adf|Street Tier 2": {
+    "tunerfest": "Porsche 959·",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "959",
+      "year": 1986
+    }
+  },
+  "d156a2ae-885b-4738-979e-51bb27fed1b1|Street Tier 2": {
+    "tunerfest": "Porsche Cayenne Turbo GT",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Cayenne Turbo GT (Coupé)",
+      "year": 2022
+    }
+  },
+  "a82b09cd-47fe-41a0-ab3c-717f651aa877|Street Tier 2": {
+    "tunerfest": "Porsche Cayenne Turbo GT Basalt Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Cayenne Turbo GT Basalt Edition",
+      "year": 2022
+    }
+  },
+  "28466a86-b574-41d5-a7fc-b9ea64066970|Street Tier 2": {
+    "tunerfest": "Porsche Cayman GT4",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Cayman GT4",
+      "year": 2016
+    }
+  },
+  "c5f812fe-f1c7-4f86-bae8-574dcb8b021e|Street Tier 2": {
+    "tunerfest": "Porsche Cayman GT4 Carbon Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Cayman GT4 Carbon Edition",
+      "year": 2016
+    }
+  },
+  "af6a0815-c9fc-460d-bcc7-748af5c59251|Street Tier 2": {
+    "tunerfest": "Porsche Cayman GT4 Wasp Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Cayman GT4 Wasp Edition",
+      "year": 2016
+    }
+  },
+  "bdcab100-3806-482d-9d90-2c733525ca63|Street Tier 2": {
+    "tunerfest": "Porsche Panamera Turbo S Sport Turismo",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Panamera Turbo S Sport Turismo",
+      "year": 2022
+    }
+  },
+  "93162141-7764-41eb-8874-c033be5b989d|Street Tier 2": {
+    "tunerfest": "Porsche Scotto's 911 Turbo RWB Hoonigan",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Hoonigan",
+      "model": "PORSCHE Scotto’s 911 Turbo RWB",
+      "year": 1993
+    }
+  },
+  "192aa931-ebde-4f64-8553-1f4d4fbeea7c|Street Tier 2": {
+    "tunerfest": "Porsche Taycan Turbo S",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Taycan Turbo S",
+      "year": 2021
+    }
+  },
+  "f47042c6-f01c-4732-ae8d-e0bc3b8bbde4|Street Tier 2": {
+    "tunerfest": "Porsche Taycan Turbo S Thunder Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Porsche",
+      "model": "Taycan Turbo S Thunder Ed.",
+      "year": 2021
+    }
+  },
+  "da6c3ba6-fce7-4fbd-a2c9-13b5e5aa0beb|Street Tier 2": {
+    "tunerfest": "Ringbrothers Chrevolet Loadmaster \"ENYO\"",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ringbrothers",
+      "model": "Chevrolet Loadmaster \"Enyo\"",
+      "year": 1942
+    }
+  },
+  "93063453-ac7d-4252-adeb-b7dbcec915ad|Street Tier 2": {
+    "tunerfest": "Saleen S1",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Saleen",
+      "model": "S1",
+      "year": 2020
+    }
+  },
+  "c70f8d5e-838c-4c4a-9671-0e420a611ad0|Street Tier 2": {
+    "tunerfest": "Saleen S1 Icebreaker Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Saleen",
+      "model": "S1 Icebreaker Edition",
+      "year": 2020
+    }
+  },
+  "f939164e-d3a5-4854-b259-5585e2f37f6c|Street Tier 2": {
+    "tunerfest": "Spyker C8 Aileron",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Spyker",
+      "model": "C8 Aileron",
+      "year": 2008
+    }
+  },
+  "c32530ab-51d5-472d-82aa-adbfae534ab8|Street Tier 2": {
+    "tunerfest": "Spyker C8 All-In Edition ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Spyker",
+      "model": "C8 Aileron All In Edition",
+      "year": 2008
+    }
+  },
+  "c15549cf-ee43-48e8-83cc-809cae5b27ef|Street Tier 2": {
+    "tunerfest": "Suzuki GSX-R1000R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Suzuki",
+      "model": "GSX-R 1000R",
+      "year": 2018
+    }
+  },
+  "7e9512c6-2979-474d-adba-1d63f970132f|Street Tier 2": {
+    "tunerfest": "Suzuki Hayabusa",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Suzuki",
+      "model": "Hayabusa",
+      "year": 2023
+    }
+  },
+  "7ad8d483-8468-48c7-8636-e7eabe7f2153|Street Tier 2": {
+    "tunerfest": "Toyota GR Supra",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Toyota",
+      "model": "GR Supra",
+      "year": 2021
+    }
+  },
+  "172be1a5-8f25-4442-867a-b8312774e3eb|Street Tier 2": {
+    "tunerfest": "Toyota GR Supra LBWK Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Toyota",
+      "model": "GR Supra LBWK Edition",
+      "year": 2021
+    }
+  },
+  "37e27a9b-c969-4507-8575-5b864e5d7769|Street Tier 2": {
+    "tunerfest": "Toyota Supra A80",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Toyota",
+      "model": "Supra A80",
+      "year": 2000
+    }
+  },
+  "8d7cded7-d0c0-4276-86f7-2396b2b8b4c9|Street Tier 2": {
+    "tunerfest": "Toyota Supra Ryüjin Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Toyota",
+      "model": "Supra Ryujin Edition",
+      "year": 2000
+    }
+  },
+  "1b1eb9b6-b717-4850-b4cd-612d2f33583e|Street Tier 2": {
+    "tunerfest": "Triumph Rocket 3 R",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Triumph",
+      "model": "Rocket 3 R",
+      "year": 2021
+    }
+  },
+  "392bb6ca-c7bc-4263-8a02-69bd75df3e2d|Street Tier 2": {
+    "tunerfest": "TVR Griffith",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "TVR",
+      "model": "Griffith",
+      "year": 2017
+    }
+  },
+  "9887ccb4-98dc-4840-ba55-30de2c5c8eed|Street Tier 2": {
+    "tunerfest": "TVR Griffith Peppermint Edition ",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "TVR",
+      "model": "Griffith Peppermint Edition",
+      "year": 2017
+    }
+  },
+  "f9104484-b935-4e3a-a0ff-a67198b45a2f|Street Tier 2": {
+    "tunerfest": "TVR Sagaris",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "TVR",
+      "model": "Sagaris",
+      "year": 2004
+    }
+  },
+  "c9506612-f559-45d7-a115-3c8d5801c174|Street Tier 2": {
+    "tunerfest": "Yamaha V-Max 1700",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Yamaha",
+      "model": "VMAX 1700",
+      "year": 2014
+    }
+  }
+}

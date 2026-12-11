@@ -89,6 +89,7 @@ for versuch in 1 2 3 4 5; do
     --vorschlag "$TMP/vorschlag.json" \
     --vehicles cars/vehicles.json \
     --sperrliste cars/vorschlaege/sperrliste.txt \
+    --tunerfest-map cars/tunerfest-map.json \
     --commit-msg-out "$TMP/msg.txt" \
     --fehler-out "$TMP/fehler.txt" \
     --discord-out "$TMP/discord.json" \
@@ -110,7 +111,7 @@ for versuch in 1 2 3 4 5; do
 $(grep -E '❌' "$TMP/tests.log" | head -10)"
   fi
 
-  git add cars/vehicles.json
+  git add cars/vehicles.json cars/tunerfest-map.json
   git commit --quiet -F "$TMP/msg.txt"
   neu_sha=$(git rev-parse HEAD)
 

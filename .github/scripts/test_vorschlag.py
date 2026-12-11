@@ -347,5 +347,60 @@ class Kommandozeile(unittest.TestCase):
         self.assertEqual(code, 1)
 
 
+class TunerfestVerweise(unittest.TestCase):
+    """Verweise in cars/tunerfest-map.json folgen Aenderungen aus der Garage."""
+
+    def karte(self, *refs):
+        return json.dumps({f"id{k}|Hypercar": {"tunerfest": f"TF {k}", "ref": r} for k, r in enumerate(refs)},
+                          ensure_ascii=False, indent=2) + "\n"
+
+    @staticmethod
+    def ref(v):
+        return {f: v[f] for f in vs.VERWEIS_FELDER}
+
+    def test_umbenennung_wird_nachgezogen(self):
+        vorher = fahrzeug()
+        nachher = fahrzeug(model="R8 V10 Performance")
+        neu = vs.verweise_nachziehen(self.karte(self.ref(vorher), self.ref(fahrzeug(brand="Bugatti"))), vorher, nachher)
+        karte = json.loads(neu)
+        self.assertEqual(karte["id0|Hypercar"]["ref"], self.ref(nachher))
+        self.assertEqual(karte["id1|Hypercar"]["ref"]["brand"], "Bugatti")
+
+    def test_mehrere_verweise_auf_dasselbe_fahrzeug(self):
+        vorher = fahrzeug()
+        nachher = fahrzeug(year=2017)
+        karte = json.loads(vs.verweise_nachziehen(self.karte(self.ref(vorher), self.ref(vorher)), vorher, nachher))
+        self.assertTrue(all(e["ref"]["year"] == 2017 for e in karte.values()))
+
+    def test_kategoriewechsel_wird_nachgezogen(self):
+        vorher = fahrzeug()
+        nachher = fahrzeug(category="Racing")
+        karte = json.loads(vs.verweise_nachziehen(self.karte(self.ref(vorher)), vorher, nachher))
+        self.assertEqual(karte["id0|Hypercar"]["ref"]["category"], "Racing")
+
+    def test_nur_top_tier_geaendert_laesst_datei_unberuehrt(self):
+        vorher = fahrzeug()
+        nachher = fahrzeug(top_tier=False)
+        self.assertIsNone(vs.verweise_nachziehen(self.karte(self.ref(vorher)), vorher, nachher))
+
+    def test_ohne_treffer_unberuehrt(self):
+        vorher = fahrzeug()
+        nachher = fahrzeug(model="X")
+        self.assertIsNone(vs.verweise_nachziehen(self.karte(self.ref(fahrzeug(brand="Bugatti"))), vorher, nachher))
+
+    def test_ignore_eintraege_bleiben(self):
+        vorher = fahrzeug()
+        text = json.dumps({"a|Drift": {"tunerfest": "X", "ignore": "Drift – ungeprüft"},
+                           "b|Hypercar": {"tunerfest": "Y", "ref": self.ref(vorher)}}, ensure_ascii=False, indent=2) + "\n"
+        karte = json.loads(vs.verweise_nachziehen(text, vorher, fahrzeug(model="Z")))
+        self.assertEqual(karte["a|Drift"], {"tunerfest": "X", "ignore": "Drift – ungeprüft"})
+
+    def test_echte_liste_bleibt_formatgleich(self):
+        """Neu schreiben aendert an der echten Datei nichts ausser dem Verweis."""
+        pfad = HIER.parent.parent / "cars" / "tunerfest-map.json"
+        text = pfad.read_text(encoding="utf-8")
+        self.assertEqual(json.dumps(json.loads(text), ensure_ascii=False, indent=2) + "\n", text)
+
+
 if __name__ == "__main__":
     unittest.main()
