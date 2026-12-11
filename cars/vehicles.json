@@ -3233,6 +3233,16 @@
     "category": "Rally Raid",
     "bike": false,
     "brand": "Ivory-Tower",
+    "model": "IVT Falcon S-1000",
+    "year": 2023,
+    "country": "france",
+    "era": "modern",
+    "top_tier": false
+  },
+  {
+    "category": "Rally Raid",
+    "bike": false,
+    "brand": "Ivory-Tower",
     "model": "IVT Falcon S-1000 Adventure Edition",
     "year": 2023,
     "country": "france",
