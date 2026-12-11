@@ -17,8 +17,13 @@ const check = (name, ok, detail = '') => {
 // --- Listen einlesen --------------------------------------------------------
 // ROTATION wird ausgewertet statt per Muster gelesen: die dritte Spalte ist optional,
 // ein Regex greift sonst bei Eintraegen ohne Modifikator die Kategorien ab.
-const ROTATION_ARRAY = new Function(`${extractBlock('const ROTATION = [', '];')} return ROTATION;`)();
-const rotationModifier = [...new Set(ROTATION_ARRAY.map((e) => e[2]).filter(Boolean))];
+// Laufende und - falls schon bekannt - naechste Season (Bereich BEGIN/END ROTATION,
+// den .github/scripts/grandrace.py schreibt): Beide muessen abgedeckt sein.
+const { ROTATION: ROTATION_ARRAY, NEXT_ROTATION } =
+  new Function(`${extractBlock('// BEGIN ROTATION', '// END ROTATION')}
+ return { ROTATION, NEXT_ROTATION };`)();
+const alleEvents = [...ROTATION_ARRAY, ...(NEXT_ROTATION ? NEXT_ROTATION.events : [])];
+const rotationModifier = [...new Set(alleEvents.map((e) => e[2]).filter(Boolean))];
 
 const frontendKeys = Object.fromEntries(
   [...extractBlock('const TWITCH_MODIFIER_KEYS = {', '};').matchAll(/"([^"]+)":\s*"([^"]+)"/g)]
@@ -66,15 +71,14 @@ check('Worker-Liste eingelesen', workerKeys.length > 0, 'leer');
 
 // --- currentTwitchModifier(): nur bei aktiver Grandrace-Auswahl -------------
 function modifierFuer({ grandraceAktiv, index }) {
-  const fn = new Function('document', 'ROTATION', 'getCurrentEventIndex', `
+  const fn = new Function('document', 'aktuellerEintrag', `
     ${extractBlock('const TWITCH_MODIFIER_KEYS = {', '};')}
     ${extract('currentTwitchModifier')}
     return currentTwitchModifier();
   `);
   return fn(
     { getElementById: (id) => (id === 'catGR' ? { checked: grandraceAktiv } : null) },
-    ROTATION_ARRAY,
-    () => index
+    () => ROTATION_ARRAY[index]
   );
 }
 

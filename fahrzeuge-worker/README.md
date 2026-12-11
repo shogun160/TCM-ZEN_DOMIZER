@@ -194,6 +194,28 @@ Fahrzeug … von TunerFest (automatisch)“ aus (Schalter `DISCORD_NEU`).
 Namen kommen so, wie TunerFest sie schreibt – Korrekturen wie gewohnt über
 die Garage.
 
+## Grand-Race-Rotation: automatisch von TunerFest (optional)
+
+`.github/workflows/grandrace.yml` gleicht täglich um 08:30 UTC die Rotation mit
+tunerfest.app/grand-race ab und schreibt den Bereich `// BEGIN ROTATION` …
+`// END ROTATION` in `zendomizer.html` (nicht von Hand ändern). Schalter:
+Repo-Variable `GRANDRACE_AUTO` = `an` (sonst nur Bericht im Log).
+
+- Laufende Season und – sobald TunerFest sie kennt – die nächste mit
+  Startzeitpunkt; der ZENdomizer schaltet zur richtigen Minute selbst um
+  (`aktiveRotation`).
+- Eventdauer kommt mit.
+- Kategorien, die der ZENdomizer nicht kennt (z. B. Plane), werden virtuelle
+  Slots („🎲 Freie Wahl“).
+- Neue Modifikatoren werden in `TWITCH_MODIFIER_KEYS` (zendomizer.html) und
+  `MODIFIERS` (twitch-bot/src/draw.js) eingetragen, Icon ⚠️; im Twitch-Chat
+  erscheinen sie nach dem nächsten Deploy des Twitch-Bots.
+- Schreibweisen werden angeglichen („No collision“ → „No Collision“,
+  Backtick → Apostroph); Platzhalter wie „Updatind...“ zählen als kein
+  Modifikator.
+- TunerFest nicht erreichbar, keine laufende Season oder unvollständige Daten:
+  Rotation bleibt, Warnung im Log.
+
 ## Sperrliste
 
 `cars/vorschlaege/sperrliste.txt` im Repo. Jeder Vorschlags-PR nennt eine

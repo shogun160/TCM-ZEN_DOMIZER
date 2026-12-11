@@ -1,0 +1,73 @@
+name: Grand-Race-Rotation
+
+# Taeglich: Rotation mit tunerfest.app/grand-race abgleichen und in
+# zendomizer.html schreiben (laufende und - sobald bekannt - naechste Season).
+# Ablauf und Regeln: .github/scripts/grandrace.py
+#
+# Seasons starten bei TunerFest mittwochs zwischen 03:00 und 08:00 UTC. Der
+# ZENdomizer schaltet selbst zur richtigen Minute um, sobald die naechste Season
+# einmal abgeglichen ist; der taegliche Lauf um 08:30 UTC holt sie spaetestens
+# am Starttag.
+#
+# Schalter GRANDRACE_AUTO (Repo-Variable): "an" schreibt und committet, sonst
+# steht nur im Log, was sich aendern wuerde.
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grandrace-rotation
+  cancel-in-progress: false
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Abgleichen, pruefen, committen
+        env:
+          GRANDRACE_AUTO: ${{ vars.GRANDRACE_AUTO }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          schreiben=()
+          case "$(printf '%s' "${GRANDRACE_AUTO:-}" | tr '[:upper:]' '[:lower:]')" in
+            an|on|true|1|ja|yes) schreiben=(--schreiben); echo "Automatisch schreiben: an" ;;
+            *) echo "Automatisch schreiben: aus (GRANDRACE_AUTO=${GRANDRACE_AUTO:-nicht gesetzt}) - nur Bericht" ;;
+          esac
+
+          # Rueckgabe 1 = nichts zu committen
+          abgleich() {
+            rm -f /tmp/msg.txt
+            python3 .github/scripts/grandrace.py --commit-msg-out /tmp/msg.txt ${schreiben[@]+"${schreiben[@]}"}
+            [ -s /tmp/msg.txt ] || return 1
+            # Geschriebene Rotation und Modifikator-Listen muessen alle Tests bestehen.
+            node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
+            git add zendomizer.html twitch-bot/src/draw.js
+            if git diff --cached --quiet; then return 1; fi
+            git commit --quiet -F /tmp/msg.txt
+          }
+
+          abgleich || { echo "Nichts zu committen."; exit 0; }
+          for versuch in 1 2 3; do
+            if git push --quiet origin HEAD:main; then echo "Gepusht."; exit 0; fi
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            abgleich || { echo "Nach Neuaufsetzen nichts zu committen."; exit 0; }
+          done
+          echo "::error::Push auf main dreimal gescheitert."
+          exit 1

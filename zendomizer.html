@@ -1244,7 +1244,11 @@ select.filter-control {
     /*
      * BEGIN: Borrowed from https://github.com/calamity-inc/motorfe.st/
      */
-    const ROTATION_START = 1791388200; // synced from tunerfest.app/grand-race, 2026-11-18
+    // BEGIN ROTATION - automatisch aus tunerfest.app/grand-race (.github/scripts/grandrace.py),
+    // nicht von Hand aendern. Stand: 2026-12-11
+    const ROTATION_SEASON = "Season 11";
+    const ROTATION_START = 1791388200;
+    const EVENT_DURATION = 600;
     const ROTATION = [
         [ 'Diamond Head', "Hyper > ST2 > Racing", "Special Selection" ],
         [ 'Mauna Pele', "Motocross > Hyper > AGP" ],
@@ -1299,14 +1303,30 @@ select.filter-control {
         [ 'Kaena Point', "ST2 > RR > Motocross" ],
         [ 'Alaka\'i Swamp', "Rally > AGP > RR", "New" ],
         [ 'Paia', "ST2 > Drift > Hyper", "Special Selection" ],
-        [ 'Waikiki', "AGP > Racing > Rally" ]
+        [ 'Waikiki', "AGP > Racing > Rally" ],
     ];
-    const EVENT_DURATION = 10 * 60;
-    const ROTATION_DURATION = ROTATION.length * EVENT_DURATION;
+    const NEXT_ROTATION = null; // naechste Season, sobald TunerFest sie kennt
+    // END ROTATION
+
+    // Laufende oder - ab NEXT_ROTATION.ab - naechste Season. Wird bei jedem Aufruf
+    // neu bestimmt: Eine offene Seite schaltet zur richtigen Minute um.
+    function aktiveRotation() {
+      if (NEXT_ROTATION && Date.now() / 1000 >= NEXT_ROTATION.ab) {
+        return { start: NEXT_ROTATION.start, dauer: NEXT_ROTATION.eventDuration, events: NEXT_ROTATION.events };
+      }
+      return { start: ROTATION_START, dauer: EVENT_DURATION, events: ROTATION };
+    }
 
     function getCurrentEventIndex()
     {
-        return ((((new Date() / 1000) - ROTATION_START) % ROTATION_DURATION) / EVENT_DURATION) | 0;
+        const r = aktiveRotation();
+        const laenge = r.events.length * r.dauer;
+        // positiver Rest: auch vor dem ersten Event einer Season (Season-Start vor rotationStart)
+        return ((((Date.now() / 1000 - r.start) % laenge) + laenge) % laenge / r.dauer) | 0;
+    }
+
+    function aktuellerEintrag() {
+      return aktiveRotation().events[getCurrentEventIndex()];
     }
     /*
      * END: Borrowed from https://github.com/calamity-inc/motorfe.st/
@@ -1424,8 +1444,7 @@ select.filter-control {
     // entfallen - samt previousMainStage und grandraceActive, die nur noch dafuer gelesen wurden.
     function updateGrandraceState(triggeredByClick = false) {
       const grandraceCheckbox = document.getElementById('catGR');
-      const index = getCurrentEventIndex();
-      const entry = ROTATION[index];
+      const entry = aktuellerEintrag();
 
       if (!grandraceCheckbox.checked) return;
 
@@ -1955,7 +1974,7 @@ select.filter-control {
       const grandraceCheckbox = document.getElementById('catGR');
       if (!grandraceCheckbox || !grandraceCheckbox.checked) return null;
 
-      const entry = ROTATION[getCurrentEventIndex()];
+      const entry = aktuellerEintrag();
       return TWITCH_MODIFIER_KEYS[entry && entry[2]] || null;
     }
 
@@ -2571,7 +2590,7 @@ select.filter-control {
       const tickerContent = document.getElementById('grandraceContent');
       if (!tickerContent) return;
       
-      const entry = ROTATION[getCurrentEventIndex()];
+      const entry = aktuellerEintrag();
       const currentEvent = entry[0];
       const currentModifier = entry[2] || null;
       
