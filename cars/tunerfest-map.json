@@ -287,6 +287,10 @@
     "tunerfest": "Mazda RX-8 Lightning Ed.",
     "ignore": "Drift – ungeprüft"
   },
+  "8c62ca19-caca-4dc7-9519-b46b7118169a|Drift": {
+    "tunerfest": "Mazda RX7",
+    "ignore": "Lenkung blockiert bei sensitiven Lenkungseinstellungen – von ZEN_shogun160_"
+  },
   "2bf336d5-9ebc-47ef-9b09-29e08f00f75b|Drift": {
     "tunerfest": "McLaren 12C",
     "ignore": "Drift – ungeprüft"
