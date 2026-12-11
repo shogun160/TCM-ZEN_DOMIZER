@@ -7718,5 +7718,15 @@
     "country": "usa",
     "era": "modern",
     "top_tier": true
+  },
+  {
+    "category": "Rally Raid",
+    "bike": false,
+    "brand": "Jeep®",
+    "model": "Wrangler 392 Winch Edition",
+    "year": 2021,
+    "country": "usa",
+    "era": "modern",
+    "top_tier": true
   }
 ]
