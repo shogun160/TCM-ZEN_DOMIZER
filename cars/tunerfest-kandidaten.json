@@ -1,18 +1,18 @@
 {
-  "stand": "2026-12-11T15:55Z",
+  "stand": "2026-12-11T16:09Z",
   "kandidaten": [
     {
-      "schluessel": "8c62ca19-caca-4dc7-9519-b46b7118169a|Drift",
-      "tunerfest": "Mazda RX7",
+      "schluessel": "018265a7-2dfb-44a4-80d4-fc0a5a69b984|Drift",
+      "tunerfest": "Mitsubishi Lancer Evolution X",
       "stufe": "not_meta",
-      "tunes": 4,
+      "tunes": 7,
       "drift": true,
       "nachher": {
         "category": "Drift",
         "bike": false,
-        "brand": "Mazda",
-        "model": "RX7",
-        "year": 2002,
+        "brand": "Mitsubishi",
+        "model": "Lancer Evolution X",
+        "year": 2014,
         "country": "japan",
         "era": "modern",
         "top_tier": false
