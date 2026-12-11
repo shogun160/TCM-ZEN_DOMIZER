@@ -146,6 +146,66 @@ class Unbrauchbar(unittest.TestCase):
             tf.lade_tunes(f.name)
 
 
+class Meldung(unittest.TestCase):
+    def kandidat(self, schluessel="a|Hypercar", stufe="meta", **n):
+        nachher = {"category": "Hypercar", "bike": False, "brand": "Ford", "model": "GT", "year": 2020,
+                   "country": "usa", "era": "modern", "top_tier": False}
+        nachher.update(n)
+        return {"schluessel": schluessel, "tunerfest": "Ford GT", "stufe": stufe,
+                "tunes": 1, "drift": nachher["category"] == "Drift", "nachher": nachher}
+
+    def test_keine_neuen_keine_meldung(self):
+        self.assertIsNone(tf.kandidaten_meldung([], "https://g"))
+
+    def test_inhalt(self):
+        m = tf.kandidaten_meldung([self.kandidat(), self.kandidat("b|Drift", category="Drift", model="RX*7", year=None)],
+                                  "https://garage.example/")
+        e = m["embeds"][0]
+        self.assertEqual(m["allowed_mentions"], {"parse": []})
+        self.assertIn("(2)", e["title"])
+        self.assertEqual(e["url"], "https://garage.example/")
+        self.assertIn("**Ford GT** · Hypercar · 2020 · Meta", e["description"])
+        self.assertIn("RX\\*7", e["description"])
+        self.assertIn("Jahr fehlt", e["description"])
+        self.assertIn("Drift – erst Lenkung testen", e["description"])
+
+    def test_viele_werden_gekuerzt(self):
+        m = tf.kandidaten_meldung([self.kandidat(f"{i}|Hypercar") for i in range(25)], "")
+        self.assertIn("… und 5 weitere", m["embeds"][0]["description"])
+        self.assertNotIn("url", m["embeds"][0])
+
+
+class Kommandozeile(Basis):
+    """Meldung nur fuer seit dem letzten Lauf neu hinzugekommene Kandidaten."""
+
+    def lauf(self, tunes, alte_kandidaten):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "cars").mkdir()
+            (repo / "translations").mkdir()
+            (repo / "cars" / "vehicles.json").write_text("[]", encoding="utf-8")
+            (repo / "cars" / "tunerfest-map.json").write_text("{}", encoding="utf-8")
+            (repo / "translations" / "i18n.json").write_text('{"de": {"country_usa": "USA"}}', encoding="utf-8")
+            (repo / "cars" / "tunerfest-kandidaten.json").write_text(
+                json.dumps({"stand": "x", "kandidaten": [{"schluessel": s} for s in alte_kandidaten]}), encoding="utf-8")
+            quelle = repo / "tunes.json"
+            quelle.write_text(json.dumps({"result": tunes}), encoding="utf-8")
+            ausgabe = repo / "meldung.json"
+            code = tf.main(["--quelle", str(quelle), "--repo", str(repo), "--meldung-out", str(ausgabe), "--garage-url", "https://g/"])
+            return code, json.loads(ausgabe.read_text(encoding="utf-8")) if ausgabe.exists() else None
+
+    def test_nur_neue_werden_gemeldet(self):
+        code, meldung = self.lauf([tune("a", "GT"), tune("b", "Bronco")], alte_kandidaten=["a|Street Tier 1"])
+        self.assertEqual(code, 0)
+        self.assertIn("(1)", meldung["embeds"][0]["title"])
+        self.assertIn("Bronco", meldung["embeds"][0]["description"])
+
+    def test_nichts_neues_keine_datei(self):
+        code, meldung = self.lauf([tune("a", "GT")], alte_kandidaten=["a|Street Tier 1"])
+        self.assertEqual(code, 0)
+        self.assertIsNone(meldung)
+
+
 class EchteDaten(unittest.TestCase):
     def test_karte_wird_formatgleich_geschrieben(self):
         pfad = pathlib.Path(__file__).resolve().parent.parent.parent / "cars" / "tunerfest-map.json"

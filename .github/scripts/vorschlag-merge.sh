@@ -5,7 +5,8 @@
 # Erwartete Umgebung (vom Workflow gesetzt, nie direkt aus ${{ }} in Befehle
 # eingesetzt, damit kein PR-Inhalt als Shell-Code laufen kann):
 #   GH_TOKEN, GITHUB_REPOSITORY, PR, HEAD_REF, HEAD_SHA, VORSCHLAG_SECRET, RUNNER_TEMP
-#   DISCORD_WEBHOOK_URL (optional: Meldung in einen Discord-Kanal nach dem Merge)
+#   DISCORD_NEU / DISCORD_GEAENDERT, DISCORD_WEBHOOK_NEU / DISCORD_WEBHOOK_GEAENDERT
+#   (optional: Schalter und Kanal der Discord-Meldung, siehe discord-melden.sh)
 #
 # Ablauf:
 #   1. PR noch offen? Sonst nichts tun (z. B. zweites "labeled"-Ereignis).
@@ -38,16 +39,14 @@ ablehnen() {
   exit 0
 }
 
-# Meldung nach erfolgreichem Merge. Ohne Webhook-Secret passiert nichts; ein
-# Fehler bei Discord wird nur als Warnung protokolliert - das Fahrzeug ist zu
-# diesem Zeitpunkt bereits uebernommen.
+# Meldung nach erfolgreichem Merge - Art NEU oder GEAENDERT, jede mit eigenem
+# Schalter und Kanal. Ein Fehler bei Discord ist nur eine Warnung: Das
+# Fahrzeug ist zu diesem Zeitpunkt bereits uebernommen.
 melde_discord() {
-  [ -n "${DISCORD_WEBHOOK_URL:-}" ] || return 0
-  [ -s "$TMP/discord.json" ] || { echo "::warning::Keine Discord-Meldung erzeugt."; return 0; }
-  if ! curl -sS -f --max-time 15 -X POST -H "Content-Type: application/json" \
-       --data-binary "@$TMP/discord.json" "$DISCORD_WEBHOOK_URL" > /dev/null; then
-    echo "::warning::Discord-Meldung fehlgeschlagen - Fahrzeug ist trotzdem uebernommen."
-  fi
+  local art
+  art=$(python3 -c 'import json,sys; print("NEU" if json.load(open(sys.argv[1]))["aktion"] == "neu" else "GEAENDERT")' \
+    "$TMP/vorschlag.json" 2>/dev/null) || { echo "::warning::Art der Discord-Meldung nicht bestimmbar."; return 0; }
+  bash .github/scripts/discord-melden.sh "$art" "$TMP/discord.json"
 }
 
 # --- 1. noch offen? -----------------------------------------------------------

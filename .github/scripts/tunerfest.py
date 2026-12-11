@@ -188,6 +188,45 @@ def abgleich(tunes, bestand, karte, laender):
     return karte, kandidaten
 
 
+# --- Discord-Meldung zu neuen Kandidaten ----------------------------------------
+
+MAX_ZEILEN = 20
+STUFEN = {"meta": "Meta", "contenders": "Contender", "viable": "Viable"}
+
+
+def md(text):
+    # wie vorschlag.md: Markdown-Zeichen entschaerfen
+    return re.sub(r"([\\*_~`|>\[\]()#-])", r"\\\1", str(text))
+
+
+def kandidaten_meldung(neue, garage_url):
+    """Webhook-Nachricht fuer Kandidaten, die seit dem letzten Lauf neu sind.
+    None, wenn es keine gibt - Wegfallen (erledigt) wird nicht gemeldet."""
+    if not neue:
+        return None
+    zeilen = []
+    for k in neue[:MAX_ZEILEN]:
+        n = k["nachher"]
+        teile = [f"**{md(n['brand'])} {md(n['model'])}**", md(n["category"]),
+                 str(n["year"]) if n["year"] else "Jahr fehlt"]
+        if STUFEN.get(k["stufe"]):
+            teile.append(STUFEN[k["stufe"]])
+        if k["drift"]:
+            teile.append("Drift – erst Lenkung testen")
+        zeilen.append("• " + " · ".join(teile))
+    if len(neue) > MAX_ZEILEN:
+        zeilen.append(f"… und {len(neue) - MAX_ZEILEN} weitere")
+    embed = {
+        "title": f"🔎 Neu bei TunerFest – bitte prüfen ({len(neue)})",
+        "description": "\n".join(zeilen)[:4096],
+        "color": 0xFFD700,
+        "fields": [{"name": "Zu tun", "value": "In der Garage prüfen, Baujahr und Ära kontrollieren, eintragen.", "inline": False}],
+    }
+    if garage_url:
+        embed["url"] = garage_url
+    return {"username": "ZENdomizer Fahrzeugliste", "allowed_mentions": {"parse": []}, "embeds": [embed]}
+
+
 def als_text(objekt):
     return json.dumps(objekt, ensure_ascii=False, indent=2) + "\n"
 
@@ -196,6 +235,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--quelle", help="gespeicherte Sanity-Antwort statt Abfrage (Tests)")
     ap.add_argument("--repo", default=str(HIER_REPO))
+    ap.add_argument("--meldung-out", help="Discord-Nachricht (JSON) fuer neu hinzugekommene Kandidaten")
+    ap.add_argument("--garage-url", default="")
     args = ap.parse_args(argv)
     repo = pathlib.Path(args.repo)
 
@@ -219,6 +260,15 @@ def main(argv=None):
     if alt.get("kandidaten") == kandidaten:
         stand = alt.get("stand", stand)
     pfad.write_text(als_text({"stand": stand, "kandidaten": kandidaten}), encoding="utf-8")
+
+    if args.meldung_out:
+        bekannt = {k.get("schluessel") for k in alt.get("kandidaten", [])}
+        meldung = kandidaten_meldung([k for k in kandidaten if k["schluessel"] not in bekannt], args.garage_url)
+        ausgabe = pathlib.Path(args.meldung_out)
+        if meldung:
+            ausgabe.write_text(json.dumps(meldung, ensure_ascii=False), encoding="utf-8")
+        elif ausgabe.exists():
+            ausgabe.unlink()
 
     neu_verknuepft = len(neue_karte) - len(karte)
     print(f"Kandidaten: {len(kandidaten)} (davon Drift: {sum(k['drift'] for k in kandidaten)}), "

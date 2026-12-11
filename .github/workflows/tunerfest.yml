@@ -54,6 +54,11 @@ jobs:
 
       - name: Abgleichen, pruefen, committen
         if: steps.termin.outputs.laufen == 'ja'
+        env:
+          # Discord-Meldung zu neuen Kandidaten, optional - siehe discord-melden.sh
+          DISCORD_KANDIDATEN: ${{ vars.DISCORD_KANDIDATEN }}
+          DISCORD_WEBHOOK_KANDIDATEN: ${{ secrets.DISCORD_WEBHOOK_KANDIDATEN }}
+          GARAGE_URL: ${{ vars.GARAGE_URL || 'https://zendomizer-fahrzeuge.shogun160.workers.dev/' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -62,7 +67,7 @@ jobs:
           # Abgleich auf dem aktuellen Stand; committet lokal, falls sich etwas
           # aendert. Rueckgabe 1 = nichts zu tun.
           abgleich() {
-            python3 .github/scripts/tunerfest.py
+            python3 .github/scripts/tunerfest.py --meldung-out /tmp/meldung.json --garage-url "$GARAGE_URL"
             # Automatisch verknuepfte Eintraege muessen die Datentests bestehen.
             node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
             git add cars/tunerfest-map.json cars/tunerfest-kandidaten.json
@@ -75,7 +80,12 @@ jobs:
           # Ein gleichzeitig gemergter Fahrzeugvorschlag aendert main - dann
           # auf frischem Stand neu abgleichen.
           for versuch in 1 2 3; do
-            if git push --quiet origin HEAD:main; then echo "Gepusht."; exit 0; fi
+            if git push --quiet origin HEAD:main; then
+              echo "Gepusht."
+              # erst nach dem Push melden: Die Garage zeigt die Kandidaten erst dann
+              [ -s /tmp/meldung.json ] && bash .github/scripts/discord-melden.sh KANDIDATEN /tmp/meldung.json
+              exit 0
+            fi
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
             abgleich || { echo "Nach Neuaufsetzen keine Aenderung."; exit 0; }
