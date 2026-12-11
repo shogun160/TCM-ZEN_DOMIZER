@@ -2,7 +2,7 @@ import { env, fetchMock } from "cloudflare:test";
 import { describe, it, expect, beforeAll, beforeEach, afterEach } from "vitest";
 import fixture from "../../.github/scripts/fixtures/signatur.json";
 import {
-  kanonisch, signaturFuer, pruefeEingabe, vorschlagsHash, bereinigeName, bereinigeHinweis, baueVorschlag, Abgelehnt,
+  kanonisch, signaturFuer, pruefeEingabe, vorschlagsHash, kandidatHash, bereinigeName, bereinigeHinweis, baueVorschlag, Abgelehnt,
 } from "../src/vorschlag.js";
 import { baueNachher } from "../src/liste-logik.js";
 import { prText, prTitel } from "../src/github.js";
@@ -66,6 +66,16 @@ describe("pruefeEingabe", () => {
     expect(() => pruefeEingabe({ aktion: "aendern", vorher: CITROEN, nachher: { ...CITROEN, year: 2018 } }, [CITROEN, CITROEN], 2026)).toThrow(/mehrfach/);
     abgelehnt({ aktion: "aendern", vorher: CITROEN, nachher: CITROEN }, /nichts geändert/);
     abgelehnt({ aktion: "aendern", vorher: CITROEN, nachher: { ...AUDI } }, /schon/);
+  });
+  it("TunerFest-Herkunft: nur bei neu, genau schluessel + name, Kategorie aus der Garage", () => {
+    const tf = { schluessel: "7fad28db-7aed|Hypercar", name: "Audi R8 V10 Plus" };
+    pruefe({ aktion: "neu", nachher: neuesAuto(), tunerfest: tf });
+    abgelehnt({ aktion: "aendern", vorher: CITROEN, nachher: { ...CITROEN, year: 2018 }, tunerfest: tf }, /Ungültige/);
+    abgelehnt({ aktion: "neu", nachher: neuesAuto(), tunerfest: { ...tf, schluessel: "x|Boot" } }, /Ungültige/);
+    abgelehnt({ aktion: "neu", nachher: neuesAuto(), tunerfest: { ...tf, schluessel: "x y|Hypercar" } }, /Ungültige/);
+    abgelehnt({ aktion: "neu", nachher: neuesAuto(), tunerfest: { schluessel: tf.schluessel } }, /Ungültige/);
+    abgelehnt({ aktion: "neu", nachher: neuesAuto(), tunerfest: { ...tf, extra: 1 } }, /Ungültige/);
+    abgelehnt({ aktion: "neu", nachher: neuesAuto(), tunerfest: { ...tf, name: "" } }, /TunerFest-Name/);
   });
 });
 
@@ -228,6 +238,49 @@ describe("POST /api/vorschlag", () => {
     mockSperrliste(); mockMain();
     mockOffen(Array.from({ length: 50 }, (_, i) => ({ head: { ref: `vorschlag/${String(i).padStart(24, "0")}` }, labels: [{ name: "vorschlag" }], html_url: "x" })));
     expect((await rufe({ aktion: "neu", nachher: neuesAuto() })).status).toBe(422);
+  });
+});
+
+describe("Vorschlag aus TunerFest-Kandidat", () => {
+  const TF = { schluessel: "abc-1|Hypercar", name: "Audi R8 V10 Plus" };
+  const mockKarte = (status, daten) =>
+    gh().intercept({ path: `${REPO}/contents/cars/tunerfest-map.json?ref=mainsha` }).reply(status, JSON.stringify(daten));
+
+  it("Hash haengt am Kandidaten, nicht am Namen", async () => {
+    expect(await vorschlagsHash("neu", neuesAuto(), TF)).toBe(await kandidatHash(TF.schluessel));
+    expect(await vorschlagsHash("neu", neuesAuto({ model: "anders" }), TF)).toBe(await kandidatHash(TF.schluessel));
+    expect(await kandidatHash(TF.schluessel)).not.toBe(await vorschlagsHash("neu", neuesAuto()));
+  });
+
+  it("Erfolg: Herkunft in Datei und PR-Text, Branch aus dem Kandidaten", async () => {
+    mockSperrliste(); mockMain(); mockKarte(200, {}); mockOffen();
+    const gesendet = {};
+    const merke = (name, status, antwort) => (opts) => { gesendet[name] = JSON.parse(opts.body); return { statusCode: status, data: antwort }; };
+    gh().intercept({ path: `${REPO}/git/refs`, method: "POST" }).reply(merke("ref", 201, {}));
+    gh().intercept({ path: (p) => p.startsWith(`${REPO}/contents/cars/vorschlaege/`), method: "PUT" }).reply(merke("datei", 201, {}));
+    gh().intercept({ path: `${REPO}/pulls`, method: "POST" }).reply(merke("pr", 201, { number: 8, html_url: "https://github.com/x/pull/8" }));
+    gh().intercept({ path: `${REPO}/issues/8/labels`, method: "POST" }).reply(merke("label", 200, []));
+
+    const res = await rufe({ aktion: "neu", nachher: neuesAuto(), tunerfest: TF });
+    expect(res.status).toBe(201);
+    expect(gesendet.ref.ref).toBe(`refs/heads/vorschlag/${await kandidatHash(TF.schluessel)}`);
+    const datei = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(gesendet.datei.content), (c) => c.charCodeAt(0))));
+    expect(datei.tunerfest).toEqual(TF);
+    expect(datei.signatur).toBe(await signaturFuer(datei, "vorschlag-secret"));
+    expect(gesendet.pr.body).toContain("TunerFest: Audi R8 V10 Plus (abc-1|Hypercar)");
+  });
+
+  it("Kandidat inzwischen zugeordnet: 422, kein PR", async () => {
+    mockSperrliste(); mockMain(); mockKarte(200, { [TF.schluessel]: { tunerfest: "x", ignore: "Grund" } });
+    const res = await rufe({ aktion: "neu", nachher: neuesAuto(), tunerfest: TF });
+    expect(res.status).toBe(422);
+    expect((await res.json()).fehler).toMatch(/inzwischen zugeordnet/);
+  });
+
+  it("ungueltige Herkunft: 422, ohne die Zuordnungsliste zu laden", async () => {
+    mockSperrliste(); mockMain();
+    const res = await rufe({ aktion: "neu", nachher: neuesAuto(), tunerfest: { schluessel: "kaputt" } });
+    expect(res.status).toBe(422);
   });
 });
 

@@ -14,7 +14,9 @@ import { base64url } from "./session.js";
 
 export const FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"];
 export const AEREN = ["classic", "modern"];
-export const MAX_LAENGE = { brand: 40, model: 80, von: 32, hinweis: 300 };
+export const MAX_LAENGE = { brand: 40, model: 80, von: 32, hinweis: 300, tunerfest: 120 };
+// Schluessel der TunerFest-Zuordnungsliste: "<vehicleId>|<Kategorie>"
+export const TUNERFEST_SCHLUESSEL = /^[A-Za-z0-9-]{1,64}\|[^|]{1,40}$/;
 
 const enc = new TextEncoder();
 
@@ -71,9 +73,19 @@ export function schluessel(f) {
  *   aendern: ueber das bisherige Fahrzeug ("vorher")
  *   neu:     ueber Kategorie + Marke + Modell + Jahr des neuen Fahrzeugs
  */
-export async function vorschlagsHash(aktion, fahrzeug) {
-  const basis = aktion === "aendern" ? `aendern|${JSON.stringify(sortiert(fahrzeug))}` : `neu|${schluessel(fahrzeug)}`;
+export async function vorschlagsHash(aktion, fahrzeug, tunerfest) {
+  const basis = aktion === "aendern" ? `aendern|${JSON.stringify(sortiert(fahrzeug))}`
+    : tunerfest ? `tunerfest|${tunerfest.schluessel}` : `neu|${schluessel(fahrzeug)}`;
   return (await sha256hex(basis)).slice(0, 24);
+}
+
+/**
+ * Vorschlag aus einem TunerFest-Kandidaten: Der Hash haengt am Kandidaten,
+ * nicht am (vielleicht korrigierten) Namen. So gibt es pro Kandidat nur einen
+ * offenen Vorschlag, und die Garage findet ihn wieder.
+ */
+export async function kandidatHash(schluessel) {
+  return vorschlagsHash("neu", null, { schluessel });
 }
 
 export async function aenderungsHash(fahrzeug) {
@@ -138,6 +150,7 @@ export function pruefeEingabe(eingabe, bestand, jahrJetzt) {
   if (eingabe.hinweis !== undefined && eingabe.hinweis !== "") {
     pruefeText("hinweis", eingabe.hinweis, MAX_LAENGE.hinweis, "Hinweis");
   }
+  if (eingabe.tunerfest !== undefined) pruefeTunerfest(eingabe.tunerfest, aktion, kategorien);
 
   // Bestandspruefungen
   const gleichWie = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -153,6 +166,22 @@ export function pruefeEingabe(eingabe, bestand, jahrJetzt) {
     throw new Abgelehnt(`${nachher.brand} ${nachher.model} (${nachher.year}) gibt es in der Kategorie ${nachher.category} schon. ` +
       "Sondereditionen bitte mit eigenem Modellnamen eintragen.");
   }
+}
+
+/**
+ * Herkunft aus einem TunerFest-Kandidaten: { schluessel, name }. Nur bei neuen
+ * Fahrzeugen. Die Action traegt den Schluessel beim Uebernehmen in
+ * cars/tunerfest-map.json ein - dieselben Regeln wie dort.
+ */
+function pruefeTunerfest(tf, aktion, kategorien) {
+  if (aktion !== "neu") throw new Abgelehnt("Ungültige Anfrage.");
+  if (!tf || typeof tf !== "object" || Array.isArray(tf) || JSON.stringify(Object.keys(tf)) !== JSON.stringify(["schluessel", "name"])) {
+    throw new Abgelehnt("Ungültige Anfrage.");
+  }
+  if (typeof tf.schluessel !== "string" || !TUNERFEST_SCHLUESSEL.test(tf.schluessel) || !kategorien.has(tf.schluessel.split("|")[1])) {
+    throw new Abgelehnt("Ungültige Anfrage.");
+  }
+  pruefeText("tunerfest", tf.name, MAX_LAENGE.tunerfest, "TunerFest-Name");
 }
 
 /** Hinweis bereinigen: Zeilenumbrueche und Mehrfach-Leerzeichen zu einem Leerzeichen. */
@@ -171,10 +200,11 @@ export function bereinigeName(name) {
 }
 
 /** Baut die signierte Vorschlagsdatei. */
-export async function baueVorschlag({ aktion, vorher, nachher, hinweis }, sitzung, secret, jetzt = new Date()) {
+export async function baueVorschlag({ aktion, vorher, nachher, hinweis, tunerfest }, sitzung, secret, jetzt = new Date()) {
   const v = { aktion };
   if (aktion === "aendern") v.vorher = vorher;
   v.nachher = nachher;
+  if (tunerfest) v.tunerfest = { schluessel: tunerfest.schluessel, name: tunerfest.name };
   v.von = bereinigeName(sitzung.name);
   v.hinweis = hinweis || "";
   v.erstellt = jetzt.toISOString().replace(/\.\d{3}Z$/, "Z");

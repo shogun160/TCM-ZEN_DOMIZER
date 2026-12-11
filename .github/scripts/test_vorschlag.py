@@ -96,6 +96,25 @@ class Torregeln(unittest.TestCase):
         with self.assertRaisesRegex(vs.Abgelehnt, "unbekannte Felder"):
             pruefen_und_anwenden(vorschlag(admin=True))
 
+    def test_tunerfest_herkunft_erlaubt(self):
+        tf = {"schluessel": "7fad28db-7aed|Hypercar", "name": "Audi R8 V10 Plus"}
+        pruefen_und_anwenden(vorschlag(tunerfest=tf))
+
+    def test_tunerfest_regeln(self):
+        faelle = [
+            ({"schluessel": "x|Hypercar", "name": "A"}, "aendern", "nur bei neuen"),
+            ({"schluessel": "x|Boot", "name": "A"}, "neu", "ungültiges Format"),
+            ({"schluessel": "x y|Hypercar", "name": "A"}, "neu", "ungültiges Format"),
+            ({"schluessel": "x|Hypercar"}, "neu", "genau schluessel und name"),
+            ({"schluessel": "x|Hypercar", "name": "A", "ref": {}}, "neu", "genau schluessel und name"),
+            ({"schluessel": "x|Hypercar", "name": ""}, "neu", "leer"),
+        ]
+        for tf, aktion, muster in faelle:
+            with self.subTest(tf=tf, aktion=aktion):
+                extra = {"vorher": CITROEN_VORHER, "nachher": dict(CITROEN_VORHER, year=2018)} if aktion == "aendern" else {}
+                with self.assertRaisesRegex(vs.Abgelehnt, muster):
+                    pruefen_und_anwenden(vorschlag(aktion=aktion, tunerfest=tf, **extra))
+
     def test_gesperrt(self):
         with self.assertRaisesRegex(vs.Abgelehnt, "gesperrt"):
             pruefen_und_anwenden(vorschlag(), gesperrt={"a1b2c3d4e5f60718"})
@@ -314,20 +333,39 @@ class EchteDatei(unittest.TestCase):
 
 
 class Kommandozeile(unittest.TestCase):
-    def lauf(self, v):
+    def lauf(self, v, karte=None):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
             (tmp / "vehicles.json").write_text(FIXTURE, encoding="utf-8")
             (tmp / "sperre.txt").write_text("# leer\n", encoding="utf-8")
             (tmp / "v.json").write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+            extra = []
+            if karte is not None:
+                (tmp / "map.json").write_text(karte, encoding="utf-8")
+                extra = ["--tunerfest-map", str(tmp / "map.json")]
             res = subprocess.run(
                 [sys.executable, str(HIER / "vorschlag.py"),
                  "--vorschlag", str(tmp / "v.json"), "--vehicles", str(tmp / "vehicles.json"),
                  "--sperrliste", str(tmp / "sperre.txt"),
-                 "--commit-msg-out", str(tmp / "msg.txt"), "--fehler-out", str(tmp / "fehler.txt")],
+                 "--commit-msg-out", str(tmp / "msg.txt"), "--fehler-out", str(tmp / "fehler.txt"), *extra],
                 env=dict(os.environ, VORSCHLAG_SECRET=SECRET), capture_output=True, text=True)
             dateien = {p.name: p.read_text(encoding="utf-8") for p in tmp.iterdir()}
             return res.returncode, dateien
+
+    def test_kandidat_landet_in_zuordnungsliste(self):
+        tf = {"schluessel": "abc|Hypercar", "name": "Audi R8 V10 Plus"}
+        code, d = self.lauf(vorschlag(tunerfest=tf), karte="{}\n")
+        self.assertEqual(code, 0, d.get("fehler.txt"))
+        self.assertEqual(json.loads(d["map.json"])["abc|Hypercar"]["ref"]["model"], "R8 V10 Plus")
+
+    def test_kandidat_schon_zugeordnet_laesst_alles_unveraendert(self):
+        tf = {"schluessel": "abc|Hypercar", "name": "X"}
+        karte = json.dumps({"abc|Hypercar": {"tunerfest": "X", "ignore": "Grund"}}, ensure_ascii=False, indent=2) + "\n"
+        code, d = self.lauf(vorschlag(tunerfest=tf), karte=karte)
+        self.assertEqual(code, 1)
+        self.assertEqual(d["vehicles.json"], FIXTURE)
+        self.assertEqual(d["map.json"], karte)
+        self.assertIn("inzwischen zugeordnet", d["fehler.txt"])
 
     def test_erfolg(self):
         code, d = self.lauf(vorschlag())
@@ -394,6 +432,22 @@ class TunerfestVerweise(unittest.TestCase):
                            "b|Hypercar": {"tunerfest": "Y", "ref": self.ref(vorher)}}, ensure_ascii=False, indent=2) + "\n"
         karte = json.loads(vs.verweise_nachziehen(text, vorher, fahrzeug(model="Z")))
         self.assertEqual(karte["a|Drift"], {"tunerfest": "X", "ignore": "Drift – ungeprüft"})
+
+    def test_kandidat_wird_eingetragen(self):
+        nachher = fahrzeug(model="Neu von TF")
+        tf = {"schluessel": "abc-1|Hypercar", "name": "Audi Neu von TF"}
+        karte = json.loads(vs.kandidat_eintragen(self.karte(self.ref(fahrzeug())), tf, nachher))
+        self.assertEqual(karte["abc-1|Hypercar"], {"tunerfest": "Audi Neu von TF", "ref": self.ref(nachher)})
+        self.assertEqual(len(karte), 2)
+
+    def test_kandidat_schon_zugeordnet_wird_abgelehnt(self):
+        tf = {"schluessel": "id0|Hypercar", "name": "X"}
+        with self.assertRaises(vs.Abgelehnt):
+            vs.kandidat_eintragen(self.karte(self.ref(fahrzeug())), tf, fahrzeug(model="Y"))
+
+    def test_kandidat_ohne_bestehende_liste(self):
+        karte = json.loads(vs.kandidat_eintragen("", {"schluessel": "a|Hypercar", "name": "X"}, fahrzeug()))
+        self.assertEqual(list(karte), ["a|Hypercar"])
 
     def test_echte_liste_bleibt_formatgleich(self):
         """Neu schreiben aendert an der echten Datei nichts ausser dem Verweis."""

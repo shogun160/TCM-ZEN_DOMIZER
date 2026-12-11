@@ -12,7 +12,7 @@
  * GitHub Pages (5 Minuten Cache) - genau die, die der ZENdomizer benutzt.
  */
 
-import { holeBestandMain } from "./github.js";
+import { holeBestandMain, holeJson } from "./github.js";
 
 const CACHE_SEKUNDEN = 300;
 
@@ -37,12 +37,33 @@ function praefix(woerterbuch, p) {
   return aus;
 }
 
+/**
+ * Kandidaten des woechentlichen TunerFest-Abgleichs, die noch offen sind.
+ * Die Kandidatenliste entsteht nur donnerstags; die Zuordnungsliste aendert
+ * sich mit jedem uebernommenen Vorschlag. Gegen sie gefiltert verschwindet
+ * ein erledigter Kandidat sofort. Komfort: Fehler ergeben eine leere Liste.
+ */
+export async function ladeKandidaten(env) {
+  try {
+    const [datei, karte] = await Promise.all([
+      holeJson(env, "cars/tunerfest-kandidaten.json", "main", { kandidaten: [] }),
+      holeJson(env, "cars/tunerfest-map.json", "main", {}),
+    ]);
+    const liste = Array.isArray(datei?.kandidaten) ? datei.kandidaten : [];
+    return liste.filter((k) => k && typeof k.schluessel === "string" && !Object.hasOwn(karte, k.schluessel));
+  } catch (err) {
+    console.error("TunerFest-Kandidaten nicht ladbar:", err);
+    return [];
+  }
+}
+
 export async function ladeBestand(env, lang) {
-  const [fahrzeuge, i18n] = await Promise.all([holeBestandMain(env), ladeUebersetzungen(env)]);
+  const [fahrzeuge, i18n, kandidaten] = await Promise.all([holeBestandMain(env), ladeUebersetzungen(env), ladeKandidaten(env)]);
   const woerterbuch = i18n[lang] || {};
   return {
     fahrzeuge,
     laender: praefix(woerterbuch, "country_"),
     aeren: praefix(woerterbuch, "era_"),
+    kandidaten,
   };
 }

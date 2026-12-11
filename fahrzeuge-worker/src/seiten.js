@@ -42,6 +42,17 @@ const TEXTE = {
       wird_gesendet: "Wird gesendet …",
       fehler_netz: "Keine Verbindung. Bitte erneut versuchen.",
       pr_ansehen: "Vorschlag ansehen",
+      kandidaten_titel: "Neu bei TunerFest – bitte prüfen",
+      kandidaten_text: "Diese Fahrzeuge kennt TunerFest, die Garage noch nicht. Die Angaben sind vorausgefüllt – bitte mit dem Spiel abgleichen, Fehlendes ergänzen und eintragen.",
+      drift_titel: "Drift – erst die Lenkung testen",
+      drift_text: "Nur eintragen, wenn die Lenkung im Direct Mode und mit hohem Maxlock nicht blockiert.",
+      eintragen: "Prüfen & eintragen",
+      laeuft: "Vorschlag läuft",
+      fehlt: "fehlt",
+      jahr_fehlt: "Jahr ?",
+      stufen: { meta: "Meta", contenders: "Contender", viable: "Viable" },
+      titel_kandidat: "Neu von TunerFest",
+      herkunft: "Bei TunerFest:",
     },
     neu: "+ Neues Fahrzeug",
     aktion: "Aktion",
@@ -107,6 +118,17 @@ const TEXTE = {
       wird_gesendet: "Sending …",
       fehler_netz: "No connection. Please try again.",
       pr_ansehen: "View proposal",
+      kandidaten_titel: "New on TunerFest – please check",
+      kandidaten_text: "TunerFest knows these vehicles, the garage does not yet. The details are pre-filled – please compare with the game, add what is missing and submit.",
+      drift_titel: "Drift – test the steering first",
+      drift_text: "Only add it if the steering does not lock in direct mode and with high max lock.",
+      eintragen: "Check & add",
+      laeuft: "Proposal pending",
+      fehlt: "missing",
+      jahr_fehlt: "Year ?",
+      stufen: { meta: "Meta", contenders: "Contender", viable: "Viable" },
+      titel_kandidat: "New from TunerFest",
+      herkunft: "On TunerFest:",
     },
     neu: "+ New vehicle",
     aktion: "Action",
@@ -232,6 +254,7 @@ export function listenSeite(lang, sitzung) {
 <dialog id="formular" aria-labelledby="v-titel">
   <h2 id="v-titel"></h2>
   <form id="v-form" method="dialog" novalidate>
+    <p id="v-herkunft" class="breit herkunft" hidden></p>
     <label class="feld"><span>${e(sp.category)}</span><select id="v-category" required></select></label>
     <label class="feld"><span>${e(sp.year)}</span><input id="v-year" type="number" inputmode="numeric" min="1900" max="2100" required></label>
     <label class="feld"><span>${e(sp.brand)}</span><input id="v-brand" list="marken" maxlength="40" autocomplete="off" required></label>
@@ -279,6 +302,7 @@ export function listenSeite(lang, sitzung) {
   <p id="laden">${e(s.laden)}</p>
   <div id="liste" hidden>
     <div id="kacheln" class="kacheln" role="group" aria-label="${e(sp.category)}"></div>
+    <section id="kandidaten" class="kandidaten" aria-labelledby="k-titel" hidden></section>
     <details id="mehr" class="mehr"><summary>${e(s.mehr_filter)}</summary>
       <div class="filterfeld">
         ${auswahl("marke", sp.brand)}${auswahl("land", sp.country)}${auswahl("aera", sp.era)}${auswahl("bike", sp.bike)}${auswahl("top", sp.top_tier)}

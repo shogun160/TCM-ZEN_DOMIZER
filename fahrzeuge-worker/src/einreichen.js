@@ -8,7 +8,7 @@
 
 import { aktuelleSitzung, gleicherUrsprung } from "./auth.js";
 import { Abgelehnt, pruefeEingabe, bereinigeHinweis, baueVorschlag, vorschlagsHash } from "./vorschlag.js";
-import { holeMain, offeneVorschlaege, erstelleVorschlagsPR } from "./github.js";
+import { holeMain, holeJson, offeneVorschlaege, erstelleVorschlagsPR } from "./github.js";
 
 export const MAX_PRO_TAG = 20;
 export const MAX_OFFEN = 50;
@@ -53,15 +53,22 @@ export async function handleVorschlag(request, env, jetzt = new Date()) {
       vorher: eingabe.vorher,
       nachher: eingabe.nachher,
       hinweis: bereinigeHinweis(eingabe.hinweis),
+      ...(eingabe.tunerfest !== undefined ? { tunerfest: eingabe.tunerfest } : {}),
     };
     const { sha, bestand } = await holeMain(env);
     pruefeEingabe(sauber, bestand, jetzt.getUTCFullYear());
+    if (sauber.tunerfest) {
+      const karte = await holeJson(env, "cars/tunerfest-map.json", sha, {});
+      if (Object.hasOwn(karte, sauber.tunerfest.schluessel)) {
+        throw new Abgelehnt("Dieses TunerFest-Fahrzeug ist inzwischen zugeordnet. Bitte die Seite neu laden.");
+      }
+    }
 
     const offen = await offeneVorschlaege(env);
     if (offen.size >= MAX_OFFEN) {
       throw new Abgelehnt("Gerade sind sehr viele Vorschläge in Bearbeitung. Bitte in ein paar Minuten erneut versuchen.");
     }
-    const hash = await vorschlagsHash(sauber.aktion, sauber.aktion === "aendern" ? sauber.vorher : sauber.nachher);
+    const hash = await vorschlagsHash(sauber.aktion, sauber.aktion === "aendern" ? sauber.vorher : sauber.nachher, sauber.tunerfest);
     if (offen.has(hash)) {
       throw new Abgelehnt("Für dieses Fahrzeug gibt es schon einen offenen Vorschlag.", null, offen.get(hash));
     }

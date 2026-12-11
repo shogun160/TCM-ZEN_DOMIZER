@@ -7,8 +7,8 @@
  * textContent/createElement eingesetzt - nie als HTML -, damit Marken- und
  * Modellnamen nichts ausfuehren koennen.
  *
- * Aufbau der Seite (src/seiten.js): Kategorie-Kacheln, aufklappbare weitere
- * Filter, Sortier-Segmente, Fahrzeugkarten, Formular-Dialog.
+ * Aufbau der Seite (src/seiten.js): Kategorie-Kacheln, TunerFest-Kandidaten,
+ * aufklappbare weitere Filter, Sortier-Segmente, Fahrzeugkarten, Formular-Dialog.
  */
 
 import { zustandAusParams, paramsAusZustand, filtern, sortieren, auswahlwerte, baueNachher, aeraVorschlag } from "./liste-logik.js";
@@ -27,6 +27,8 @@ function listeClient(L) {
   let offen = new Map(); // Fahrzeug-Objekt -> PR-URL einer laufenden Aenderung
   let zustand = L.zustandAusParams(new URLSearchParams(location.search));
   let bearbeitet = null; // Fahrzeug im Formular (null = neu)
+  let kandidaten = []; // TunerFest-Kandidaten (Wochenabgleich), noch nicht in der Garage
+  let kandidat = null; // Kandidat, aus dem das Formular gerade vorausgefuellt ist
   let aeraVonHand = false; // Aera im Formular selbst gewaehlt -> kein Vorschlag mehr
 
   const anzeige = (spalte, wert) => {
@@ -146,12 +148,70 @@ function listeClient(L) {
     return art;
   }
 
+  // --- TunerFest-Kandidaten -----------------------------------------------------
+
+  function kandidatKarte(k) {
+    const n = k.nachher;
+    const art = el("article", "karte");
+    art.style.setProperty("--c", kat(n.category).akzent);
+    const kopf = el("div", "karte-kopf");
+    const titel = el("div");
+    titel.append(el("p", "marke", String(n.brand)), el("h3", "modell", String(n.model)));
+    kopf.append(logo(n.category), titel);
+
+    const tags = el("ul", "tags");
+    tags.append(el("li", "jahr", n.year ? String(n.year) : T.jahr_fehlt), el("li", "kat", n.category));
+    if (n.country) tags.append(el("li", "", anzeige("country", n.country)));
+    if (n.era) tags.append(el("li", "", anzeige("era", n.era)));
+    if (T.stufen[k.stufe]) tags.append(el("li", "stufe", T.stufen[k.stufe]));
+    if (n.top_tier) tags.append(el("li", "top", T.top));
+    const fehlt = ["year", "country", "era"].filter((f) => n[f] === null || n[f] === undefined).map((f) => T.spalten[f]);
+    if (fehlt.length) tags.append(el("li", "fehlt", `${T.fehlt}: ${fehlt.join(", ")}`));
+
+    const fuss = el("div", "karte-fuss");
+    if (k.pr) {
+      fuss.append(link(k.pr, T.laeuft));
+    } else {
+      const knopf = el("button", "", `＋ ${T.eintragen}`);
+      knopf.type = "button";
+      knopf.setAttribute("aria-label", `${T.eintragen}: ${k.tunerfest} (${n.category})`);
+      knopf.addEventListener("click", () => oeffneFormular(null, k));
+      fuss.append(knopf);
+    }
+    art.append(kopf, tags, fuss);
+    return art;
+  }
+
+  function zeichneKandidaten() {
+    const sichtbar = kandidaten.filter((k) => !zustand.kat || k.nachher.category === zustand.kat);
+    const box = $("kandidaten");
+    box.hidden = sichtbar.length === 0;
+    if (box.hidden) return;
+    const normal = sichtbar.filter((k) => !k.drift);
+    const drift = sichtbar.filter((k) => k.drift);
+    const h2 = el("h2", "", `${T.kandidaten_titel} (${sichtbar.length})`);
+    h2.id = "k-titel";
+    const teile = [h2];
+    if (normal.length) {
+      const raster = el("div", "karten");
+      raster.append(...normal.map(kandidatKarte));
+      teile.push(el("p", "", T.kandidaten_text), raster);
+    }
+    if (drift.length) {
+      const raster = el("div", "karten");
+      raster.append(...drift.map(kandidatKarte));
+      teile.push(el("h3", "", T.drift_titel), el("p", "", T.drift_text), raster);
+    }
+    box.replaceChildren(...teile);
+  }
+
   function zeichne() {
     const treffer = L.sortieren(L.filtern(alle, zustand), zustand.sort, zustand.dir, lang, anzeige);
     $("karten").replaceChildren(...treffer.map(karte));
     $("leer").hidden = treffer.length > 0;
     $("zaehler").textContent = T.zaehler.replace("{n}", treffer.length).replace("{m}", alle.length);
     zeichneKacheln();
+    zeichneKandidaten();
     for (const b of document.querySelectorAll(".segment [data-sort]")) {
       const aktiv = b.dataset.sort === zustand.sort;
       b.setAttribute("aria-pressed", String(aktiv));
@@ -176,19 +236,26 @@ function listeClient(L) {
     $("v-era-vorschlag").hidden = !vorschlag;
   }
 
-  function oeffneFormular(v) {
+  function oeffneFormular(v, k = null) {
     bearbeitet = v;
+    kandidat = k;
     aeraVonHand = false;
-    $("v-titel").textContent = v ? T.titel_bearbeiten : T.titel_neu;
-    $("v-category").value = v ? v.category : (zustand.kat || $("v-category").options[0]?.value || "");
-    $("v-brand").value = v ? String(v.brand) : "";
-    $("v-model").value = v ? String(v.model) : "";
-    $("v-year").value = v ? String(v.year) : "";
-    $("v-country").value = v ? v.country : "";
-    $("v-era").value = v ? v.era : "modern";
-    $("v-era-vorschlag").hidden = true;
-    $("v-bike").checked = v ? v.bike === true : false;
-    $("v-top_tier").checked = v ? v.top_tier === true : false;
+    // Vorlage: zu bearbeitendes Fahrzeug, Kandidat von TunerFest oder leer
+    const w = v || (k && k.nachher) || {};
+    const text = (x) => (x === null || x === undefined ? "" : String(x));
+    $("v-titel").textContent = v ? T.titel_bearbeiten : k ? T.titel_kandidat : T.titel_neu;
+    $("v-herkunft").hidden = !k;
+    if (k) $("v-herkunft").replaceChildren(document.createTextNode(`${T.herkunft} `), el("strong", "", k.tunerfest));
+    $("v-category").value = w.category || zustand.kat || $("v-category").options[0]?.value || "";
+    $("v-brand").value = text(w.brand);
+    $("v-model").value = text(w.model);
+    $("v-year").value = text(w.year);
+    $("v-country").value = text(w.country);
+    $("v-era").value = w.era || "modern";
+    // Aera beim Kandidaten aus dem Baujahr - als Vorschlag kenntlich machen
+    $("v-era-vorschlag").hidden = !(k && w.era);
+    $("v-bike").checked = w.bike === true;
+    $("v-top_tier").checked = w.top_tier === true;
     $("v-hinweis").value = "";
     $("v-website").value = "";
     for (const e of document.querySelectorAll("#v-form [aria-invalid]")) e.removeAttribute("aria-invalid");
@@ -212,6 +279,7 @@ function listeClient(L) {
       nachher: L.baueNachher(werte, bearbeitet),
       hinweis: $("v-hinweis").value,
       website: $("v-website").value,
+      ...(kandidat ? { tunerfest: { schluessel: kandidat.schluessel, name: kandidat.tunerfest } } : {}),
     };
     for (const e of document.querySelectorAll("#v-form [aria-invalid]")) e.removeAttribute("aria-invalid");
     $("v-senden").disabled = true;
@@ -232,6 +300,7 @@ function listeClient(L) {
     $("v-senden").disabled = false;
     if (antwort.ok) {
       if (bearbeitet) offen.set(bearbeitet, antwort.pr);
+      if (kandidat) kandidat.pr = antwort.pr;
       $("v-form").hidden = true;
       $("v-erfolg").hidden = false;
       $("v-erfolg-link").replaceChildren(link(antwort.pr, T.pr_ansehen));
@@ -290,6 +359,7 @@ function listeClient(L) {
       laender = daten.laender || {};
       aeren = daten.aeren || {};
       offen = new Map(Object.entries(daten.offen || {}).map(([i, url]) => [alle[Number(i)], url]).filter(([v]) => v));
+      kandidaten = Array.isArray(daten.kandidaten) ? daten.kandidaten : [];
       fuelleAuswahl();
       $("laden").hidden = true;
       $("liste").hidden = false;
