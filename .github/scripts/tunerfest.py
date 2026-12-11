@@ -217,7 +217,7 @@ def kandidaten_meldung(neue, garage_url):
     if len(neue) > MAX_ZEILEN:
         zeilen.append(f"… und {len(neue) - MAX_ZEILEN} weitere")
     embed = {
-        "title": f"🔎 Neu bei TunerFest – bitte prüfen ({len(neue)})",
+        "title": f"🔎 Noch nicht in der Garage ({len(neue)})",
         "description": "\n".join(zeilen)[:4096],
         "color": 0xFFD700,
         "fields": [{"name": "Zu tun", "value": "In der Garage prüfen, Baujahr und Ära kontrollieren, eintragen.", "inline": False}],
