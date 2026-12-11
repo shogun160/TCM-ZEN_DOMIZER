@@ -67,6 +67,15 @@ describe("pruefeEingabe", () => {
     abgelehnt({ aktion: "aendern", vorher: CITROEN, nachher: CITROEN }, /nichts geändert/);
     abgelehnt({ aktion: "aendern", vorher: CITROEN, nachher: { ...AUDI } }, /schon/);
   });
+  it("Ignorieren: nur Drift, Kandidat und Begruendung Pflicht, kein Fahrzeug", () => {
+    const tf = { schluessel: "d1|Drift", name: "Mazda RX7" };
+    pruefe({ aktion: "ignorieren", tunerfest: tf, hinweis: "Lenkung blockiert" });
+    abgelehnt({ aktion: "ignorieren", tunerfest: { ...tf, schluessel: "d1|Hypercar" }, hinweis: "x" }, /nur bei Drift/);
+    abgelehnt({ aktion: "ignorieren", tunerfest: tf, hinweis: "" }, /Begründung/);
+    abgelehnt({ aktion: "ignorieren", tunerfest: tf }, /Begründung/);
+    abgelehnt({ aktion: "ignorieren", hinweis: "x" }, /Ungültige/);
+    abgelehnt({ aktion: "ignorieren", tunerfest: tf, hinweis: "x", nachher: neuesAuto() }, /Ungültige/);
+  });
   it("TunerFest-Herkunft: nur bei neu, genau schluessel + name, Kategorie aus der Garage", () => {
     const tf = { schluessel: "7fad28db-7aed|Hypercar", name: "Audi R8 V10 Plus" };
     pruefe({ aktion: "neu", nachher: neuesAuto(), tunerfest: tf });
@@ -275,6 +284,27 @@ describe("Vorschlag aus TunerFest-Kandidat", () => {
     const res = await rufe({ aktion: "neu", nachher: neuesAuto(), tunerfest: TF });
     expect(res.status).toBe(422);
     expect((await res.json()).fehler).toMatch(/inzwischen zugeordnet/);
+  });
+
+  it("Ignorieren: Datei ohne Fahrzeug, Grund im Hinweis, eigener PR-Text", async () => {
+    const DRIFT = { schluessel: "d1|Drift", name: "Mazda RX7" };
+    mockSperrliste(); mockMain(); mockKarte(200, {}); mockOffen();
+    const gesendet = {};
+    const merke = (name, status, antwort) => (opts) => { gesendet[name] = JSON.parse(opts.body); return { statusCode: status, data: antwort }; };
+    gh().intercept({ path: `${REPO}/git/refs`, method: "POST" }).reply(merke("ref", 201, {}));
+    gh().intercept({ path: (p) => p.startsWith(`${REPO}/contents/cars/vorschlaege/`), method: "PUT" }).reply(merke("datei", 201, {}));
+    gh().intercept({ path: `${REPO}/pulls`, method: "POST" }).reply(merke("pr", 201, { number: 9, html_url: "https://github.com/x/pull/9" }));
+    gh().intercept({ path: `${REPO}/issues/9/labels`, method: "POST" }).reply(merke("label", 200, []));
+
+    const res = await rufe({ aktion: "ignorieren", tunerfest: DRIFT, hinweis: "Lenkung blockiert bei sensitiven Lenkungseinstellungen" });
+    expect(res.status).toBe(201);
+    expect(gesendet.ref.ref).toBe(`refs/heads/vorschlag/${await kandidatHash(DRIFT.schluessel)}`);
+    const datei = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(gesendet.datei.content), (c) => c.charCodeAt(0))));
+    expect(datei).not.toHaveProperty("nachher");
+    expect(datei).toMatchObject({ aktion: "ignorieren", tunerfest: DRIFT, hinweis: "Lenkung blockiert bei sensitiven Lenkungseinstellungen" });
+    expect(datei.signatur).toBe(await signaturFuer(datei, "vorschlag-secret"));
+    expect(gesendet.pr.title).toBe("Drift-Kandidat nicht übernehmen: Mazda RX7");
+    expect(gesendet.pr.body).toContain("Grund:     Lenkung blockiert");
   });
 
   it("ungueltige Herkunft: 422, ohne die Zuordnungsliste zu laden", async () => {

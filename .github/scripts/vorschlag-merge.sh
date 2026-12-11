@@ -44,8 +44,10 @@ ablehnen() {
 # Fahrzeug ist zu diesem Zeitpunkt bereits uebernommen.
 melde_discord() {
   local art
-  art=$(python3 -c 'import json,sys; print("NEU" if json.load(open(sys.argv[1]))["aktion"] == "neu" else "GEAENDERT")' \
+  # Ignorierte Drift-Kandidaten werden nicht gemeldet.
+  art=$(python3 -c 'import json,sys; print({"neu": "NEU", "aendern": "GEAENDERT"}.get(json.load(open(sys.argv[1]))["aktion"], ""))' \
     "$TMP/vorschlag.json" 2>/dev/null) || { echo "::warning::Art der Discord-Meldung nicht bestimmbar."; return 0; }
+  [ -n "$art" ] || return 0
   bash .github/scripts/discord-melden.sh "$art" "$TMP/discord.json"
 }
 

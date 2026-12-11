@@ -5,6 +5,7 @@
  */
 
 import { KATEGORIEN } from "./kategorien.js";
+import { IGNORIEREN_GRUND } from "./vorschlag.js";
 
 export const SPRACHEN = ["de", "en"];
 export const STANDARD_SPRACHE = "de";
@@ -53,6 +54,10 @@ const TEXTE = {
       stufen: { meta: "Meta", contenders: "Contender", viable: "Viable" },
       titel_kandidat: "Neu von TunerFest",
       herkunft: "Bei TunerFest:",
+      nicht_uebernehmen: "Nicht übernehmen",
+      ignorieren_titel: "Drift-Kandidat nicht übernehmen",
+      ignorieren_text: "Der Kandidat wird ausgeblendet und beim Wochenabgleich nicht mehr gemeldet. Rückgängig machen kann es nur ein Admin auf GitHub.",
+      grund: "Begründung",
     },
     neu: "+ Neues Fahrzeug",
     aktion: "Aktion",
@@ -129,6 +134,10 @@ const TEXTE = {
       stufen: { meta: "Meta", contenders: "Contender", viable: "Viable" },
       titel_kandidat: "New from TunerFest",
       herkunft: "On TunerFest:",
+      nicht_uebernehmen: "Don't add",
+      ignorieren_titel: "Don't add drift candidate",
+      ignorieren_text: "The candidate is hidden and no longer reported by the weekly check. Only an admin can undo this on GitHub.",
+      grund: "Reason",
     },
     neu: "+ New vehicle",
     aktion: "Action",
@@ -279,6 +288,19 @@ export function listenSeite(lang, sitzung) {
     <div class="knoepfe"><button id="v-schliessen" class="btn btn-primaer" type="button">${e(f.schliessen)}</button></div>
   </div>
   <datalist id="marken"></datalist>
+</dialog>
+<dialog id="ignorieren" aria-labelledby="i-titel">
+  <h2 id="i-titel">${e(s.liste.ignorieren_titel)}</h2>
+  <form id="i-form" method="dialog" novalidate>
+    <p class="breit herkunft"><strong id="i-name"></strong></p>
+    <p class="breit regeln">${e(s.liste.ignorieren_text)}</p>
+    <label class="feld breit"><span>${e(s.liste.grund)}</span><input id="i-grund" maxlength="300" autocomplete="off" required data-vorgabe="${e(IGNORIEREN_GRUND)}"></label>
+    <p id="i-meldung" class="breit" role="alert" hidden></p>
+    <div class="breit knoepfe">
+      <button id="i-abbrechen" class="btn btn-leise" type="button">${e(f.abbrechen)}</button>
+      <button id="i-senden" class="btn btn-primaer" type="submit">${e(s.liste.nicht_uebernehmen)}</button>
+    </div>
+  </form>
 </dialog>`;
 
   return antwort(200, dokument(lang, `

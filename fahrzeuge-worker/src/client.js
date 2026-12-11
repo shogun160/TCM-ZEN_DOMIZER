@@ -29,6 +29,7 @@ function listeClient(L) {
   let bearbeitet = null; // Fahrzeug im Formular (null = neu)
   let kandidaten = []; // TunerFest-Kandidaten (Wochenabgleich), noch nicht in der Garage
   let kandidat = null; // Kandidat, aus dem das Formular gerade vorausgefuellt ist
+  let zuIgnorieren = null; // Drift-Kandidat im Dialog "Nicht uebernehmen"
   let aeraVonHand = false; // Aera im Formular selbst gewaehlt -> kein Vorschlag mehr
 
   const anzeige = (spalte, wert) => {
@@ -177,6 +178,13 @@ function listeClient(L) {
       knopf.setAttribute("aria-label", `${T.eintragen}: ${k.tunerfest} (${n.category})`);
       knopf.addEventListener("click", () => oeffneFormular(null, k));
       fuss.append(knopf);
+      if (k.drift) {
+        const nein = el("button", "nein", `✕ ${T.nicht_uebernehmen}`);
+        nein.type = "button";
+        nein.setAttribute("aria-label", `${T.nicht_uebernehmen}: ${k.tunerfest}`);
+        nein.addEventListener("click", () => oeffneIgnorieren(k));
+        fuss.append(nein);
+      }
     }
     art.append(kopf, tags, fuss);
     return art;
@@ -315,6 +323,49 @@ function listeClient(L) {
     meldung(antwort.fehler || T.fehler_netz, antwort.url);
   }
 
+  // --- Drift-Kandidat nicht uebernehmen ------------------------------------------------
+
+  function oeffneIgnorieren(k) {
+    zuIgnorieren = k;
+    $("i-name").textContent = k.tunerfest;
+    $("i-grund").value = $("i-grund").dataset.vorgabe;
+    $("i-grund").removeAttribute("aria-invalid");
+    $("i-meldung").hidden = true;
+    $("i-senden").disabled = false;
+    $("ignorieren").showModal();
+  }
+
+  async function sendeIgnorieren(ev) {
+    ev.preventDefault();
+    const k = zuIgnorieren;
+    $("i-senden").disabled = true;
+    let antwort;
+    try {
+      const res = await fetch("/api/vorschlag", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ aktion: "ignorieren", tunerfest: { schluessel: k.schluessel, name: k.tunerfest }, hinweis: $("i-grund").value }),
+      });
+      if (res.status === 401) { location.reload(); return; }
+      antwort = await res.json();
+    } catch {
+      antwort = { ok: false, fehler: T.fehler_netz };
+    }
+    $("i-senden").disabled = false;
+    if (antwort.ok) {
+      k.pr = antwort.pr;
+      $("ignorieren").close();
+      zeichne();
+      return;
+    }
+    if (antwort.feld === "hinweis") $("i-grund").setAttribute("aria-invalid", "true");
+    const m = $("i-meldung");
+    m.replaceChildren(document.createTextNode(antwort.fehler || T.fehler_netz));
+    if (antwort.url) m.append(" ", link(antwort.url, T.pr_ansehen));
+    m.hidden = false;
+  }
+
   // --- Ereignisse ---------------------------------------------------------------------
 
   for (const [feld] of [...FILTER, ["bike"], ["top"]]) {
@@ -344,6 +395,8 @@ function listeClient(L) {
     $("v-era-vorschlag").hidden = true;
   });
   $("v-form").addEventListener("submit", sende);
+  $("i-form").addEventListener("submit", sendeIgnorieren);
+  $("i-abbrechen").addEventListener("click", () => $("ignorieren").close());
   for (const id of ["v-abbrechen", "v-schliessen"]) {
     $(id).addEventListener("click", () => $("formular").close());
   }
