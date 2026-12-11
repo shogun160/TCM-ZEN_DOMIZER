@@ -349,6 +349,7 @@ def main(argv=None):
     ap.add_argument("--auto", action="store_true", help="eindeutige Kandidaten direkt eintragen")
     ap.add_argument("--neu-out", help="Discord-Nachricht (JSON) fuer automatisch eingetragene Fahrzeuge")
     ap.add_argument("--commit-msg-out", help="Commit-Nachricht schreiben")
+    ap.add_argument("--stoerung-out", help="Grund schreiben, wenn TunerFest unbrauchbar antwortet")
     args = ap.parse_args(argv)
     repo = pathlib.Path(args.repo)
 
@@ -361,6 +362,8 @@ def main(argv=None):
         neue_karte, kandidaten = abgleich(lade_tunes(args.quelle), bestand, karte, laender)
     except Unbrauchbar as fehler:
         print(f"::error::{fehler}", file=sys.stderr)
+        if args.stoerung_out:
+            pathlib.Path(args.stoerung_out).write_text(f"{fehler}\n", encoding="utf-8")
         return 2
 
     eingetragen = []

@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  issues: write    # Stoerungs-Issue
 
 concurrency:
   group: grandrace-rotation
@@ -82,7 +83,8 @@ jobs:
           # Rueckgabe 1 = nichts zu committen
           abgleich() {
             rm -f /tmp/msg.txt
-            python3 .github/scripts/grandrace.py --commit-msg-out /tmp/msg.txt --meldung-out /tmp/meldung.json ${schreiben[@]+"${schreiben[@]}"}
+            python3 .github/scripts/grandrace.py --commit-msg-out /tmp/msg.txt --meldung-out /tmp/meldung.json \
+              --stoerung-out /tmp/stoerung.txt ${schreiben[@]+"${schreiben[@]}"}
             [ -s /tmp/msg.txt ] || return 1
             # Geschriebene Rotation und Modifikator-Listen muessen alle Tests bestehen.
             node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
@@ -108,6 +110,21 @@ jobs:
           done
           echo "::error::Push auf main dreimal gescheitert."
           exit 1
+
+      # Issue bei Stoerung oeffnen, beim naechsten erfolgreichen Lauf schliessen
+      # (.github/scripts/stoerung.sh). Laeuft auch, wenn der Abgleich fehlschlug.
+      - name: Stoerung melden oder aufheben
+        if: always() && steps.termin.outputs.laufen == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ERGEBNIS: ${{ steps.abgleich.outcome }}
+        run: |
+          if [ "$ERGEBNIS" != "success" ] || [ -s /tmp/stoerung.txt ]; then
+            grund=$(cat /tmp/stoerung.txt 2>/dev/null || true)
+            bash .github/scripts/stoerung.sh GRANDRACE gestoert "${grund:-Lauf fehlgeschlagen – Details im Log}"
+          else
+            bash .github/scripts/stoerung.sh GRANDRACE ok
+          fi
 
   # Commits mit dem GITHUB_TOKEN starten keinen Push-Workflow - deshalb hier
   # selbst ausrollen, wenn der Abgleich den Twitch-Bot geaendert hat.
