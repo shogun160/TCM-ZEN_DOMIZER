@@ -30,6 +30,14 @@ function listeClient(L) {
   let kandidaten = []; // TunerFest-Kandidaten (Wochenabgleich), noch nicht in der Garage
   let kandidat = null; // Kandidat, aus dem das Formular gerade vorausgefuellt ist
   let zuIgnorieren = null; // Drift-Kandidat im Dialog "Nicht uebernehmen"
+
+  // Nach dem Absenden fragt die Seite still nach, bis die Action den Vorschlag
+  // uebernommen oder abgelehnt hat: 4x alle 15 s, 2x alle 30 s, dann jede
+  // Minute - zusammen 5 Minuten. Ein neuer Vorschlag startet den Takt neu.
+  const TAKT = [15, 15, 15, 15, 30, 30, 60, 60, 60];
+  let beobachtet = []; // { art, name, pr, schluessel? | vorher?, nachher? }
+  let taktTimer = null;
+  let schritt = 0;
   let aeraVonHand = false; // Aera im Formular selbst gewaehlt -> kein Vorschlag mehr
 
   const anzeige = (spalte, wert) => {
@@ -137,7 +145,7 @@ function listeClient(L) {
 
     const fuss = el("div", "karte-fuss");
     if (offen.has(v)) {
-      fuss.append(link(offen.get(v), T.offen));
+      fuss.append(link(offen.get(v), laeuftText(offen.get(v), T.offen)));
     } else {
       const knopf = el("button", "", `✎ ${T.bearbeiten}`);
       knopf.type = "button";
@@ -171,7 +179,7 @@ function listeClient(L) {
 
     const fuss = el("div", "karte-fuss");
     if (k.pr) {
-      fuss.append(link(k.pr, T.laeuft));
+      fuss.append(link(k.pr, laeuftText(k.pr, T.laeuft)));
     } else {
       const knopf = el("button", "", `＋ ${T.eintragen}`);
       knopf.type = "button";
@@ -309,6 +317,10 @@ function listeClient(L) {
     if (antwort.ok) {
       if (bearbeitet) offen.set(bearbeitet, antwort.pr);
       if (kandidat) kandidat.pr = antwort.pr;
+      const n = anfrage.nachher;
+      beobachte(kandidat
+        ? { art: "kandidat", name: kandidat.tunerfest, pr: antwort.pr, schluessel: kandidat.schluessel }
+        : { art: bearbeitet ? "aendern" : "neu", name: `${n.brand} ${n.model}`, pr: antwort.pr, vorher: bearbeitet, nachher: n });
       $("v-form").hidden = true;
       $("v-erfolg").hidden = false;
       $("v-erfolg-link").replaceChildren(link(antwort.pr, T.pr_ansehen));
@@ -355,6 +367,7 @@ function listeClient(L) {
     $("i-senden").disabled = false;
     if (antwort.ok) {
       k.pr = antwort.pr;
+      beobachte({ art: "kandidat", name: k.tunerfest, pr: antwort.pr, schluessel: k.schluessel });
       $("ignorieren").close();
       zeichne();
       return;
@@ -364,6 +377,99 @@ function listeClient(L) {
     m.replaceChildren(document.createTextNode(antwort.fehler || T.fehler_netz));
     if (antwort.url) m.append(" ", link(antwort.url, T.pr_ansehen));
     m.hidden = false;
+  }
+
+  // --- Nachfragen nach dem Absenden ----------------------------------------------------
+
+  const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function laeuftText(pr, sonst) {
+    return beobachtet.some((b) => b.pr === pr) ? `⏳ ${T.wird_uebernommen}` : sonst;
+  }
+
+  let toastTimer = null;
+  // Hinweise einer Nachfrage gemeinsam zeigen: [{ text, url? }]
+  function toast(zeilen) {
+    if (!zeilen.length) return;
+    const t = $("toast");
+    t.replaceChildren(...zeilen.map(({ text, url }) => {
+      const z = el("div", "", text);
+      if (url) z.append(" ", link(url, T.pr_ansehen));
+      return z;
+    }));
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, zeilen.some((z) => z.url) ? 15000 : 8000);
+  }
+
+  function beobachte(eintrag) {
+    beobachtet.push(eintrag);
+    schritt = 0;
+    plane();
+  }
+
+  function plane() {
+    clearTimeout(taktTimer);
+    if (!beobachtet.length) return;
+    if (schritt >= TAKT.length) {
+      // 5 Minuten ohne Ergebnis: aufhoeren, Karten zeigen wieder "Vorschlag laeuft"
+      beobachtet = [];
+      zeichne();
+      return;
+    }
+    taktTimer = setTimeout(nachfragen, TAKT[schritt++] * 1000);
+  }
+
+  // Stand eines beobachteten Vorschlags in den frischen Daten:
+  // "fertig", "abgelehnt" oder "laeuft".
+  function stand(b) {
+    if (b.art === "kandidat") {
+      const k = kandidaten.find((x) => x.schluessel === b.schluessel);
+      if (!k) return "fertig";
+      return k.pr ? "laeuft" : "abgelehnt";
+    }
+    const neuDa = alle.some((v) => gleich(v, b.nachher));
+    if (b.art === "neu") return neuDa ? "fertig" : "laeuft"; // Ablehnung hier nicht erkennbar
+    const alt = alle.find((v) => gleich(v, b.vorher));
+    if (neuDa && !alt) return "fertig";
+    return alt && !offen.has(alt) ? "abgelehnt" : "laeuft";
+  }
+
+  async function nachfragen() {
+    // Offenes Formular nicht unter den Haenden umbauen - kurz spaeter erneut.
+    if (document.querySelector("dialog[open]")) {
+      taktTimer = setTimeout(nachfragen, 5000);
+      return;
+    }
+    const daten = await ladeDaten().catch(() => null);
+    if (daten) {
+      uebernehme(daten);
+      const hinweise = [];
+      beobachtet = beobachtet.filter((b) => {
+        const s = stand(b);
+        if (s === "fertig") hinweise.push({ text: `✓ ${b.name} – ${T.uebernommen}` });
+        if (s === "abgelehnt") hinweise.push({ text: `✕ ${b.name} – ${T.abgelehnt}`, url: b.pr });
+        return s === "laeuft";
+      });
+      toast(hinweise);
+      zeichne();
+    }
+    plane();
+  }
+
+  async function ladeDaten() {
+    const res = await fetch(`/api/fahrzeuge?lang=${lang}`, { credentials: "same-origin" });
+    if (res.status === 401) { location.reload(); throw new Error("abgemeldet"); }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  function uebernehme(daten) {
+    alle = daten.fahrzeuge;
+    laender = daten.laender || {};
+    aeren = daten.aeren || {};
+    offen = new Map(Object.entries(daten.offen || {}).map(([i, url]) => [alle[Number(i)], url]).filter(([v]) => v));
+    kandidaten = Array.isArray(daten.kandidaten) ? daten.kandidaten : [];
+    fuelleAuswahl();
   }
 
   // --- Ereignisse ---------------------------------------------------------------------
@@ -401,19 +507,9 @@ function listeClient(L) {
     $(id).addEventListener("click", () => $("formular").close());
   }
 
-  fetch(`/api/fahrzeuge?lang=${lang}`, { credentials: "same-origin" })
-    .then((res) => {
-      if (res.status === 401) { location.reload(); throw new Error("abgemeldet"); }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
+  ladeDaten()
     .then((daten) => {
-      alle = daten.fahrzeuge;
-      laender = daten.laender || {};
-      aeren = daten.aeren || {};
-      offen = new Map(Object.entries(daten.offen || {}).map(([i, url]) => [alle[Number(i)], url]).filter(([v]) => v));
-      kandidaten = Array.isArray(daten.kandidaten) ? daten.kandidaten : [];
-      fuelleAuswahl();
+      uebernehme(daten);
       $("laden").hidden = true;
       $("liste").hidden = false;
       zeichne();
