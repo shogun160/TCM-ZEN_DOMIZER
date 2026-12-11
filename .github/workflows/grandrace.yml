@@ -1,0 +1,103 @@
+name: Grand-Race-Rotation
+
+# Taeglich: Rotation mit tunerfest.app/grand-race abgleichen und in
+# zendomizer.html schreiben (laufende und - sobald bekannt - naechste Season).
+# Ablauf und Regeln: .github/scripts/grandrace.py
+#
+# Taeglich um 19:00 deutscher Zeit. TunerFest legt eine neue Season erst am
+# Starttag an (bisher Mittwochs zwischen 14:50 und 23:44 Uhr deutscher Zeit);
+# kennt TunerFest sie schon vorher, schaltet der ZENdomizer ueber NEXT_ROTATION
+# selbst zur richtigen Minute um.
+#
+# GitHub rechnet Zeitplaene in UTC und kennt keine Sommerzeit: zwei Termine -
+# 17:00 UTC (= 19:00 Sommerzeit) und 18:00 UTC (= 19:00 Winterzeit) -, der erste
+# Schritt laesst nur den passenden weiterlaufen.
+#
+# Schalter GRANDRACE_AUTO (Repo-Variable): "an" schreibt und committet, sonst
+# steht nur im Log, was sich aendern wuerde.
+on:
+  schedule:
+    - cron: "0 17 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: grandrace-rotation
+  cancel-in-progress: false
+
+jobs:
+  abgleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Richtiger Termin fuer die deutsche Zeit?
+        id: termin
+        env:
+          TERMIN: ${{ github.event.schedule }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "laufen=ja" >> "$GITHUB_OUTPUT"; exit 0; fi
+          versatz=$(TZ=Europe/Berlin date +%z)   # +0200 Sommer, +0100 Winter
+          if { [ "$TERMIN" = "0 17 * * *" ] && [ "$versatz" = "+0200" ]; } || \
+             { [ "$TERMIN" = "0 18 * * *" ] && [ "$versatz" = "+0100" ]; }; then
+            echo "laufen=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "Termin $TERMIN passt nicht zu Europe/Berlin $versatz - uebersprungen."
+            echo "laufen=nein" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.termin.outputs.laufen == 'ja'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.termin.outputs.laufen == 'ja'
+        with:
+          node-version: 22
+
+      - name: Abgleichen, pruefen, committen
+        if: steps.termin.outputs.laufen == 'ja'
+        env:
+          GRANDRACE_AUTO: ${{ vars.GRANDRACE_AUTO }}
+          # Discord-Meldung bei geaenderter Rotation, optional - siehe discord-melden.sh
+          DISCORD_ROTATION: ${{ vars.DISCORD_ROTATION }}
+          DISCORD_WEBHOOK_ROTATION: ${{ secrets.DISCORD_WEBHOOK_ROTATION }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          schreiben=()
+          case "$(printf '%s' "${GRANDRACE_AUTO:-}" | tr '[:upper:]' '[:lower:]')" in
+            an|on|true|1|ja|yes) schreiben=(--schreiben); echo "Automatisch schreiben: an" ;;
+            *) echo "Automatisch schreiben: aus (GRANDRACE_AUTO=${GRANDRACE_AUTO:-nicht gesetzt}) - nur Bericht" ;;
+          esac
+
+          # Rueckgabe 1 = nichts zu committen
+          abgleich() {
+            rm -f /tmp/msg.txt
+            python3 .github/scripts/grandrace.py --commit-msg-out /tmp/msg.txt --meldung-out /tmp/meldung.json ${schreiben[@]+"${schreiben[@]}"}
+            [ -s /tmp/msg.txt ] || return 1
+            # Geschriebene Rotation und Modifikator-Listen muessen alle Tests bestehen.
+            node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
+            git add zendomizer.html twitch-bot/src/draw.js
+            if git diff --cached --quiet; then return 1; fi
+            git commit --quiet -F /tmp/msg.txt
+          }
+
+          abgleich || { echo "Nichts zu committen."; exit 0; }
+          for versuch in 1 2 3; do
+            if git push --quiet origin HEAD:main; then
+              echo "Gepusht."
+              [ -s /tmp/meldung.json ] && bash .github/scripts/discord-melden.sh ROTATION /tmp/meldung.json
+              exit 0
+            fi
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            abgleich || { echo "Nach Neuaufsetzen nichts zu committen."; exit 0; }
+          done
+          echo "::error::Push auf main dreimal gescheitert."
+          exit 1

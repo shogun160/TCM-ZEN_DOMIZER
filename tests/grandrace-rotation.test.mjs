@@ -46,6 +46,7 @@ function createRotationEngine() {
     const { document, showToast, t, translateEra, translateCountry } = deps;
     let currentIndex = 0;
     function getCurrentEventIndex() { return currentIndex; }
+    function aktuellerEintrag() { return ROTATION[currentIndex]; }
     let selectedOrder = [], grandraceCategories = [];
     function updateCheckboxBadges() {}
     function updateSlotBoxes() {}
