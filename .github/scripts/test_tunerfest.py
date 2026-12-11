@@ -206,6 +206,72 @@ class Kommandozeile(Basis):
         self.assertIsNone(meldung)
 
 
+class Automatik(unittest.TestCase):
+    BESTAND = [garage("GT", category="Street Tier 2", year=2005), garage("Mustang", category="Street Tier 2", year=1967),
+               garage("M2", brand="BMW", category="Street Tier 2", year=2023, country="germany"),
+               garage("Evo2", brand="Jeep®", category="Rally Raid", year=2012)]
+
+    def kandidat(self, model, brand="Ford", category="Street Tier 2", year=2020, country="usa", drift=False):
+        n = {"category": category, "bike": False, "brand": brand, "model": model, "year": year,
+             "country": country, "era": tf.aera(year), "top_tier": False}
+        return {"schluessel": f"{model}|{category}", "tunerfest": f"{brand} {model}", "stufe": None, "tunes": 1,
+                "drift": drift, "nachher": n}
+
+    def hindernis(self, k):
+        return tf.auto_hindernis(k, self.BESTAND, 2026)
+
+    def test_eindeutig_ist_frei(self):
+        self.assertIsNone(self.hindernis(self.kandidat("Bronco")))
+        self.assertIsNone(self.hindernis(self.kandidat("M5 CS", brand="BMW", country="germany")))  # andere Zahl als M2
+
+    def test_hindernisse(self):
+        faelle = [
+            (self.kandidat("Bronco", drift=True, category="Drift"), "Drift"),
+            (self.kandidat("Bronco", year=None), "Baujahr"),
+            (self.kandidat("Bronco", country=None), "Land"),
+            (self.kandidat("Comet", brand="Pharz-RC"), "neue Marke"),
+            (self.kandidat("Bronco "), "Leerzeichen"),
+            (self.kandidat("GT Ruby Edition"), "ähnlich"),          # Edition eines vorhandenen
+            (self.kandidat("M2 CS", brand="BMW", country="germany"), "ähnlich"),
+            (self.kandidat("Evo 2", brand="Jeep®", category="Rally Raid", year=2012), "ähnlich"),
+        ]
+        for k, muster in faelle:
+            with self.subTest(model=k["nachher"]["model"]):
+                self.assertIn(muster, self.hindernis(k) or "")
+
+    def test_ziffern(self):
+        self.assertEqual(tf.ziffern("Porsche", "911 (992) Carrera 4S", 2020), {"911", "992", "4"})
+        self.assertEqual(tf.ziffern("Jeep", "Wrangler Evo 2", 2012), tf.ziffern("Jeep", "Wrangler Evo2", 2012))
+        self.assertEqual(tf.ziffern("Pontiac", "Firebird T/A 1977", 1977), set())
+
+    def test_eintragen(self):
+        text = json.dumps(self.BESTAND, ensure_ascii=False, indent=2) + "\n"
+        kand = [self.kandidat("Bronco"), self.kandidat("GT Ruby Edition"), self.kandidat("RX7", category="Drift", drift=True)]
+        neu_text, karte, rest, eingetragen = tf.auto_eintragen(text, {}, kand, 2026)
+        self.assertEqual([k["nachher"]["model"] for k in eingetragen], ["Bronco"])
+        self.assertEqual([k["nachher"]["model"] for k in rest], ["GT Ruby Edition", "RX7"])
+        self.assertEqual(json.loads(neu_text)[-1]["model"], "Bronco")
+        self.assertTrue(neu_text.startswith(text[:text.rindex("}") + 1]))  # Bestand byte-gleich, nur angehaengt
+        self.assertEqual(karte, {"Bronco|Street Tier 2": {"tunerfest": "Ford Bronco", "ref": tf.ref(kand[0]["nachher"])}})
+
+    def test_zweimal_dasselbe_wird_nicht_doppelt_eingetragen(self):
+        text = json.dumps(self.BESTAND, ensure_ascii=False, indent=2) + "\n"
+        a, b = self.kandidat("Bronco"), self.kandidat("Bronco")
+        b["schluessel"] = "andere-id|Street Tier 2"
+        _, _, rest, eingetragen = tf.auto_eintragen(text, {}, [a, b], 2026)
+        self.assertEqual((len(eingetragen), len(rest)), (1, 1))
+
+    def test_meldung(self):
+        kat = {"Street Tier 2": {"akzent": "#00aaff"}}
+        m = tf.neu_meldung([self.kandidat("Bronco")], kat, {"country_usa": "USA"})
+        self.assertEqual(m["embeds"][0]["footer"]["text"], "von TunerFest (automatisch)")
+        self.assertEqual(m["allowed_mentions"], {"parse": []})
+        viele = tf.neu_meldung([self.kandidat(f"Bronco {i}") for i in range(12)], kat, {})
+        self.assertEqual(len(viele["embeds"]), 10)
+        self.assertIn("3 weitere", viele["embeds"][-1]["title"])
+        self.assertIsNone(tf.neu_meldung([], kat, {}))
+
+
 class EchteDaten(unittest.TestCase):
     def test_karte_wird_formatgleich_geschrieben(self):
         pfad = pathlib.Path(__file__).resolve().parent.parent.parent / "cars" / "tunerfest-map.json"

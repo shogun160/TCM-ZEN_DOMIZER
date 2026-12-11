@@ -17,6 +17,10 @@ Regeln:
     der Garage gilt die Garage - an ihnen aendert der Abgleich nichts.
   - Drift-Kandidaten sind nur ein Hinweis: Fuer Drift kommen nur Fahrzeuge in
     Frage, deren Lenkung im Direct Mode nicht blockt (README).
+  - Mit --auto (Repo-Variable TUNERFEST_AUTO=an) werden eindeutige Kandidaten
+    direkt in vehicles.json eingetragen: kein Drift, Baujahr und Land da,
+    Marke schon in der Garage, kein aehnliches Fahrzeug in der Kategorie,
+    Feldregeln wie bei Vorschlaegen erfuellt. Alles andere bleibt Kandidat.
 
 Aufruf:
     python3 .github/scripts/tunerfest.py [--quelle <tunes.json>]
@@ -27,6 +31,7 @@ Workflow wird rot (lieber laut als ein stiller Abgleich mit leerer Liste).
 
 import argparse
 import datetime
+import difflib
 import json
 import pathlib
 import re
@@ -34,6 +39,9 @@ import sys
 import unicodedata
 import urllib.parse
 import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import vorschlag as vs  # noqa: E402 - gleiche Feldregeln und gleiches Anhaengen wie bei Vorschlaegen
 
 HIER_REPO = pathlib.Path(__file__).resolve().parent.parent.parent
 
@@ -188,6 +196,107 @@ def abgleich(tunes, bestand, karte, laender):
     return karte, kandidaten
 
 
+# --- Automatisch eintragen -------------------------------------------------------
+
+AEHNLICH_AB = 0.72  # wie beim Abgleich von Hand: darueber gilt es als Schreibvariante
+
+
+def namensschluessel(marke, modell, jahr):
+    return " ".join(sorted(wortmenge(marke, modell, jahr)))
+
+
+def ziffern(marke, modell, jahr):
+    """Zahlen im Namen ohne Baujahr: "Evo 2" und "Evo2" -> {"2"}, "M2 CS" -> {"2"}."""
+    zahlen = set(re.findall(r"\d+", f"{marke} {modell}"))  # Trennzeichen bleiben: "911 (992)" -> 911, 992
+    zahlen.discard(str(jahr))
+    return zahlen
+
+
+def sieht_gleich_aus(n, v):
+    """Wirkt v wie eine Schreibvariante von n? Lieber einmal zu oft ja - dann
+    bleibt es Kandidat und ein Mensch entscheidet - als eine Dublette.
+      - Zahlen: andere Zahlen heissen anderes Fahrzeug (M2 CS / M5 CS), ausser
+        eine Seite hat nur zusaetzliche (Defender 90, Corvette C8, 911 (992))
+      - Woerter: aehnlich sortiert, zusammengeschrieben fast gleich (Gran
+        Turismo / GranTurismo) oder ein Name steckt ganz im anderen"""
+    zn, zv = ziffern(n["brand"], n["model"], n["year"]), ziffern(v["brand"], v["model"], v["year"])
+    if not (zn <= zv or zv <= zn):
+        return False
+    wn, wv = wortmenge(n["brand"], n["model"], n["year"]), wortmenge(v["brand"], v["model"], v["year"])
+    if wn <= wv or wv <= wn:
+        return True
+    a, b = namensschluessel(n["brand"], n["model"], n["year"]), namensschluessel(v["brand"], v["model"], v["year"])
+    if difflib.SequenceMatcher(None, a, b).ratio() >= AEHNLICH_AB:
+        return True
+    an, av = normal(f"{n['brand']}{n['model']}"), normal(f"{v['brand']}{v['model']}")
+    return difflib.SequenceMatcher(None, an, av).ratio() >= AEHNLICH_AB
+
+
+def aehnliches(nachher, bestand):
+    """Garage-Fahrzeug derselben Kategorie, das wie eine Schreibvariante aussieht."""
+    for v in bestand:
+        if v["category"] == nachher["category"] and sieht_gleich_aus(nachher, v):
+            return v
+    return None
+
+
+def auto_hindernis(k, bestand, jahr_jetzt):
+    """None, wenn der Kandidat automatisch eingetragen werden darf, sonst der Grund."""
+    n = k["nachher"]
+    if k["drift"]:
+        return "Drift"
+    if not isinstance(n["year"], int):
+        return "Baujahr fehlt"
+    if not n["country"]:
+        return "Land unbekannt"
+    if n["brand"] not in {v["brand"] for v in bestand}:
+        return "neue Marke"
+    try:
+        vs.pruefe_fahrzeug(n, None, bestand, jahr_jetzt)
+    except vs.Abgelehnt as fehler:
+        return str(fehler)
+    v = aehnliches(n, bestand)
+    if v:
+        return f"ähnlich: {v['brand']} {v['model']} ({v['year']})"
+    return None
+
+
+def auto_eintragen(text, karte, kandidaten, jahr_jetzt):
+    """Traegt eindeutige Kandidaten in vehicles.json (Text) und die
+    Zuordnungsliste ein. Gibt (text, karte, rest, eingetragen) zurueck."""
+    bestand = json.loads(text)
+    karte = dict(karte)
+    rest, eingetragen = [], []
+    for k in kandidaten:
+        if auto_hindernis(k, bestand, jahr_jetzt) is None:
+            try:
+                text = vs.anwenden(text, {"aktion": "neu", "nachher": k["nachher"]})
+            except vs.Abgelehnt:
+                rest.append(k)
+                continue
+            bestand.append(k["nachher"])
+            karte[k["schluessel"]] = {"tunerfest": k["tunerfest"], "ref": ref(k["nachher"])}
+            eingetragen.append(k)
+        else:
+            rest.append(k)
+    karte = dict(sorted(karte.items(), key=lambda kv: (kv[0].split("|")[1], kv[1]["tunerfest"].lower(), kv[0])))
+    return text, karte, rest, eingetragen
+
+
+def neu_meldung(eingetragen, kategorien, i18n_de):
+    """Discord-Nachricht (Art NEU) fuer automatisch eingetragene Fahrzeuge -
+    dasselbe Embed wie bei uebernommenen Vorschlaegen, hoechstens 10."""
+    if not eingetragen:
+        return None
+    embeds = []
+    for k in eingetragen[:10]:
+        v = {"aktion": "neu", "nachher": k["nachher"], "von": "TunerFest (automatisch)", "hinweis": ""}
+        embeds.extend(vs.discord_meldung(v, "", kategorien, i18n_de)["embeds"])
+    if len(eingetragen) > 10:
+        embeds[-1] = {"title": f"… und {len(eingetragen) - 9} weitere", "color": 0xFFFFFF}
+    return {"username": "ZENdomizer Fahrzeugliste", "allowed_mentions": {"parse": []}, "embeds": embeds}
+
+
 # --- Discord-Meldung zu neuen Kandidaten ----------------------------------------
 
 MAX_ZEILEN = 20
@@ -237,6 +346,9 @@ def main(argv=None):
     ap.add_argument("--repo", default=str(HIER_REPO))
     ap.add_argument("--meldung-out", help="Discord-Nachricht (JSON) fuer neu hinzugekommene Kandidaten")
     ap.add_argument("--garage-url", default="")
+    ap.add_argument("--auto", action="store_true", help="eindeutige Kandidaten direkt eintragen")
+    ap.add_argument("--neu-out", help="Discord-Nachricht (JSON) fuer automatisch eingetragene Fahrzeuge")
+    ap.add_argument("--commit-msg-out", help="Commit-Nachricht schreiben")
     args = ap.parse_args(argv)
     repo = pathlib.Path(args.repo)
 
@@ -250,6 +362,14 @@ def main(argv=None):
     except Unbrauchbar as fehler:
         print(f"::error::{fehler}", file=sys.stderr)
         return 2
+
+    eingetragen = []
+    if args.auto:
+        text_alt = (repo / "cars" / "vehicles.json").read_text(encoding="utf-8")
+        jahr_jetzt = datetime.datetime.now(datetime.timezone.utc).year
+        text_neu, neue_karte, kandidaten, eingetragen = auto_eintragen(text_alt, neue_karte, kandidaten, jahr_jetzt)
+        if eingetragen:
+            (repo / "cars" / "vehicles.json").write_text(text_neu, encoding="utf-8")
 
     (repo / "cars" / "tunerfest-map.json").write_text(als_text(neue_karte), encoding="utf-8")
     pfad = repo / "cars" / "tunerfest-kandidaten.json"
@@ -270,9 +390,28 @@ def main(argv=None):
         elif ausgabe.exists():
             ausgabe.unlink()
 
-    neu_verknuepft = len(neue_karte) - len(karte)
+    if args.neu_out:
+        ausgabe = pathlib.Path(args.neu_out)
+        kategorien = json.loads((repo / "fahrzeuge-worker" / "src" / "kategorien.json").read_text(encoding="utf-8"))
+        meldung = neu_meldung(eingetragen, kategorien, i18n.get("de", {}))
+        if meldung:
+            ausgabe.write_text(json.dumps(meldung, ensure_ascii=False), encoding="utf-8")
+        elif ausgabe.exists():
+            ausgabe.unlink()
+
+    neu_verknuepft = len(neue_karte) - len(karte) - len(eingetragen)
+    zeile = f"TunerFest-Abgleich: {len(kandidaten)} Kandidaten"
+    if eingetragen:
+        zeile += f", {len(eingetragen)} automatisch eingetragen"
+    if args.commit_msg_out:
+        rumpf = [f"- {k['nachher']['brand']} {k['nachher']['model']} ({k['nachher']['year']}, {k['nachher']['category']})"
+                 for k in eingetragen]
+        pathlib.Path(args.commit_msg_out).write_text(zeile + ("\n\n" + "\n".join(rumpf) if rumpf else "") + "\n", encoding="utf-8")
     print(f"Kandidaten: {len(kandidaten)} (davon Drift: {sum(k['drift'] for k in kandidaten)}), "
-          f"automatisch verknuepft: {neu_verknuepft}")
+          f"automatisch verknuepft: {neu_verknuepft}, automatisch eingetragen: {len(eingetragen)}")
+    for k in eingetragen:
+        n = k["nachher"]
+        print(f"  eingetragen: {n['brand']} {n['model']} ({n['year']}, {n['category']})")
     return 0
 
 
