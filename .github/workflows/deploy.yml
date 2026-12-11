@@ -1,0 +1,125 @@
+name: Worker deployen
+
+# Rollt die Cloudflare-Worker automatisch aus:
+#   fahrzeuge-worker/  -> Garage (zendomizer-fahrzeuge)
+#   twitch-bot/        -> Twitch-Bot (zendomizer-twitch-bot)
+#
+# Ausloeser:
+#   - Push auf main, der einen der beiden Ordner aendert (z.B. gemergter PR)
+#   - von Hand (Actions -> "Worker deployen" -> Run workflow)
+#   - aus anderen Workflows (workflow_call): Commits einer Action mit dem
+#     GITHUB_TOKEN loesen keinen Push-Workflow aus. Der Grand-Race-Abgleich ruft
+#     diesen Workflow deshalb selbst auf, wenn er einen neuen Modifikator in den
+#     Twitch-Bot geschrieben hat.
+#
+# Vor jedem Deploy laufen die Tests des Workers; scheitern sie, wird nicht
+# ausgerollt. Secrets: CLOUDFLARE_API_TOKEN (Pflicht, Berechtigung "Workers
+# Scripts: Edit"), CLOUDFLARE_ACCOUNT_ID (nur noetig, wenn der Token mehrere
+# Konten sieht). Ohne Token wird nur uebersprungen.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fahrzeuge-worker/**"
+      - "twitch-bot/**"
+      - "!**/*.md"
+  workflow_dispatch:
+    inputs:
+      worker:
+        description: "Welcher Worker?"
+        type: choice
+        options: [beide, fahrzeuge-worker, twitch-bot]
+        default: beide
+  workflow_call:
+    inputs:
+      worker:
+        description: "fahrzeuge-worker, twitch-bot oder beide"
+        type: string
+        required: true
+    secrets:
+      CLOUDFLARE_API_TOKEN:
+        required: false
+      CLOUDFLARE_ACCOUNT_ID:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  auswahl:
+    runs-on: ubuntu-latest
+    outputs:
+      worker: ${{ steps.auswahl.outputs.worker }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: auswahl
+        env:
+          EINGABE: ${{ inputs.worker }}
+          VORHER: ${{ github.event.before }}
+          NACHHER: ${{ github.sha }}
+        run: |
+          if [ -n "${EINGABE:-}" ]; then
+            case "$EINGABE" in
+              beide) liste='["fahrzeuge-worker","twitch-bot"]' ;;
+              fahrzeuge-worker|twitch-bot) liste="[\"$EINGABE\"]" ;;
+              *) echo "::error::Unbekannter Worker $EINGABE"; exit 1 ;;
+            esac
+          else
+            # Push: nur die Ordner, die sich geaendert haben
+            if [ -z "${VORHER:-}" ] || ! git cat-file -e "$VORHER^{commit}" 2>/dev/null; then
+              geaendert=$(git diff --name-only HEAD~1 HEAD)
+            else
+              geaendert=$(git diff --name-only "$VORHER" "$NACHHER")
+            fi
+            geaendert=$(echo "$geaendert" | grep -v '\.md$' || true)   # Doku allein muss nicht ausgerollt werden
+            teile=()
+            echo "$geaendert" | grep -q '^fahrzeuge-worker/' && teile+=('"fahrzeuge-worker"')
+            echo "$geaendert" | grep -q '^twitch-bot/' && teile+=('"twitch-bot"')
+            liste="[$(IFS=,; echo "${teile[*]:-}")]"
+          fi
+          echo "Auszurollen: $liste"
+          echo "worker=$liste" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: auswahl
+    if: needs.auswahl.outputs.worker != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        worker: ${{ fromJSON(needs.auswahl.outputs.worker) }}
+    # nie zwei Deploys desselben Workers gleichzeitig; der neuere wartet
+    concurrency:
+      group: deploy-${{ matrix.worker }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: ${{ matrix.worker }}
+    steps:
+      # immer der neueste Stand von main - auch beim Aufruf aus einem Workflow,
+      # der gerade erst committet hat
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.worker }}/package-lock.json
+      - run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "::warning::Kein CLOUDFLARE_API_TOKEN gesetzt - ${{ matrix.worker }} nicht ausgerollt."
+            exit 0
+          fi
+          [ -n "${ACCOUNT_ID:-}" ] && export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
+          npx wrangler deploy
