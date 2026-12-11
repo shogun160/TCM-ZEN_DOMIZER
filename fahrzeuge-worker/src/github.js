@@ -101,12 +101,27 @@ function sicher(text) {
 }
 
 export function prTitel(v) {
+  if (v.aktion === "ignorieren") return sicher(`Drift-Kandidat nicht übernehmen: ${v.tunerfest.name}`);
   const n = v.nachher;
   const art = v.aktion === "neu" ? "Fahrzeug neu" : "Fahrzeug ändern";
   return sicher(`${art}: ${n.brand} ${n.model} (${n.year}, ${n.category})`);
 }
 
 export function prText(v) {
+  if (v.aktion === "ignorieren") {
+    return [
+      "Eingereicht über die Fahrzeugliste-Seite. Die Action `vorschlag.yml` trägt den Kandidaten als ignoriert in `cars/tunerfest-map.json` ein; der Bestand bleibt unverändert.",
+      "",
+      "```text",
+      sicher(`TunerFest: ${v.tunerfest.name} (${v.tunerfest.schluessel})`),
+      sicher(`Grund:     ${v.hinweis}`),
+      sicher(`von:       ${v.von}`),
+      `Kennung:   ${v.kennung}`,
+      "```",
+      "",
+      "Rückgängig: den Eintrag in `cars/tunerfest-map.json` löschen – der Kandidat erscheint beim nächsten Wochenabgleich wieder.",
+    ].join("\n");
+  }
   const FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"];
   const zeig = (w) => (w === undefined ? "" : JSON.stringify(w));
   const breite = Math.max(...FELDER.map((f) => zeig(v.vorher?.[f]).length), 6);
