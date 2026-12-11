@@ -63,6 +63,7 @@ KUERZEL = {
     "monster": "Monster", "drift": "Drift", "jet": "Jet",
 }
 MIN_EVENTS = 10
+VERALTET_NACH = 2 * 86400  # so lange nach dem Season-Ende ohne neue Season gilt als Stoerung
 
 
 class Unbrauchbar(Exception):
@@ -245,6 +246,29 @@ def modifikatoren_eintragen(html, draw, neue):
     return html, draw
 
 
+# --- Stoerung -----------------------------------------------------------------------
+
+
+def veraltet(seasons, jetzt):
+    """Grund, wenn die laufende Season laut TunerFest seit mehr als 2 Tagen
+    beendet ist und es keine neue gibt - sonst None. Faengt den Fall "TunerFest
+    pflegt nicht mehr", den kein Fehler meldet."""
+    try:
+        laufend, _ = waehle(seasons, jetzt)
+        ende = unix(laufend["endDate"])
+    except (Unbrauchbar, KeyError, TypeError, ValueError, AttributeError):
+        return None
+    if ende + VERALTET_NACH < jetzt:
+        datum = datetime.datetime.fromtimestamp(ende, datetime.timezone.utc).strftime("%d.%m.%Y")
+        return f"{laufend.get('title')} ist laut TunerFest seit {datum} beendet, eine neue Season fehlt noch."
+    return None
+
+
+def schreibe_stoerung(pfad, grund):
+    if pfad:
+        pathlib.Path(pfad).write_text(grund + "\n", encoding="utf-8")
+
+
 # --- Discord-Meldung ---------------------------------------------------------------
 
 
@@ -344,6 +368,7 @@ def main(argv=None):
     ap.add_argument("--commit-msg-out")
     ap.add_argument("--jetzt", type=int, help="Zeitpunkt (Unix) statt jetzt (Tests)")
     ap.add_argument("--meldung-out", help="Discord-Nachricht (JSON) bei geaenderter Rotation")
+    ap.add_argument("--stoerung-out", help="Grund schreiben, wenn der Abgleich gestoert ist (sonst keine Datei)")
     args = ap.parse_args(argv)
     repo = pathlib.Path(args.repo)
     p_html, p_draw = repo / "zendomizer.html", repo / "twitch-bot" / "src" / "draw.js"
@@ -352,12 +377,20 @@ def main(argv=None):
 
     if args.meldung_out and pathlib.Path(args.meldung_out).exists():
         pathlib.Path(args.meldung_out).unlink()
+    if args.stoerung_out and pathlib.Path(args.stoerung_out).exists():
+        pathlib.Path(args.stoerung_out).unlink()
     meldung = {}
     try:
-        neu_html, neu_draw, bericht = abgleich(lade_seasons(args.quelle), html, draw, jetzt, meldung)
+        seasons = lade_seasons(args.quelle)
+        neu_html, neu_draw, bericht = abgleich(seasons, html, draw, jetzt, meldung)
     except Unbrauchbar as fehler:
         print(f"::warning::Grand-Race-Rotation bleibt unveraendert: {fehler}")
+        schreibe_stoerung(args.stoerung_out, str(fehler))
         return 0
+    grund = veraltet(seasons, jetzt)
+    if grund:
+        print(f"::warning::{grund}")
+        schreibe_stoerung(args.stoerung_out, grund)
 
     if neu_html == html and neu_draw == draw:
         print("Rotation aktuell - keine Aenderung.")

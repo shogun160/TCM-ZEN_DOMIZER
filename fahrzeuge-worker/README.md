@@ -224,6 +224,21 @@ Repo-Variable `GRANDRACE_AUTO` = `an` (sonst nur Bericht im Log).
 - TunerFest nicht erreichbar, keine laufende Season oder unvollständige Daten:
   Rotation bleibt, Warnung im Log.
 
+## Störungen der Abgleiche
+
+Können Fahrzeugliste (`tunerfest.yml`) oder Grand-Race-Rotation
+(`grandrace.yml`) nicht abgeglichen werden, öffnet der Lauf ein Issue mit Label
+`abgleich-gestoert` („⚠️ TunerFest-Abgleich (Fahrzeugliste) gestört“ bzw.
+„⚠️ Grand-Race-Abgleich gestört“) mit Grund und Link zum Lauf
+(`.github/scripts/stoerung.sh`). Je Abgleich gibt es höchstens ein offenes
+Issue; weitere Störungen bis zur Behebung lösen nichts aus. Der nächste
+erfolgreiche Lauf schließt es mit „✅ Läuft wieder“.
+
+Als Störung gilt: TunerFest nicht erreichbar oder Datenformat geändert,
+unvollständige Daten, ein fehlgeschlagener Lauf (Tests, Push) – und bei der
+Rotation zusätzlich: Season laut TunerFest seit über 2 Tagen beendet, ohne
+neue.
+
 ## Sperrliste
 
 `cars/vorschlaege/sperrliste.txt` im Repo. Jeder Vorschlags-PR nennt eine

@@ -217,6 +217,52 @@ class Kommandozeile(unittest.TestCase):
         self.assertEqual((code, html, msg), (0, HTML, None))
 
 
+class Stoerung(unittest.TestCase):
+    def mit_ende(self, start, ende, titel="Season 11"):
+        from datetime import datetime, timezone
+        s = season(titel, start)
+        s["endDate"] = datetime.fromtimestamp(ende, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        return s
+
+    def test_laufende_season(self):
+        self.assertIsNone(gr.veraltet([self.mit_ende(JETZT - 10 * TAG, JETZT + 10 * TAG)], JETZT))
+
+    def test_gerade_erst_beendet(self):
+        self.assertIsNone(gr.veraltet([self.mit_ende(JETZT - 10 * TAG, JETZT - TAG)], JETZT))
+
+    def test_seit_ueber_zwei_tagen_beendet(self):
+        grund = gr.veraltet([self.mit_ende(JETZT - 100 * TAG, JETZT - 3 * TAG)], JETZT)
+        self.assertIn("Season 11 ist laut TunerFest seit", grund)
+
+    def test_neue_season_da(self):
+        s = [self.mit_ende(JETZT - 100 * TAG, JETZT - 3 * TAG), season("Season 12", JETZT - 3 * TAG)]
+        self.assertIsNone(gr.veraltet(s, JETZT))
+
+    def test_ohne_enddatum(self):
+        self.assertIsNone(gr.veraltet([season()], JETZT))
+
+    def lauf(self, seasons):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "twitch-bot" / "src").mkdir(parents=True)
+            (repo / "zendomizer.html").write_text(HTML, encoding="utf-8")
+            (repo / "twitch-bot" / "src" / "draw.js").write_text(DRAW, encoding="utf-8")
+            (repo / "s.json").write_text(json.dumps({"result": seasons}), encoding="utf-8")
+            datei = repo / "stoerung.txt"
+            datei.write_text("alt\n", encoding="utf-8")  # von einem frueheren Lauf - muss weg
+            code = gr.main(["--quelle", str(repo / "s.json"), "--repo", str(repo), "--jetzt", str(JETZT),
+                            "--stoerung-out", str(datei), "--schreiben"])
+            return code, datei.read_text(encoding="utf-8") if datei.exists() else None
+
+    def test_kommandozeile(self):
+        self.assertEqual(self.lauf([season("Season 11")]), (0, None))
+        code, grund = self.lauf([season("Season 12", JETZT + TAG)])
+        self.assertEqual(code, 0)
+        self.assertIn("keine laufende Season", grund)
+        code, grund = self.lauf([self.mit_ende(JETZT - 100 * TAG, JETZT - 5 * TAG)])
+        self.assertIn("eine neue Season fehlt noch", grund)
+
+
 class EchteDateien(unittest.TestCase):
     def test_marker_und_listen_vorhanden(self):
         a, e = gr.block_spanne(ECHT_HTML)

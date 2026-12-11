@@ -272,6 +272,21 @@ class Automatik(unittest.TestCase):
         self.assertIsNone(tf.neu_meldung([], kat, {}))
 
 
+class Stoerungsausgabe(unittest.TestCase):
+    def test_grund_wird_geschrieben(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = pathlib.Path(tmp)
+            (repo / "cars").mkdir()
+            (repo / "translations").mkdir()
+            (repo / "cars" / "vehicles.json").write_text("[]", encoding="utf-8")
+            (repo / "cars" / "tunerfest-map.json").write_text("{}", encoding="utf-8")
+            (repo / "translations" / "i18n.json").write_text('{"de": {}}', encoding="utf-8")
+            (repo / "q.json").write_text('{"error": "kaputt"}', encoding="utf-8")
+            code = tf.main(["--quelle", str(repo / "q.json"), "--repo", str(repo), "--stoerung-out", str(repo / "s.txt")])
+            self.assertEqual(code, 2)
+            self.assertIn("Datenformat", (repo / "s.txt").read_text(encoding="utf-8"))
+
+
 class EchteDaten(unittest.TestCase):
     def test_karte_wird_formatgleich_geschrieben(self):
         pfad = pathlib.Path(__file__).resolve().parent.parent.parent / "cars" / "tunerfest-map.json"
