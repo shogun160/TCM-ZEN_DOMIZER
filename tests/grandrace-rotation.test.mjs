@@ -1,9 +1,10 @@
 // Charakterisierungstest fuer die Grand-Race-Auswahl: geht ALLE Rotationseintraege
 // durch und prueft, dass updateGrandraceState() die richtigen Kategorien in der
-// richtigen Reihenfolge setzt - inklusive "Jet", das keine Checkbox hat.
+// richtigen Reihenfolge setzt - inklusive virtueller Slots ohne Checkbox (Jet,
+// und jede Kategorie, die ROTATION_MAP nicht kennt, z.B. Plane).
 //
 // Fuehrt die echte Funktion samt ROTATION und ROTATION_MAP aus zendomizer.html aus.
-import { extract, extractBlock, HTML } from './harness.mjs';
+import { extract, extractBlock, HTML, createDrawer, NO_FILTERS } from './harness.mjs';
 
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -50,12 +51,14 @@ function createRotationEngine() {
     function updateSlotBoxes() {}
     function updateResetButtonState() {}
     function updateGoButtonState() {}
-    ${extractBlock('const ROTATION = [', '];')}
+    ${extractBlock('const ROTATION = [', '];').replace('const ROTATION', 'let ROTATION')}
     ${extractBlock('const ROTATION_MAP = new Map([', ']);')}
+    ${extract('istVirtuelleKategorie')}
     ${extract('arraysEqual')}
     ${extract('updateGrandraceState')}
     return {
-      ROTATION,
+      get ROTATION() { return ROTATION; },
+      setRotation: (r) => { ROTATION = r; },
       run: (i, click) => { currentIndex = i; updateGrandraceState(click); },
       state: () => ({ selectedOrder: selectedOrder.slice() }),
       reset: () => { selectedOrder = []; grandraceCategories = []; },
@@ -79,15 +82,10 @@ function createRotationEngine() {
 const engine = createRotationEngine();
 const VALUE_BY_KEY = { ST1: 'Street Tier 1', ST2: 'Street Tier 2', Hyper: 'Hypercar', Racing: 'Racing', AGP: 'AGP', Motocross: 'Motocross', Rally: 'Rally', 'Rally/Plane': 'Rally', RR: 'Rally Raid', Monster: 'Monster Truck', Drift: 'Drift' };
 
-// Nach einem Season-Sync ist das der wahrscheinlichste Fehler: ein Kategorie-Kuerzel,
-// das ROTATION_MAP nicht kennt. Der Produktivcode wuerde den Slot stillschweigend
-// ueberspringen, statt ihn zu belegen - deshalb hier explizit pruefen.
+// Kategorie-Kuerzel, die ROTATION_MAP nicht kennt, sind gewollt: Sie werden
+// virtuelle Slots (siehe istVirtuelleKategorie). Der automatische Rotationsabgleich
+// uebernimmt neue Kategorien so, ohne dass jemand die Liste pflegen muss.
 {
-  const bekannt = new Set([...Object.keys(VALUE_BY_KEY), 'Jet']);
-  const unbekannt = [...new Set(engine.ROTATION.flatMap(e => e[1].split(' > ')))].filter(k => !bekannt.has(k));
-  check('Alle Kategorie-Kuerzel bekannt', unbekannt.length === 0,
-    unbekannt.length ? `unbekannt: ${unbekannt.join(', ')} — in ROTATION_MAP und im Test ergaenzen` : `${bekannt.size} Kuerzel`);
-
   // Jeder Eintrag muss genau drei Slots haben
   const falscheLaenge = engine.ROTATION.map((e, i) => [i, e[1].split(' > ').length]).filter(([, n]) => n !== 3);
   check('Jeder Rotationseintrag hat 3 Slots', falscheLaenge.length === 0,
@@ -99,11 +97,12 @@ for (let i = 0; i < engine.ROTATION.length; i++) {
   const entry = engine.ROTATION[i];
   const keys = entry[1].split(' > ');
 
-  // Erwartung: Rotationsreihenfolge 1:1, dedupliziert, "Jet" bleibt als virtueller Slot
+  // Erwartung: Rotationsreihenfolge 1:1, echte Kategorien dedupliziert, virtuelle Slots (Jet ...) an ihrer Position
   const erwartet = [];
   for (const k of keys) {
-    const v = k === 'Jet' ? 'Jet' : VALUE_BY_KEY[k];
-    if (v && !erwartet.includes(v)) erwartet.push(v);
+    if (!(k in VALUE_BY_KEY)) { erwartet.push(k); continue; }
+    const v = VALUE_BY_KEY[k];
+    if (!erwartet.includes(v)) erwartet.push(v);
   }
 
   const dom = engine.dom;
@@ -113,7 +112,7 @@ for (let i = 0; i < engine.ROTATION.length; i++) {
 
   const st = engine.state();
   const angehakt = dom.boxes.filter(b => b.checked && b.id !== 'catGR').map(b => b.value).sort();
-  const erwarteteBoxen = erwartet.filter(v => v !== 'Jet').sort();
+  const erwarteteBoxen = erwartet.filter(v => Object.values(VALUE_BY_KEY).includes(v)).sort();
 
   const label = `#${i} ${entry[0]} — ${entry[1]}`;
   check(`Reihenfolge ${label}`, JSON.stringify(st.selectedOrder) === JSON.stringify(erwartet),
@@ -148,6 +147,38 @@ for (let i = 0; i < engine.ROTATION.length; i++) {
     check(`Jet an Position ${pos + 1} in #${i}`, engine.state().selectedOrder[pos] === 'Jet',
       `selectedOrder=${JSON.stringify(engine.state().selectedOrder)}`);
   }
+}
+
+// Unbekannte Kategorie (z.B. Plane in einer kuenftigen Season): virtueller Slot an
+// ihrer Position, Rest normal - und auch ein zweiter Durchlauf (Sekundentakt) aendert nichts
+{
+  const e = createRotationEngine();
+  const original = e.ROTATION;
+  e.setRotation([[ 'Testflug', 'Racing > Plane > ST2', 'New' ], [ 'Doppelt', 'Plane > Jet > Hyper' ]]);
+  for (const [i, erwartet] of [[0, ['Racing', 'Plane', 'Street Tier 2']], [1, ['Plane', 'Jet', 'Hypercar']]]) {
+    e.dom.boxes.forEach(b => { b.checked = b.id === 'catGR'; b.disabled = false; });
+    e.reset();
+    e.run(i, false);
+    const nach1 = JSON.stringify(e.state().selectedOrder);
+    e.run(i, false);
+    const nach2 = JSON.stringify(e.state().selectedOrder);
+    check(`Virtueller Slot in "${e.ROTATION[i][1]}"`, nach1 === JSON.stringify(erwartet),
+      `erwartet ${JSON.stringify(erwartet)}, war ${nach1}`);
+    check(`Virtueller Slot stabil im Sekundentakt "${e.ROTATION[i][1]}"`, nach1 === nach2, `${nach1} -> ${nach2}`);
+  }
+  e.setRotation(original);
+}
+
+// Ziehen: Jet bleibt das feste Bonusfahrzeug, andere virtuelle Slots ergeben "Freie Wahl"
+{
+  const d = createDrawer();
+  const jet = d.drawVehicleForCategory('Jet', NO_FILTERS, 'no_bike');
+  check('Jet zieht das Bonusfahrzeug', jet && jet.vehicle.model.includes('Alpha Jet'), JSON.stringify(jet));
+  const plane = d.drawVehicleForCategory('Plane', NO_FILTERS, 'no_bike');
+  check('Plane zieht "Freie Wahl"', plane && plane.vehicle.brand === '🎲' && plane.vehicle.model.startsWith('virtual_slot'),
+    JSON.stringify(plane));
+  const echt = d.drawVehicleForCategory('Hypercar', NO_FILTERS, 'no_bike');
+  check('Echte Kategorie zieht weiter aus der Garage', echt && echt.vehicle.category === 'Hypercar', JSON.stringify(echt));
 }
 
 const failed = results.filter(r => !r.ok);
