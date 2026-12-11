@@ -14,6 +14,9 @@ import { base64url } from "./session.js";
 
 export const FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"];
 export const AEREN = ["classic", "modern"];
+// "ignorieren": TunerFest-Kandidat bewusst nicht uebernehmen - nur Drift.
+export const IGNORIEREN_KATEGORIE = "Drift";
+export const IGNORIEREN_GRUND = "Lenkung blockiert bei sensitiven Lenkungseinstellungen";
 export const MAX_LAENGE = { brand: 40, model: 80, von: 32, hinweis: 300, tunerfest: 120 };
 // Schluessel der TunerFest-Zuordnungsliste: "<vehicleId>|<Kategorie>"
 export const TUNERFEST_SCHLUESSEL = /^[A-Za-z0-9-]{1,64}\|[^|]{1,40}$/;
@@ -115,6 +118,7 @@ function istFahrzeug(f) {
 export function pruefeEingabe(eingabe, bestand, jahrJetzt) {
   if (!eingabe || typeof eingabe !== "object") throw new Abgelehnt("Ungültige Anfrage.");
   const { aktion, vorher, nachher } = eingabe;
+  if (aktion === "ignorieren") return pruefeIgnorieren(eingabe, bestand);
   if (aktion !== "neu" && aktion !== "aendern") throw new Abgelehnt("Nur Hinzufügen und Ändern sind möglich.");
   if (aktion === "neu" && vorher !== undefined) throw new Abgelehnt("Ungültige Anfrage.");
   if (aktion === "aendern" && !istFahrzeug(vorher)) throw new Abgelehnt("Ungültige Anfrage.");
@@ -174,7 +178,7 @@ export function pruefeEingabe(eingabe, bestand, jahrJetzt) {
  * cars/tunerfest-map.json ein - dieselben Regeln wie dort.
  */
 function pruefeTunerfest(tf, aktion, kategorien) {
-  if (aktion !== "neu") throw new Abgelehnt("Ungültige Anfrage.");
+  if (aktion !== "neu" && aktion !== "ignorieren") throw new Abgelehnt("Ungültige Anfrage.");
   if (!tf || typeof tf !== "object" || Array.isArray(tf) || JSON.stringify(Object.keys(tf)) !== JSON.stringify(["schluessel", "name"])) {
     throw new Abgelehnt("Ungültige Anfrage.");
   }
@@ -182,6 +186,23 @@ function pruefeTunerfest(tf, aktion, kategorien) {
     throw new Abgelehnt("Ungültige Anfrage.");
   }
   pruefeText("tunerfest", tf.name, MAX_LAENGE.tunerfest, "TunerFest-Name");
+}
+
+/**
+ * Drift-Kandidat nicht uebernehmen: kein Fahrzeug, Kandidat und Begruendung
+ * (im Feld "hinweis") Pflicht. Dieselben Regeln wie vorschlag.py.
+ */
+function pruefeIgnorieren(eingabe, bestand) {
+  if (eingabe.vorher !== undefined || eingabe.nachher !== undefined || eingabe.tunerfest === undefined) {
+    throw new Abgelehnt("Ungültige Anfrage.");
+  }
+  const kategorien = new Set([...bestand.map((v) => v.category), IGNORIEREN_KATEGORIE]);
+  pruefeTunerfest(eingabe.tunerfest, "ignorieren", kategorien);
+  if (eingabe.tunerfest.schluessel.split("|")[1] !== IGNORIEREN_KATEGORIE) {
+    throw new Abgelehnt("Nicht übernehmen geht nur bei Drift-Kandidaten.");
+  }
+  if (!eingabe.hinweis) throw new Abgelehnt("Bitte eine Begründung angeben.", "hinweis");
+  pruefeText("hinweis", eingabe.hinweis, MAX_LAENGE.hinweis, "Begründung");
 }
 
 /** Hinweis bereinigen: Zeilenumbrueche und Mehrfach-Leerzeichen zu einem Leerzeichen. */
@@ -203,7 +224,7 @@ export function bereinigeName(name) {
 export async function baueVorschlag({ aktion, vorher, nachher, hinweis, tunerfest }, sitzung, secret, jetzt = new Date()) {
   const v = { aktion };
   if (aktion === "aendern") v.vorher = vorher;
-  v.nachher = nachher;
+  if (nachher) v.nachher = nachher;
   if (tunerfest) v.tunerfest = { schluessel: tunerfest.schluessel, name: tunerfest.name };
   v.von = bereinigeName(sitzung.name);
   v.hinweis = hinweis || "";

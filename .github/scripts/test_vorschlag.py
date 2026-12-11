@@ -49,6 +49,17 @@ def vorschlag(aktion="neu", nachher=None, vorher=None, signieren=True, **extra):
     return v
 
 
+def ignorieren_vorschlag(schluessel="d1|Drift", hinweis="Lenkung blockiert bei sensitiven Lenkungseinstellungen",
+                         ohne_tunerfest=False, **extra):
+    v = {"aktion": "ignorieren", "von": "Testfahrer", "hinweis": hinweis,
+         "erstellt": "2026-12-10T20:15:00Z", "kennung": "a1b2c3d4e5f60718"}
+    if not ohne_tunerfest:
+        v["tunerfest"] = {"schluessel": schluessel, "name": "Mazda RX7"}
+    v.update(extra)
+    v["signatur"] = vs.signatur_fuer(v, SECRET)
+    return v
+
+
 def pruefen_und_anwenden(v, text=FIXTURE, gesperrt=frozenset()):
     vs.pruefe_vorschlag(v, json.loads(text), set(gesperrt), SECRET, JAHR)
     return vs.anwenden(text, v)
@@ -114,6 +125,29 @@ class Torregeln(unittest.TestCase):
                 extra = {"vorher": CITROEN_VORHER, "nachher": dict(CITROEN_VORHER, year=2018)} if aktion == "aendern" else {}
                 with self.assertRaisesRegex(vs.Abgelehnt, muster):
                     pruefen_und_anwenden(vorschlag(aktion=aktion, tunerfest=tf, **extra))
+
+    def test_ignorieren_drift(self):
+        v = ignorieren_vorschlag()
+        vs.pruefe_vorschlag(v, json.loads(FIXTURE), set(), SECRET, JAHR)
+
+    def test_ignorieren_regeln(self):
+        faelle = [
+            (ignorieren_vorschlag(schluessel="x|Hypercar"), "nur bei Drift"),
+            (ignorieren_vorschlag(hinweis=""), "Begründung"),
+            (ignorieren_vorschlag(nachher=fahrzeug()), "kein Fahrzeug"),
+            (ignorieren_vorschlag(ohne_tunerfest=True), "TunerFest-Kandidaten"),
+        ]
+        for v, muster in faelle:
+            with self.subTest(muster=muster):
+                with self.assertRaisesRegex(vs.Abgelehnt, muster):
+                    vs.pruefe_vorschlag(v, json.loads(FIXTURE), set(), SECRET, JAHR)
+
+    def test_neu_ohne_fahrzeug(self):
+        v = vorschlag()
+        del v["nachher"]
+        v["signatur"] = vs.signatur_fuer(v, SECRET)
+        with self.assertRaisesRegex(vs.Abgelehnt, "fehlende"):
+            vs.pruefe_vorschlag(v, json.loads(FIXTURE), set(), SECRET, JAHR)
 
     def test_gesperrt(self):
         with self.assertRaisesRegex(vs.Abgelehnt, "gesperrt"):
@@ -357,6 +391,24 @@ class Kommandozeile(unittest.TestCase):
         code, d = self.lauf(vorschlag(tunerfest=tf), karte="{}\n")
         self.assertEqual(code, 0, d.get("fehler.txt"))
         self.assertEqual(json.loads(d["map.json"])["abc|Hypercar"]["ref"]["model"], "R8 V10 Plus")
+
+    def test_ignorieren_aendert_nur_zuordnungsliste(self):
+        code, d = self.lauf(ignorieren_vorschlag(), karte="{}\n")
+        self.assertEqual(code, 0, d.get("fehler.txt"))
+        self.assertEqual(d["vehicles.json"], FIXTURE)
+        self.assertEqual(json.loads(d["map.json"])["d1|Drift"],
+                         {"tunerfest": "Mazda RX7", "ignore": "Lenkung blockiert bei sensitiven Lenkungseinstellungen – von Testfahrer"})
+        self.assertTrue(d["msg.txt"].startswith("Fahrzeugliste: Drift-Kandidat nicht übernommen Mazda RX7 – von Testfahrer"))
+
+    def test_ignorieren_schon_zugeordnet(self):
+        karte = json.dumps({"d1|Drift": {"tunerfest": "Mazda RX7", "ignore": "x"}}, ensure_ascii=False, indent=2) + "\n"
+        code, d = self.lauf(ignorieren_vorschlag(), karte=karte)
+        self.assertEqual(code, 1)
+        self.assertEqual(d["map.json"], karte)
+
+    def test_ignorieren_ohne_zuordnungsliste_ist_programmfehler(self):
+        code, _ = self.lauf(ignorieren_vorschlag())
+        self.assertEqual(code, 2)
 
     def test_kandidat_schon_zugeordnet_laesst_alles_unveraendert(self):
         tf = {"schluessel": "abc|Hypercar", "name": "X"}

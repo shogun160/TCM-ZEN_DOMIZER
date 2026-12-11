@@ -41,9 +41,12 @@ import unicodedata
 
 FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_tier"]
 AEREN = ["classic", "modern"]
-AKTIONEN = ["neu", "aendern"]
-SCHLUESSEL_PFLICHT = {"aktion", "nachher", "von", "erstellt", "kennung", "signatur"}
-SCHLUESSEL_OPTIONAL = {"vorher", "hinweis", "tunerfest"}
+AKTIONEN = ["neu", "aendern", "ignorieren"]
+SCHLUESSEL_PFLICHT = {"aktion", "von", "erstellt", "kennung", "signatur"}
+SCHLUESSEL_OPTIONAL = {"nachher", "vorher", "hinweis", "tunerfest"}
+# "ignorieren": TunerFest-Kandidat bewusst nicht uebernehmen - nur Drift
+# (Lenkung blockiert). Aendert nur cars/tunerfest-map.json, nie den Bestand.
+IGNORIEREN_KATEGORIE = "Drift"
 MAX_LAENGE = {"brand": 40, "model": 80, "von": 32, "hinweis": 300, "tunerfest": 120}
 KENNUNG_RE = re.compile(r"^[0-9a-f]{16}$")
 # Schluessel der TunerFest-Zuordnungsliste: "<vehicleId>|<Kategorie>" (wie im Worker)
@@ -221,7 +224,16 @@ def pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt):
 
     aktion = vorschlag["aktion"]
     if aktion not in AKTIONEN:
-        raise Abgelehnt(f"Aktion „{aktion}“ ist nicht erlaubt (nur neu oder ändern).")
+        raise Abgelehnt(f"Aktion „{aktion}“ ist nicht erlaubt (nur neu, ändern oder Drift-Kandidat ignorieren).")
+    if aktion == "ignorieren":
+        if "nachher" in vorschlag or "vorher" in vorschlag:
+            raise Abgelehnt("Ignorieren hat kein Fahrzeug.")
+        if "tunerfest" not in vorschlag:
+            raise Abgelehnt("Ignorieren braucht den TunerFest-Kandidaten.")
+        if not vorschlag.get("hinweis"):
+            raise Abgelehnt("Ignorieren braucht eine Begründung.")
+    elif "nachher" not in vorschlag:
+        raise Abgelehnt("Vorschlagsdatei hat fehlende oder unbekannte Felder.")
     if aktion == "neu" and "vorher" in vorschlag:
         raise Abgelehnt("Ein neues Fahrzeug darf kein „vorher“ haben.")
     if aktion == "aendern" and "vorher" not in vorschlag:
@@ -234,16 +246,20 @@ def pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt):
         raise Abgelehnt("„erstellt“ hat kein gültiges Zeitformat.")
     if "tunerfest" in vorschlag:
         tf = vorschlag["tunerfest"]
-        if aktion != "neu":
-            raise Abgelehnt("„tunerfest“ gibt es nur bei neuen Fahrzeugen.")
+        if aktion not in ("neu", "ignorieren"):
+            raise Abgelehnt("„tunerfest“ gibt es nur bei neuen Fahrzeugen und beim Ignorieren.")
         if not isinstance(tf, dict) or list(tf.keys()) != ["schluessel", "name"]:
             raise Abgelehnt("„tunerfest“ muss genau schluessel und name haben.")
-        kategorien = {v["category"] for v in bestand}
+        kategorien = {v["category"] for v in bestand} | {IGNORIEREN_KATEGORIE}
         if not isinstance(tf["schluessel"], str) or not TUNERFEST_RE.match(tf["schluessel"]) \
                 or tf["schluessel"].split("|")[1] not in kategorien:
             raise Abgelehnt("„tunerfest.schluessel“ hat ein ungültiges Format.")
         pruefe_text("tunerfest", tf["name"], MAX_LAENGE["tunerfest"])
+        if aktion == "ignorieren" and tf["schluessel"].split("|")[1] != IGNORIEREN_KATEGORIE:
+            raise Abgelehnt("Ignorieren geht nur bei Drift-Kandidaten.")
 
+    if aktion == "ignorieren":
+        return
     vorher = vorschlag.get("vorher")
     nachher = vorschlag["nachher"]
     if vorher is not None:
@@ -343,7 +359,21 @@ def kandidat_eintragen(map_text, tunerfest, nachher):
     return json.dumps(karte, ensure_ascii=False, indent=2) + "\n"
 
 
+def kandidat_ignorieren(map_text, tunerfest, grund, von):
+    """Traegt einen Drift-Kandidaten als bewusst nicht uebernommen ein."""
+    karte = json.loads(map_text) if map_text.strip() else {}
+    if tunerfest["schluessel"] in karte:
+        raise Abgelehnt(f"„{tunerfest['name']}“ ist inzwischen zugeordnet – dieser Vorschlag ist überholt.")
+    karte[tunerfest["schluessel"]] = {"tunerfest": tunerfest["name"], "ignore": f"{grund} – von {von}"}
+    karte = dict(sorted(karte.items(), key=lambda kv: (kv[0].split("|")[1], kv[1]["tunerfest"].lower(), kv[0])))
+    return json.dumps(karte, ensure_ascii=False, indent=2) + "\n"
+
+
 def commit_nachricht(vorschlag):
+    if vorschlag["aktion"] == "ignorieren":
+        tf = vorschlag["tunerfest"]
+        return (f"Fahrzeugliste: Drift-Kandidat nicht übernommen {tf['name']} – von {vorschlag['von']}\n\n"
+                f"Kennung: {vorschlag['kennung']}\nGrund: {vorschlag['hinweis']}\nTunerFest: {tf['schluessel']}\n")
     n = vorschlag["nachher"]
     aktion = "neu" if vorschlag["aktion"] == "neu" else "geändert"
     zeile = f"Fahrzeugliste: {aktion} {n['brand']} {n['model']} ({n['year']}, {n['category']}) – von {vorschlag['von']}"
@@ -458,8 +488,11 @@ def main(argv=None):
         bestand = json.loads(text)
         jahr_jetzt = datetime.datetime.now(datetime.timezone.utc).year
         pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt)
-        neu = anwenden(text, vorschlag)
+        # Ignorieren laesst den Bestand unberuehrt.
+        neu = text if vorschlag["aktion"] == "ignorieren" else anwenden(text, vorschlag)
         karte_neu = None
+        if vorschlag["aktion"] == "ignorieren" and not args.tunerfest_map:
+            raise RuntimeError("Ignorieren braucht --tunerfest-map")
         if args.tunerfest_map:
             karte_text = ""
             if os.path.exists(args.tunerfest_map):
@@ -467,6 +500,8 @@ def main(argv=None):
                     karte_text = f.read()
             if vorschlag["aktion"] == "aendern" and karte_text:
                 karte_neu = verweise_nachziehen(karte_text, vorschlag["vorher"], vorschlag["nachher"])
+            elif vorschlag["aktion"] == "ignorieren":
+                karte_neu = kandidat_ignorieren(karte_text, vorschlag["tunerfest"], vorschlag["hinweis"], vorschlag["von"])
             elif "tunerfest" in vorschlag:
                 karte_neu = kandidat_eintragen(karte_text, vorschlag["tunerfest"], vorschlag["nachher"])
     except Abgelehnt as fehler:
@@ -482,7 +517,7 @@ def main(argv=None):
             f.write(karte_neu)
     with open(args.commit_msg_out, "w", encoding="utf-8") as f:
         f.write(commit_nachricht(vorschlag))
-    if args.discord_out:
+    if args.discord_out and vorschlag["aktion"] != "ignorieren":  # Ignorieren wird nicht gemeldet
         # Komfort - darf den Merge nie verhindern.
         try:
             with open(args.kategorien, encoding="utf-8") as f:
