@@ -29,7 +29,7 @@ Alles laeuft ohne Zutun:
 
 Aufruf:
     python3 .github/scripts/grandrace.py [--quelle <seasons.json>] [--schreiben]
-        [--commit-msg-out <pfad>] [--jetzt <unix>]
+        [--commit-msg-out <pfad>] [--meldung-out <pfad>] [--jetzt <unix>]
 Ohne --schreiben nur Bericht (Schalter GRANDRACE_AUTO aus).
 """
 
@@ -245,11 +245,63 @@ def modifikatoren_eintragen(html, draw, neue):
     return html, draw
 
 
+# --- Discord-Meldung ---------------------------------------------------------------
+
+
+def season_im_block(html, name):
+    """Season-Name aus dem bestehenden Bereich: ROTATION_SEASON bzw. NEXT_ROTATION.season."""
+    try:
+        a, e = block_spanne(html)
+    except ValueError:
+        return None
+    block = html[a:e]
+    muster = r'const ROTATION_SEASON = "([^"]*)"' if name == "aktiv" else r'NEXT_ROTATION = \{\s*season: "([^"]*)"'
+    m = re.search(muster, block)
+    return m.group(1) if m else None
+
+
+def kategorien_von(events):
+    return {k for e in events for k in e[1].split(" > ")}
+
+
+def rotation_meldung(alt_html, aktiv, naechste, neue_mods):
+    """Webhook-Nachricht (Art ROTATION) fuer eine geaenderte Rotation."""
+    alt_aktiv, alt_naechste = season_im_block(alt_html, "aktiv"), season_im_block(alt_html, "naechste")
+    felder = []
+    if naechste and naechste[0]["name"] != alt_naechste:
+        n, ab = naechste
+        zeit = datetime.datetime.fromtimestamp(ab, datetime.timezone.utc)
+        titel = f"🏁 Neue Grand-Race-Season: {n['name']}"
+        beschreibung = (f"Ab **{zeit.strftime('%d.%m.%Y, %H:%M')} UTC** – {len(n['events'])} Events à "
+                        f"{n['dauer'] // 60} Minuten. Der ZENdomizer schaltet selbst um.")
+        neue_kat = kategorien_von(n["events"]) - kategorien_von(aktiv["events"])
+    elif aktiv["name"] != alt_aktiv:
+        titel = f"🏁 Grand-Race-Rotation: {aktiv['name']} läuft"
+        beschreibung = f"{len(aktiv['events'])} Events à {aktiv['dauer'] // 60} Minuten."
+        neue_kat = set()
+    else:
+        titel = "🏁 Grand-Race-Rotation aktualisiert"
+        beschreibung = (f"{aktiv['name']}: {len(aktiv['events'])} Events à {aktiv['dauer'] // 60} Minuten – "
+                        "Orte, Kategorien oder Modifikatoren haben sich geändert.")
+        neue_kat = set()
+    unbekannt = sorted(k for k in neue_kat if k not in KUERZEL.values())
+    if neue_kat:
+        felder.append({"name": "Neue Kategorien", "value": ", ".join(sorted(neue_kat))[:1024], "inline": False})
+    if unbekannt:
+        felder.append({"name": "Hinweis", "value": f"{', '.join(unbekannt)}: im ZENdomizer „Freie Wahl“", "inline": False})
+    if neue_mods:
+        felder.append({"name": "Neue Modifikatoren", "value": ", ".join(neue_mods)[:1024], "inline": False})
+    embed = {"title": titel, "description": beschreibung[:4096], "color": 0x39FF14, "fields": felder,
+             "url": "https://tunerfest.app/grand-race"}
+    return {"username": "ZENdomizer Fahrzeugliste", "allowed_mentions": {"parse": []}, "embeds": [embed]}
+
+
 # --- Ablauf -------------------------------------------------------------------------
 
 
-def abgleich(seasons, html, draw, jetzt):
-    """Gibt (html, draw, bericht) zurueck. Wirft Unbrauchbar, wenn die laufende
+def abgleich(seasons, html, draw, jetzt, meldung=None):
+    """Gibt (html, draw, bericht) zurueck; meldung (dict) bekommt bei geaenderter
+    Rotation die Discord-Nachricht unter "nachricht". Wirft Unbrauchbar, wenn die laufende
     Season nicht taugt - dann bleibt alles, wie es ist."""
     bekannt = list(bekannte_modifikatoren(html))
     laufend, kommend = waehle(seasons, jetzt)
@@ -274,6 +326,8 @@ def abgleich(seasons, html, draw, jetzt):
     stand = datetime.datetime.fromtimestamp(jetzt, datetime.timezone.utc).strftime("%Y-%m-%d")
     neu = baue_block(aktiv, naechste, stand)
     if inhalt_ohne_stand(neu) != inhalt_ohne_stand(alt):
+        if meldung is not None:
+            meldung["nachricht"] = rotation_meldung(html, aktiv, naechste, neue_mods)
         html = html[:a] + neu + html[e:]
         bericht.insert(0, f"Rotation: {aktiv['name']}, {len(aktiv['events'])} Events"
                           + (f"; naechste: {naechste[0]['name']} ab "
@@ -289,14 +343,18 @@ def main(argv=None):
     ap.add_argument("--schreiben", action="store_true", help="Aenderungen schreiben (sonst nur Bericht)")
     ap.add_argument("--commit-msg-out")
     ap.add_argument("--jetzt", type=int, help="Zeitpunkt (Unix) statt jetzt (Tests)")
+    ap.add_argument("--meldung-out", help="Discord-Nachricht (JSON) bei geaenderter Rotation")
     args = ap.parse_args(argv)
     repo = pathlib.Path(args.repo)
     p_html, p_draw = repo / "zendomizer.html", repo / "twitch-bot" / "src" / "draw.js"
     html, draw = p_html.read_text(encoding="utf-8"), p_draw.read_text(encoding="utf-8")
     jetzt = args.jetzt or int(datetime.datetime.now(datetime.timezone.utc).timestamp())
 
+    if args.meldung_out and pathlib.Path(args.meldung_out).exists():
+        pathlib.Path(args.meldung_out).unlink()
+    meldung = {}
     try:
-        neu_html, neu_draw, bericht = abgleich(lade_seasons(args.quelle), html, draw, jetzt)
+        neu_html, neu_draw, bericht = abgleich(lade_seasons(args.quelle), html, draw, jetzt, meldung)
     except Unbrauchbar as fehler:
         print(f"::warning::Grand-Race-Rotation bleibt unveraendert: {fehler}")
         return 0
@@ -311,6 +369,8 @@ def main(argv=None):
         return 0
     p_html.write_text(neu_html, encoding="utf-8")
     p_draw.write_text(neu_draw, encoding="utf-8")
+    if args.meldung_out and meldung.get("nachricht"):
+        pathlib.Path(args.meldung_out).write_text(json.dumps(meldung["nachricht"], ensure_ascii=False), encoding="utf-8")
     if args.commit_msg_out:
         kopf = "Grand-Race-Rotation: " + (bericht[0].removeprefix("Rotation: ") if bericht else "Abgleich mit TunerFest")
         pathlib.Path(args.commit_msg_out).write_text(

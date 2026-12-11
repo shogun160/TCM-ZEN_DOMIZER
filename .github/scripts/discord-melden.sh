@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Discord-Meldung senden - mit eigenem Schalter und eigenem Kanal je Art.
 #
-#   discord-melden.sh <KANDIDATEN|NEU|GEAENDERT> <nachricht.json>
+#   discord-melden.sh <KANDIDATEN|NEU|GEAENDERT|ROTATION> <nachricht.json>
 #
 # Art        Schalter (Repo-Variable)  Kanal (Repo-Secret mit Webhook-URL)
 # KANDIDATEN DISCORD_KANDIDATEN        DISCORD_WEBHOOK_KANDIDATEN
 # NEU        DISCORD_NEU               DISCORD_WEBHOOK_NEU
 # GEAENDERT  DISCORD_GEAENDERT         DISCORD_WEBHOOK_GEAENDERT
+# ROTATION   DISCORD_ROTATION          DISCORD_WEBHOOK_ROTATION
 #
 # Schalter: "aus" (auch off/false/0/nein) schaltet ab, alles andere und
 # "nicht gesetzt" heisst an. Ohne Webhook keine Meldung. Der Kanal ergibt sich
@@ -18,7 +19,7 @@ set -uo pipefail
 
 art="${1:?Art fehlt}"
 datei="${2:?Nachricht fehlt}"
-case "$art" in KANDIDATEN|NEU|GEAENDERT) ;; *) echo "::warning::Unbekannte Meldungsart $art."; exit 0 ;; esac
+case "$art" in KANDIDATEN|NEU|GEAENDERT|ROTATION) ;; *) echo "::warning::Unbekannte Meldungsart $art."; exit 0 ;; esac
 
 schalter_name="DISCORD_$art"
 url_name="DISCORD_WEBHOOK_$art"

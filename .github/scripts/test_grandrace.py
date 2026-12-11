@@ -148,6 +148,44 @@ class Abgleich(unittest.TestCase):
         self.assertIn("[ 'Kaho\\'olawe', ", html)
 
 
+class Meldung(unittest.TestCase):
+    def nachricht(self, seasons, html=HTML):
+        m = {}
+        neu, _, _ = gr.abgleich(seasons, html, DRAW, JETZT, m)
+        return neu, m.get("nachricht")
+
+    def test_neue_season_angekuendigt(self):
+        html, _ = self.nachricht([season("Season 11")])
+        s12 = season("Season 12", JETZT + 2 * TAG, events=[event("Neu", k=("plane", "racing", "racing"), mod="Night Race")]
+                     + [event() for _ in range(10)])
+        s12["events"][0]["kategorien"][0] = kat("plane", "Plane")
+        _, m = self.nachricht([season("Season 11"), s12], html)
+        e = m["embeds"][0]
+        self.assertEqual(e["title"], "🏁 Neue Grand-Race-Season: Season 12")
+        self.assertIn("11 Events à 10 Minuten", e["description"])
+        werte = {f["name"]: f["value"] for f in e["fields"]}
+        self.assertEqual(werte["Neue Kategorien"], "Plane")
+        self.assertIn("Plane", werte["Hinweis"])
+        self.assertEqual(werte["Neue Modifikatoren"], "Night Race")
+        self.assertEqual(m["allowed_mentions"], {"parse": []})
+
+    def test_season_gewechselt(self):
+        html, _ = self.nachricht([season("Season 11")])
+        _, m = self.nachricht([season("Season 11", JETZT - 90 * TAG), season("Season 12", JETZT - TAG)], html)
+        self.assertEqual(m["embeds"][0]["title"], "🏁 Grand-Race-Rotation: Season 12 läuft")
+
+    def test_aktualisiert(self):
+        html, _ = self.nachricht([season("Season 11")])
+        anders = season("Season 11", events=[event("Anders")] + [event(f"Ort {i}") for i in range(1, 12)])
+        _, m = self.nachricht([anders], html)
+        self.assertEqual(m["embeds"][0]["title"], "🏁 Grand-Race-Rotation aktualisiert")
+
+    def test_ohne_aenderung_keine_meldung(self):
+        html, _ = self.nachricht([season("Season 11")])
+        _, m = self.nachricht([season("Season 11")], html)
+        self.assertIsNone(m)
+
+
 class Kommandozeile(unittest.TestCase):
     def lauf(self, seasons, *extra):
         with tempfile.TemporaryDirectory() as tmp:
@@ -158,8 +196,9 @@ class Kommandozeile(unittest.TestCase):
             quelle = repo / "s.json"
             quelle.write_text(json.dumps({"result": seasons}), encoding="utf-8")
             code = gr.main(["--quelle", str(quelle), "--repo", str(repo), "--jetzt", str(JETZT),
-                            "--commit-msg-out", str(repo / "msg"), *extra])
+                            "--commit-msg-out", str(repo / "msg"), "--meldung-out", str(repo / "meldung.json"), *extra])
             msg = (repo / "msg").read_text(encoding="utf-8") if (repo / "msg").exists() else None
+            self.meldung = json.loads((repo / "meldung.json").read_text(encoding="utf-8")) if (repo / "meldung.json").exists() else None
             return code, (repo / "zendomizer.html").read_text(encoding="utf-8"), msg
 
     def test_schreibt_mit_schalter(self):
@@ -167,10 +206,11 @@ class Kommandozeile(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Season 11", html)
         self.assertTrue(msg.startswith("Grand-Race-Rotation: Season 11, 12 Events"))
+        self.assertIn("Season 11", self.meldung["embeds"][0]["title"])
 
     def test_ohne_schalter_nur_bericht(self):
         code, html, msg = self.lauf([season("Season 11")])
-        self.assertEqual((code, html, msg), (0, HTML, None))
+        self.assertEqual((code, html, msg, self.meldung), (0, HTML, None, None))
 
     def test_unbrauchbar_laesst_alles(self):
         code, html, msg = self.lauf([season("Season 12", JETZT + TAG)], "--schreiben")

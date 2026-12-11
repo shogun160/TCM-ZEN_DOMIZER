@@ -39,6 +39,9 @@ jobs:
       - name: Abgleichen, pruefen, committen
         env:
           GRANDRACE_AUTO: ${{ vars.GRANDRACE_AUTO }}
+          # Discord-Meldung bei geaenderter Rotation, optional - siehe discord-melden.sh
+          DISCORD_ROTATION: ${{ vars.DISCORD_ROTATION }}
+          DISCORD_WEBHOOK_ROTATION: ${{ secrets.DISCORD_WEBHOOK_ROTATION }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -53,7 +56,7 @@ jobs:
           # Rueckgabe 1 = nichts zu committen
           abgleich() {
             rm -f /tmp/msg.txt
-            python3 .github/scripts/grandrace.py --commit-msg-out /tmp/msg.txt ${schreiben[@]+"${schreiben[@]}"}
+            python3 .github/scripts/grandrace.py --commit-msg-out /tmp/msg.txt --meldung-out /tmp/meldung.json ${schreiben[@]+"${schreiben[@]}"}
             [ -s /tmp/msg.txt ] || return 1
             # Geschriebene Rotation und Modifikator-Listen muessen alle Tests bestehen.
             node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
@@ -64,7 +67,11 @@ jobs:
 
           abgleich || { echo "Nichts zu committen."; exit 0; }
           for versuch in 1 2 3; do
-            if git push --quiet origin HEAD:main; then echo "Gepusht."; exit 0; fi
+            if git push --quiet origin HEAD:main; then
+              echo "Gepusht."
+              [ -s /tmp/meldung.json ] && bash .github/scripts/discord-melden.sh ROTATION /tmp/meldung.json
+              exit 0
+            fi
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
             abgleich || { echo "Nach Neuaufsetzen nichts zu committen."; exit 0; }

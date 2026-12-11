@@ -136,13 +136,14 @@ Seite öffnen → *Mit Discord anmelden* → mit einem Account mit Rolle muss
 
 ## Discord-Meldung (optional)
 
-Drei Meldungen, jede mit eigenem Schalter und eigenem Kanal:
+Vier Meldungen, jede mit eigenem Schalter und eigenem Kanal:
 
 | Meldung | Wann | Schalter (Variable) | Kanal (Secret) |
 |---|---|---|---|
 | 🔎 Noch nicht in der Garage | Wochenabgleich findet neue Kandidaten (nur neu hinzugekommene, mit Link zur Garage) | `DISCORD_KANDIDATEN` | `DISCORD_WEBHOOK_KANDIDATEN` |
 | 🆕 Neues Fahrzeug | ein neues Fahrzeug wurde übernommen | `DISCORD_NEU` | `DISCORD_WEBHOOK_NEU` |
 | ✏️ Fahrzeug geändert | eine Änderung wurde übernommen | `DISCORD_GEAENDERT` | `DISCORD_WEBHOOK_GEAENDERT` |
+| 🏁 Grand-Race-Rotation | der tägliche Rotationsabgleich ändert die Rotation: neue Season angekündigt, Season gewechselt oder aktualisiert | `DISCORD_ROTATION` | `DISCORD_WEBHOOK_ROTATION` |
 
 Neu und geändert zeigen Marke, Modell, Kategorie, die Felder bzw. Änderungen,
 den Discord-Namen des Einreichers und einen Link zum PR. Der Farbstreifen hat
