@@ -856,7 +856,7 @@ select.filter-control {
 .slot-yellow { color: #FFD700; } /* Gelb für Street/Drift/Hypercar */
 .slot-blue   { color: #00E5FF; } /* Blau für Racing/AGP */
 .slot-orange { color: #FF9900; } /* Orange für Rally-Gruppen */
-.slot-magenta { color: #FF3377; } /* Rötliches Magenta für Monster Truck & Jet */
+.slot-magenta { color: #FF3377; } /* Rötliches Magenta für Monster Truck, Jet & virtuelle Slots */
 
 .start-btn.inactive {
   color: #144914;
@@ -1334,6 +1334,15 @@ select.filter-control {
       ["Drift", "cat10"], // Drift integriert
     ]);
 
+    // Rotations-Kategorien ohne Checkbox (Jet, und jede kuenftige wie Plane oder
+    // Helicopter) werden virtuelle Slots: Sie belegen ihre Position in der
+    // Auswahl, ohne Checkbox. Jet zieht sein festes Bonusfahrzeug, alle anderen
+    // "Freie Wahl" (siehe drawVehicleForCategory). So bringt eine neue Kategorie
+    // im automatischen Rotationsabgleich nichts durcheinander.
+    function istVirtuelleKategorie(cat) {
+      return !ROTATION_MAP.has(cat);
+    }
+
     let selectedOrder = [];
     let drawExecuted = false;
     let isDrawing = false; // verhindert überlappende handleGo()-Aufrufe (z.B. Doppelklick auf GO),
@@ -1429,7 +1438,7 @@ select.filter-control {
       // via updateSlotBoxes() die gerade gezogenen Ergebnisboxen fortlaufend wieder geleert hat -
       // sichtbar als "Fahrzeuge kurz angezeigt, dann leer" (lastSelection blieb dabei korrekt,
       // daher stimmte die Zwischenablage trotzdem).
-      const expectedIds = [...new Set(expectedCategories.map(cat => ROTATION_MAP.get(cat)).filter(Boolean))]; // Jet hat keine Checkbox und wird hier ausgefiltert
+      const expectedIds = [...new Set(expectedCategories.map(cat => ROTATION_MAP.get(cat)).filter(Boolean))]; // virtuelle Slots (Jet ...) haben keine Checkbox und werden hier ausgefiltert
     
       const selectedIds = Array.from(document.querySelectorAll('.catCheckbox:checked'))
         .map(cb => cb.id)
@@ -1438,13 +1447,13 @@ select.filter-control {
       expectedIds.sort();
       selectedIds.sort();
     
-      const hasJet = expectedCategories.includes("Jet");
-      // Bei Jet-Slots weichen expectedIds/selectedIds (nur 2 echte Checkboxen) von selectedOrder (3 inkl. Jet) ab -
-      // deshalb zusaetzlich pruefen, ob "Jet" schon korrekt in selectedOrder an seiner Position steht.
-      const jetAlreadyApplied = hasJet && selectedOrder.length === expectedCategories.length &&
-        expectedCategories.every((cat, i) => (cat === "Jet" ? selectedOrder[i] === "Jet" : true));
+      const hasVirtual = expectedCategories.some(istVirtuelleKategorie);
+      // Bei virtuellen Slots weichen expectedIds/selectedIds (nur echte Checkboxen) von selectedOrder (alle Slots) ab -
+      // deshalb zusaetzlich pruefen, ob die virtuellen Slots schon korrekt an ihrer Position in selectedOrder stehen.
+      const virtualAlreadyApplied = hasVirtual && selectedOrder.length === expectedCategories.length &&
+        expectedCategories.every((cat, i) => (istVirtuelleKategorie(cat) ? selectedOrder[i] === cat : true));
     
-      if (!arraysEqual(expectedIds, selectedIds) || (hasJet && !jetAlreadyApplied) || triggeredByClick) {
+      if (!arraysEqual(expectedIds, selectedIds) || (hasVirtual && !virtualAlreadyApplied) || triggeredByClick) {
         for (let cb of document.querySelectorAll('.catCheckbox')) {
           if (cb.id !== 'catGR') {
             cb.checked = false;
@@ -1455,10 +1464,10 @@ select.filter-control {
         grandraceCategories = [];
         const newSelectedOrder = [];
     
-        // Reihenfolge der Rotation 1:1 uebernehmen, inkl. "Jet" an seiner tatsaechlichen Position
+        // Reihenfolge der Rotation 1:1 uebernehmen, inkl. virtueller Slots an ihrer tatsaechlichen Position
         expectedCategories.forEach((cat) => {
-          if (cat === "Jet") {
-            newSelectedOrder.push("Jet"); // kein Checkbox-Pendant - nur virtueller Slot
+          if (istVirtuelleKategorie(cat)) {
+            newSelectedOrder.push(cat); // kein Checkbox-Pendant - nur virtueller Slot
             return;
           }
           const catBoxId = ROTATION_MAP.get(cat);
@@ -1509,7 +1518,9 @@ select.filter-control {
           handleCategoryClick(cb);
         }
         grandraceCategories = [];
-        selectedOrder = selectedOrder.filter(v => v !== "Jet"); // Jet hat keine Checkbox, muss hier separat entfernt werden
+        // Virtuelle Slots (Jet ...) haben keine Checkbox und muessen hier separat entfernt werden
+        const checkboxWerte = new Set(Array.from(document.querySelectorAll('.catCheckbox')).map(cb => cb.value));
+        selectedOrder = selectedOrder.filter(v => checkboxWerte.has(v));
         updateSlotBoxes();
     
         document.getElementById("brandSelect").value = "";
@@ -1639,8 +1650,7 @@ select.filter-control {
             ['Street Tier 1', 'Street Tier 2', 'Hypercar', 'Drift'].includes(cat) ? 'slot-yellow' :
             ['Racing', 'AGP'].includes(cat) ? 'slot-blue' :
             ['Rally', 'Rally Raid', 'Motocross'].includes(cat) ? 'slot-orange' :
-            ['Monster Truck', 'Jet'].includes(cat) ? 'slot-magenta' :
-            '';
+            'slot-magenta'; // Monster Truck, Jet und alle virtuellen Slots
         }
     
         const slot = document.createElement('div');
@@ -2254,7 +2264,7 @@ select.filter-control {
         ['Street Tier 1', 'Street Tier 2', 'Hypercar', 'Drift'].includes(category) ? 'slot-yellow' :
         ['Racing', 'AGP'].includes(category) ? 'slot-blue' :
         ['Rally', 'Rally Raid', 'Motocross'].includes(category) ? 'slot-orange' :
-        ['Monster Truck', 'Jet'].includes(category) ? 'slot-magenta' : '';
+        'slot-magenta'; // Monster Truck, Jet und alle virtuellen Slots
       if (colorClass) box.classList.add(colorClass);
     
       // Inhalt setzen
@@ -2349,8 +2359,7 @@ select.filter-control {
         ['Street Tier 1', 'Street Tier 2', 'Hypercar', 'Drift'].includes(category) ? 'slot-yellow' :
         ['Racing', 'AGP'].includes(category) ? 'slot-blue' :
         ['Rally', 'Rally Raid', 'Motocross'].includes(category) ? 'slot-orange' :
-        ['Monster Truck', 'Jet'].includes(category) ? 'slot-magenta' :
-        '';
+        'slot-magenta'; // Monster Truck, Jet und alle virtuellen Slots
       if (colorClass) {
         slot.classList.add(colorClass);
       }
@@ -2380,6 +2389,10 @@ select.filter-control {
       // 🛩️ Jet ist ein festes Bonusfahrzeug (Grandrace) ohne Eintrag in vehicles.json und ohne Filter-Checkbox
       if (category === "Jet") {
         return { vehicle: { ...JET_VEHICLE }, ignoredFilters: [] };
+      }
+      // 🎲 Andere virtuelle Slots (Kategorie ohne Fahrzeuge in der Garage, z.B. Plane): freie Wahl
+      if (!vehicles.some(v => v.category === category)) {
+        return { vehicle: { category, brand: '🎲', model: t("virtual_slot"), year: null, country: null, era: null, bike: false, top_tier: false }, ignoredFilters: [] };
       }
     
       let ignored = [];
