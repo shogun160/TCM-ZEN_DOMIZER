@@ -11,7 +11,8 @@ Aufruf:
     python3 .github/scripts/vorschlag.py \
         --vorschlag <pfad> --vehicles cars/vehicles.json \
         --sperrliste cars/vorschlaege/sperrliste.txt \
-        --commit-msg-out <pfad> --fehler-out <pfad>
+        --commit-msg-out <pfad> --fehler-out <pfad> \
+        [--tunerfest-map cars/tunerfest-map.json]
 
 Exit 0: Vorschlag gueltig, vehicles.json geaendert, Commit-Message geschrieben.
 Exit 1: Vorschlag abgelehnt, Begruendung in --fehler-out, vehicles.json unveraendert.
@@ -287,6 +288,35 @@ def anwenden(text, vorschlag):
     return neu
 
 
+# --- Zuordnungsliste TunerFest (cars/tunerfest-map.json) --------------------
+
+VERWEIS_FELDER = ("category", "brand", "model", "year")
+
+
+def verweise_nachziehen(map_text, vorher, nachher):
+    """Zieht Verweise der Zuordnungsliste auf ein geaendertes Fahrzeug mit.
+
+    Ohne das liefe eine Umbenennung ueber die Garage in den Datentest "jeder
+    Verweis trifft genau ein Garage-Fahrzeug" und wuerde abgelehnt. Die Datei
+    wird nur vom Abgleich-Skript und von hier geschrieben, immer im selben
+    Format (indent=2, Nicht-ASCII direkt) - sie darf komplett neu entstehen.
+    Gibt den neuen Text zurueck oder None, wenn kein Verweis betroffen ist.
+    """
+    alt = {f: vorher[f] for f in VERWEIS_FELDER}
+    neu = {f: nachher[f] for f in VERWEIS_FELDER}
+    if alt == neu:
+        return None
+    karte = json.loads(map_text)
+    geaendert = False
+    for eintrag in karte.values():
+        if eintrag.get("ref") == alt:
+            eintrag["ref"] = dict(neu)
+            geaendert = True
+    if not geaendert:
+        return None
+    return json.dumps(karte, ensure_ascii=False, indent=2) + "\n"
+
+
 def commit_nachricht(vorschlag):
     n = vorschlag["nachher"]
     aktion = "neu" if vorschlag["aktion"] == "neu" else "geändert"
@@ -383,6 +413,8 @@ def main(argv=None):
     ap.add_argument("--pr-url", default="")
     ap.add_argument("--kategorien", default=str(HIER_REPO / "fahrzeuge-worker" / "src" / "kategorien.json"))
     ap.add_argument("--i18n", default=str(HIER_REPO / "translations" / "i18n.json"))
+    # Optional: Verweise der TunerFest-Zuordnungsliste bei Aenderungen mitziehen
+    ap.add_argument("--tunerfest-map")
     args = ap.parse_args(argv)
 
     secret = os.environ.get("VORSCHLAG_SECRET", "")
@@ -409,6 +441,12 @@ def main(argv=None):
 
     with open(args.vehicles, "w", encoding="utf-8") as f:
         f.write(neu)
+    if args.tunerfest_map and vorschlag["aktion"] == "aendern" and os.path.exists(args.tunerfest_map):
+        with open(args.tunerfest_map, encoding="utf-8") as f:
+            karte_neu = verweise_nachziehen(f.read(), vorschlag["vorher"], vorschlag["nachher"])
+        if karte_neu is not None:
+            with open(args.tunerfest_map, "w", encoding="utf-8") as f:
+                f.write(karte_neu)
     with open(args.commit_msg_out, "w", encoding="utf-8") as f:
         f.write(commit_nachricht(vorschlag))
     if args.discord_out:
