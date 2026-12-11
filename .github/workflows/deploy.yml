@@ -51,7 +51,7 @@ jobs:
     outputs:
       worker: ${{ steps.auswahl.outputs.worker }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: auswahl
@@ -101,10 +101,10 @@ jobs:
     steps:
       # immer der neueste Stand von main - auch beim Aufruf aus einem Workflow,
       # der gerade erst committet hat
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
