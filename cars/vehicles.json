@@ -853,7 +853,7 @@
     "category": "Hypercar",
     "bike": false,
     "brand": "Bugatti",
-    "model": "Veyron 16.4 Grand Sport Vitesse Edition One",
+    "model": "Veyron Edition One",
     "year": 2016,
     "country": "france",
     "era": "modern",
@@ -2823,7 +2823,7 @@
     "category": "Hypercar",
     "bike": false,
     "brand": "Gordon Murray Automobile",
-    "model": "T.50s",
+    "model": "T.50",
     "year": 2023,
     "country": "england",
     "era": "modern",
@@ -6540,7 +6540,7 @@
     "top_tier": false
   },
   {
-    "category": "Street Tier 1",
+    "category": "Street Tier 2",
     "bike": false,
     "brand": "Toyota",
     "model": "Supra Ryujin Edition",
@@ -6580,7 +6580,7 @@
     "top_tier": false
   },
   {
-    "category": "Street Tier 2",
+    "category": "Street Tier 1",
     "bike": false,
     "brand": "Toyota",
     "model": "GR86",
@@ -7164,7 +7164,7 @@
     "bike": false,
     "brand": "Mercedes",
     "model": "GT 63 4MATIC+ Coupé",
-    "year": 2000,
+    "year": 2023,
     "country": "germany",
     "era": "modern",
     "top_tier": false
