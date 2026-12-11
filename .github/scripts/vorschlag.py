@@ -43,9 +43,11 @@ FELDER = ["category", "bike", "brand", "model", "year", "country", "era", "top_t
 AEREN = ["classic", "modern"]
 AKTIONEN = ["neu", "aendern"]
 SCHLUESSEL_PFLICHT = {"aktion", "nachher", "von", "erstellt", "kennung", "signatur"}
-SCHLUESSEL_OPTIONAL = {"vorher", "hinweis"}
-MAX_LAENGE = {"brand": 40, "model": 80, "von": 32, "hinweis": 300}
+SCHLUESSEL_OPTIONAL = {"vorher", "hinweis", "tunerfest"}
+MAX_LAENGE = {"brand": 40, "model": 80, "von": 32, "hinweis": 300, "tunerfest": 120}
 KENNUNG_RE = re.compile(r"^[0-9a-f]{16}$")
+# Schluessel der TunerFest-Zuordnungsliste: "<vehicleId>|<Kategorie>" (wie im Worker)
+TUNERFEST_RE = re.compile(r"^[A-Za-z0-9-]{1,64}\|[^|]{1,40}$")
 ERSTELLT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$")
 EINRUECKUNG_EINTRAG = "  "
 HIER_REPO = __import__("pathlib").Path(__file__).resolve().parent.parent.parent
@@ -230,6 +232,17 @@ def pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt):
         pruefe_text("hinweis", vorschlag["hinweis"], MAX_LAENGE["hinweis"])
     if not isinstance(vorschlag["erstellt"], str) or not ERSTELLT_RE.match(vorschlag["erstellt"]):
         raise Abgelehnt("„erstellt“ hat kein gültiges Zeitformat.")
+    if "tunerfest" in vorschlag:
+        tf = vorschlag["tunerfest"]
+        if aktion != "neu":
+            raise Abgelehnt("„tunerfest“ gibt es nur bei neuen Fahrzeugen.")
+        if not isinstance(tf, dict) or list(tf.keys()) != ["schluessel", "name"]:
+            raise Abgelehnt("„tunerfest“ muss genau schluessel und name haben.")
+        kategorien = {v["category"] for v in bestand}
+        if not isinstance(tf["schluessel"], str) or not TUNERFEST_RE.match(tf["schluessel"]) \
+                or tf["schluessel"].split("|")[1] not in kategorien:
+            raise Abgelehnt("„tunerfest.schluessel“ hat ein ungültiges Format.")
+        pruefe_text("tunerfest", tf["name"], MAX_LAENGE["tunerfest"])
 
     vorher = vorschlag.get("vorher")
     nachher = vorschlag["nachher"]
@@ -314,6 +327,19 @@ def verweise_nachziehen(map_text, vorher, nachher):
             geaendert = True
     if not geaendert:
         return None
+    return json.dumps(karte, ensure_ascii=False, indent=2) + "\n"
+
+
+def kandidat_eintragen(map_text, tunerfest, nachher):
+    """Traegt einen TunerFest-Kandidaten in die Zuordnungsliste ein, der als
+    neues Fahrzeug uebernommen wird. Steht der Schluessel schon drin (Wochen-
+    abgleich oder anderer Vorschlag war schneller), wird abgelehnt - sonst
+    stuende das Fahrzeug doppelt in der Garage."""
+    karte = json.loads(map_text) if map_text.strip() else {}
+    if tunerfest["schluessel"] in karte:
+        raise Abgelehnt(f"„{tunerfest['name']}“ ist inzwischen zugeordnet – dieser Vorschlag ist überholt.")
+    karte[tunerfest["schluessel"]] = {"tunerfest": tunerfest["name"], "ref": {f: nachher[f] for f in VERWEIS_FELDER}}
+    karte = dict(sorted(karte.items(), key=lambda kv: (kv[0].split("|")[1], kv[1]["tunerfest"].lower(), kv[0])))
     return json.dumps(karte, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -433,6 +459,16 @@ def main(argv=None):
         jahr_jetzt = datetime.datetime.now(datetime.timezone.utc).year
         pruefe_vorschlag(vorschlag, bestand, gesperrt, secret, jahr_jetzt)
         neu = anwenden(text, vorschlag)
+        karte_neu = None
+        if args.tunerfest_map:
+            karte_text = ""
+            if os.path.exists(args.tunerfest_map):
+                with open(args.tunerfest_map, encoding="utf-8") as f:
+                    karte_text = f.read()
+            if vorschlag["aktion"] == "aendern" and karte_text:
+                karte_neu = verweise_nachziehen(karte_text, vorschlag["vorher"], vorschlag["nachher"])
+            elif "tunerfest" in vorschlag:
+                karte_neu = kandidat_eintragen(karte_text, vorschlag["tunerfest"], vorschlag["nachher"])
     except Abgelehnt as fehler:
         with open(args.fehler_out, "w", encoding="utf-8") as f:
             f.write(str(fehler) + "\n")
@@ -441,12 +477,9 @@ def main(argv=None):
 
     with open(args.vehicles, "w", encoding="utf-8") as f:
         f.write(neu)
-    if args.tunerfest_map and vorschlag["aktion"] == "aendern" and os.path.exists(args.tunerfest_map):
-        with open(args.tunerfest_map, encoding="utf-8") as f:
-            karte_neu = verweise_nachziehen(f.read(), vorschlag["vorher"], vorschlag["nachher"])
-        if karte_neu is not None:
-            with open(args.tunerfest_map, "w", encoding="utf-8") as f:
-                f.write(karte_neu)
+    if karte_neu is not None:
+        with open(args.tunerfest_map, "w", encoding="utf-8") as f:
+            f.write(karte_neu)
     with open(args.commit_msg_out, "w", encoding="utf-8") as f:
         f.write(commit_nachricht(vorschlag))
     if args.discord_out:

@@ -137,6 +137,11 @@ function mockMain(status, daten) {
     .intercept({ path: `/repos/${env.GITHUB_REPO}/contents/cars/vehicles.json?ref=main` })
     .reply(status, typeof daten === "string" ? daten : JSON.stringify(daten));
 }
+function mockDatei(pfad, status, daten) {
+  fetchMock.get("https://api.github.com")
+    .intercept({ path: `/repos/${env.GITHUB_REPO}/contents/${pfad}?ref=main` })
+    .reply(status, typeof daten === "string" ? daten : JSON.stringify(daten));
+}
 function mockOffen(prs = []) {
   fetchMock.get("https://api.github.com")
     .intercept({ path: (p) => p.startsWith(`/repos/${env.GITHUB_REPO}/pulls?`) && p.includes("state=open") })
@@ -194,6 +199,37 @@ describe("GET /api/fahrzeuge", () => {
     const daten = await (await aufruf("/api/fahrzeuge", await mitSitzung())).json();
     expect(daten.fahrzeuge).toHaveLength(6);
     expect(daten.laender).toEqual({});
+  });
+
+  it("TunerFest-Kandidaten: ohne schon zugeordnete, mit Link bei laufendem Vorschlag", async () => {
+    const { kandidatHash } = await import("../src/vorschlag.js");
+    const nachher = { category: "Hypercar", bike: false, brand: "Ford", model: "GT Neu", year: 2024, country: "usa", era: "modern", top_tier: true };
+    const kandidaten = [
+      { schluessel: "a|Hypercar", tunerfest: "Ford GT Neu", stufe: "meta", tunes: 3, drift: false, nachher },
+      { schluessel: "b|Hypercar", tunerfest: "Ford GT Alt", stufe: null, tunes: 1, drift: false, nachher },
+      { schluessel: "c|Drift", tunerfest: "Ford Drift", stufe: null, tunes: 1, drift: true, nachher: { ...nachher, category: "Drift" } },
+    ];
+    mockSperrliste();
+    mockMain(200, F);
+    mockDatei("cars/tunerfest-kandidaten.json", 200, { stand: "x", kandidaten });
+    mockDatei("cars/tunerfest-map.json", 200, { "b|Hypercar": { tunerfest: "Ford GT Alt", ignore: "Grund" } });
+    mockOffen([{ head: { ref: `vorschlag/${await kandidatHash("c|Drift")}` }, labels: [{ name: "vorschlag" }], html_url: "https://github.com/x/pull/9" }]);
+    mockPages("/translations/i18n.json", 200, {});
+    const daten = await (await aufruf("/api/fahrzeuge", await mitSitzung())).json();
+    expect(daten.kandidaten.map((k) => k.schluessel)).toEqual(["a|Hypercar", "c|Drift"]);
+    expect(daten.kandidaten[0].pr).toBeUndefined();
+    expect(daten.kandidaten[1].pr).toBe("https://github.com/x/pull/9");
+  });
+
+  it("Kandidatendateien fehlen: Liste kommt ohne Kandidaten", async () => {
+    mockSperrliste();
+    mockMain(200, F); mockOffen();
+    mockDatei("cars/tunerfest-kandidaten.json", 404, "weg");
+    mockDatei("cars/tunerfest-map.json", 404, "weg");
+    mockPages("/translations/i18n.json", 200, {});
+    const daten = await (await aufruf("/api/fahrzeuge", await mitSitzung())).json();
+    expect(daten.fahrzeuge).toHaveLength(6);
+    expect(daten.kandidaten).toEqual([]);
   });
 
   it("Bestand nicht ladbar: 502 ohne Details", async () => {

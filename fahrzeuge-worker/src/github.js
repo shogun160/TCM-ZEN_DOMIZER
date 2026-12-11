@@ -56,6 +56,18 @@ export async function holeBestandMain(env) {
   return bestand;
 }
 
+/**
+ * Eine JSON-Datei des Repos an einem Stand (SHA oder "main"). Fehlt sie,
+ * kommt `ersatz` zurueck - so laeuft die Garage auch, bevor der erste
+ * TunerFest-Abgleich die Dateien angelegt hat.
+ */
+export async function holeJson(env, pfad, ref, ersatz) {
+  const res = await gh(env, "GET", `/contents/${pfad}?ref=${ref}`, null, "application/vnd.github.raw+json");
+  if (res.status === 404) return ersatz;
+  if (!res.ok) throw new Error(`${pfad} auf ${ref}: HTTP ${res.status}`);
+  return JSON.parse(await res.text());
+}
+
 /** Offene Vorschlags-PRs: Map hash -> PR-URL. */
 export async function offeneVorschlaege(env) {
   const prs = await ghJson(env, "GET", "/pulls?state=open&per_page=100&base=main");
@@ -116,6 +128,7 @@ export function prText(v) {
     "```text",
     sicher(`von:     ${v.von}`),
     `Kennung: ${v.kennung}`,
+    ...(v.tunerfest ? [sicher(`TunerFest: ${v.tunerfest.name} (${v.tunerfest.schluessel})`)] : []),
     ...(v.hinweis ? [sicher(`Hinweis: ${v.hinweis}`)] : []),
     "```",
     "",

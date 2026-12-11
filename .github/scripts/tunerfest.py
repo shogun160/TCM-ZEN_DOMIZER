@@ -101,6 +101,11 @@ def lade_tunes(quelle=None):
     return tunes
 
 
+def text(wert):
+    """NFC und ohne Leerzeichen am Rand - der Worker lehnt anderes ab."""
+    return unicodedata.normalize("NFC", str(wert or "")).strip()
+
+
 def fahrzeuge_aus_tunes(tunes):
     """Pro (vehicleId, Kategorie) die Angaben des juengsten Tunes, Stufe aus dem
     juengsten Tune, der eine traegt (aeltere Tunes haben keine)."""
@@ -116,7 +121,7 @@ def fahrzeuge_aus_tunes(tunes):
         stufen = [t["meta"] for t in liste if t.get("meta")]
         aus[schluessel] = {
             "id": letzter["vehicleId"], "category": KATEGORIEN[letzter["category"]],
-            "brand": (letzter.get("brand") or "").strip(), "model": str(letzter.get("model") or "").strip(),
+            "brand": text(letzter.get("brand")), "model": text(letzter.get("model")),
             "type": letzter.get("type"), "country": letzter.get("country"),
             "year": letzter.get("year") if isinstance(letzter.get("year"), int) else None,
             "stufe": stufen[-1] if stufen else None, "tunes": len(liste),

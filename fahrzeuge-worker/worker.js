@@ -9,7 +9,7 @@
  * Routen:
  *   GET  /               ohne Sitzung: Anmeldeseite; mit Sitzung: Fahrzeugliste
  *   GET  /liste.js       Browser-Skript der Liste (oeffentlich, keine Daten)
- *   GET  /api/fahrzeuge  Bestand + Uebersetzungen + offene Aenderungen (nur mit Sitzung)
+ *   GET  /api/fahrzeuge  Bestand + Uebersetzungen + offene Aenderungen + TunerFest-Kandidaten (nur mit Sitzung)
  *   POST /api/vorschlag  Fahrzeug hinzufuegen/aendern -> PR (nur mit Sitzung)
  *   GET  /login          Weiterleitung zu Discord
  *   GET  /callback       Rueckkehr von Discord, Zugangspruefung, Sitzung
@@ -24,7 +24,7 @@ import { ladeBestand } from "./src/bestand.js";
 import { clientSkript } from "./src/client.js";
 import { handleVorschlag } from "./src/einreichen.js";
 import { offeneVorschlaege } from "./src/github.js";
-import { aenderungsHash } from "./src/vorschlag.js";
+import { aenderungsHash, kandidatHash } from "./src/vorschlag.js";
 
 const SKRIPT = clientSkript();
 
@@ -39,7 +39,7 @@ function json(daten, status = 200) {
  * Fuer welche Fahrzeuge (Index im Bestand) laeuft schon eine Aenderung?
  * Komfort fuer die Anzeige - scheitert GitHub, kommt die Liste ohne Markierung.
  */
-async function offeneAenderungen(env, fahrzeuge) {
+async function offeneAenderungen(env, fahrzeuge, kandidaten = []) {
   try {
     const offen = await offeneVorschlaege(env);
     if (offen.size === 0) return {};
@@ -47,6 +47,11 @@ async function offeneAenderungen(env, fahrzeuge) {
     await Promise.all(fahrzeuge.map(async (v, i) => {
       const url = offen.get(await aenderungsHash(v));
       if (url) aus[i] = url;
+    }));
+    // Kandidaten mit laufendem Vorschlag bekommen den Link statt des Knopfs.
+    await Promise.all(kandidaten.map(async (k) => {
+      const url = offen.get(await kandidatHash(k.schluessel));
+      if (url) k.pr = url;
     }));
     return aus;
   } catch (err) {
@@ -74,7 +79,7 @@ export default {
         if (!(await aktuelleSitzung(request, env))) return json({ fehler: "nicht angemeldet" }, 401);
         try {
           const daten = await ladeBestand(env, lang);
-          daten.offen = await offeneAenderungen(env, daten.fahrzeuge);
+          daten.offen = await offeneAenderungen(env, daten.fahrzeuge, daten.kandidaten);
           return json(daten);
         } catch (err) {
           console.error("Bestand nicht ladbar:", err);
