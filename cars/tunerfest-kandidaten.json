@@ -1,4 +1,22 @@
 {
-  "stand": "2026-12-11T14:49Z",
-  "kandidaten": []
+  "stand": "2026-12-11T15:55Z",
+  "kandidaten": [
+    {
+      "schluessel": "8c62ca19-caca-4dc7-9519-b46b7118169a|Drift",
+      "tunerfest": "Mazda RX7",
+      "stufe": "not_meta",
+      "tunes": 4,
+      "drift": true,
+      "nachher": {
+        "category": "Drift",
+        "bike": false,
+        "brand": "Mazda",
+        "model": "RX7",
+        "year": 2002,
+        "country": "japan",
+        "era": "modern",
+        "top_tier": false
+      }
+    }
+  ]
 }
