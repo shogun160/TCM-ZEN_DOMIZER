@@ -7708,5 +7708,15 @@
     "country": "england",
     "era": "modern",
     "top_tier": false
+  },
+  {
+    "category": "Rally Raid",
+    "bike": false,
+    "brand": "Jeep®",
+    "model": "Gladiator onX Offroad Edition",
+    "year": 2021,
+    "country": "usa",
+    "era": "modern",
+    "top_tier": true
   }
 ]
