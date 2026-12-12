@@ -258,6 +258,7 @@ describe("Listenseite und Skript", () => {
     // Mit style-src 'self' wuerden Inline-Styles blockiert - es darf keine geben.
     expect(html).not.toMatch(/<style|\sstyle=/);
     expect(html).toContain('<link rel="stylesheet" href="/stil.css">');
+    expect(html).toContain('<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">');
     const json = html.match(/<script type="application\/json" id="texte">(.*?)<\/script>/s)[1];
     expect(json).not.toMatch(/[<>]/);
     const texte = JSON.parse(json);

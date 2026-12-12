@@ -218,6 +218,8 @@ function dokument(lang, inhalt) {
 <link rel="preload" href="/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head><body>${inhalt}</body></html>`;
 }
 
