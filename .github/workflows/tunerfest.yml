@@ -85,7 +85,9 @@ jobs:
               --stoerung-out /tmp/stoerung.txt ${auto[@]+"${auto[@]}"}
             # Automatisch verknuepfte und eingetragene Fahrzeuge muessen die Datentests bestehen.
             node tests/run.mjs > /tmp/tests.log 2>&1 || { cat /tmp/tests.log; exit 1; }
-            git add cars/vehicles.json cars/tunerfest-map.json cars/tunerfest-kandidaten.json
+            # Stand der Fahrzeugliste, falls Fahrzeuge eingetragen wurden (stand.py)
+            python3 .github/scripts/stand.py --vor-commit
+            git add cars/vehicles.json cars/tunerfest-map.json cars/tunerfest-kandidaten.json README.md zendomizer.html
             if git diff --cached --quiet; then return 1; fi
             git commit --quiet -F /tmp/msg.txt
           }

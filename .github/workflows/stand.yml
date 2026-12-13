@@ -1,0 +1,52 @@
+name: Stand der Fahrzeugliste
+
+# Traegt nach jeder direkten Aenderung an cars/vehicles.json auf main (Web-Editor
+# oder lokaler Push) das Datum in README.md ("Carlist:") und in den Seitentitel
+# von zendomizer.html ein. Ablauf: .github/scripts/stand.py
+#
+# Fahrzeugvorschlaege (vorschlag-merge.sh) und der TunerFest-Abgleich
+# (tunerfest.yml) committen mit dem GITHUB_TOKEN und loesen diesen Workflow
+# deshalb nicht aus - sie tragen den Stand selbst im selben Commit ein. Aus
+# demselben Grund loest der Commit hier keinen neuen Lauf aus.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cars/vehicles.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fahrzeugliste-stand
+  cancel-in-progress: false
+
+jobs:
+  stand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0   # stand.py sucht den letzten Commit an vehicles.json
+
+      - name: Stand eintragen
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for versuch in 1 2 3; do
+            python3 .github/scripts/stand.py
+            git add README.md zendomizer.html
+            if git diff --cached --quiet; then echo "Nichts zu committen."; exit 0; fi
+            git commit --quiet -m "Fahrzeugliste: Stand in README und Seitentitel aktualisiert"
+            if git push --quiet origin HEAD:main; then echo "Gepusht."; exit 0; fi
+            # main hat sich inzwischen geaendert (z. B. gemergter Vorschlag) - neu aufsetzen
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+          done
+          echo "::error::Push auf main dreimal gescheitert."
+          exit 1

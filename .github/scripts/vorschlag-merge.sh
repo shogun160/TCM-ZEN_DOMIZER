@@ -112,7 +112,10 @@ for versuch in 1 2 3 4 5; do
 $(grep -E '❌' "$TMP/tests.log" | head -10)"
   fi
 
-  git add cars/vehicles.json cars/tunerfest-map.json
+  # Stand der Fahrzeugliste (README, Seitentitel) im selben Commit - nur wenn
+  # sich vehicles.json geaendert hat (nicht beim Ignorieren eines Kandidaten).
+  python3 .github/scripts/stand.py --vor-commit
+  git add cars/vehicles.json cars/tunerfest-map.json README.md zendomizer.html
   git commit --quiet -F "$TMP/msg.txt"
   neu_sha=$(git rev-parse HEAD)
 
