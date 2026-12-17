@@ -1,22 +1,4 @@
 {
-  "stand": "2026-12-11T16:09Z",
-  "kandidaten": [
-    {
-      "schluessel": "018265a7-2dfb-44a4-80d4-fc0a5a69b984|Drift",
-      "tunerfest": "Mitsubishi Lancer Evolution X",
-      "stufe": "not_meta",
-      "tunes": 7,
-      "drift": true,
-      "nachher": {
-        "category": "Drift",
-        "bike": false,
-        "brand": "Mitsubishi",
-        "model": "Lancer Evolution X",
-        "year": 2014,
-        "country": "japan",
-        "era": "modern",
-        "top_tier": false
-      }
-    }
-  ]
+  "stand": "2026-12-17T20:46Z",
+  "kandidaten": []
 }
