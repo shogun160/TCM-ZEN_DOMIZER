@@ -7748,5 +7748,15 @@
     "country": "italy",
     "era": "modern",
     "top_tier": false
+  },
+  {
+    "category": "Hypercar",
+    "bike": false,
+    "brand": "Automobili Pininfarina",
+    "model": "Battista",
+    "year": 2020,
+    "country": "italy",
+    "era": "modern",
+    "top_tier": false
   }
 ]
