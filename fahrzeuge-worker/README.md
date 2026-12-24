@@ -182,7 +182,7 @@ nicht gemeldet; der Grund steht im geschlossenen PR.
 
 ## TunerFest: automatisch eintragen (optional)
 
-Der Wochenabgleich (Donnerstag 17:45, `.github/workflows/tunerfest.yml`) kann
+Der Wochenabgleich (Donnerstag 13:00 UTC, `.github/workflows/tunerfest.yml`) kann
 eindeutige neue Fahrzeuge direkt in `cars/vehicles.json` eintragen statt sie
 nur als Kandidaten in die Garage zu legen. Schalter: Repo-Variable
 `TUNERFEST_AUTO` = `an` (nicht gesetzt oder `aus` = nur Kandidaten).
@@ -204,7 +204,7 @@ die Garage.
 
 ## Grand-Race-Rotation: automatisch von TunerFest (optional)
 
-`.github/workflows/grandrace.yml` gleicht täglich um 19:00 Uhr (deutsche Zeit) die Rotation mit
+`.github/workflows/grandrace.yml` gleicht täglich um 13:00 UTC die Rotation mit
 tunerfest.app/grand-race ab und schreibt den Bereich `// BEGIN ROTATION` …
 `// END ROTATION` in `zendomizer.html` (nicht von Hand ändern). Schalter:
 Repo-Variable `GRANDRACE_AUTO` = `an` (sonst nur Bericht im Log).

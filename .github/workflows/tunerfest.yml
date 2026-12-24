@@ -1,19 +1,15 @@
 name: TunerFest-Abgleich
 
-# Jeden Donnerstag um 17:45 deutscher Zeit: neue Fahrzeuge von TunerFest als
+# Jeden Donnerstag: neue Fahrzeuge von TunerFest als
 # Kandidaten fuer die Garage (cars/tunerfest-kandidaten.json); mit
 # TUNERFEST_AUTO=an werden eindeutige direkt eingetragen.
 # Ablauf und Regeln: .github/scripts/tunerfest.py
 #
-# GitHub rechnet Zeitplaene in UTC und kennt keine Sommerzeit. Deshalb zwei
-# Termine - 15:45 UTC (= 17:45 Sommerzeit) und 16:45 UTC (= 17:45 Winterzeit) -
-# und der erste Schritt laesst nur den passenden weiterlaufen. Massgeblich ist
-# der Termin, nicht die Startzeit: Geplante Laeufe starten bei GitHub oft
-# einige Minuten spaeter.
+# 13:00 UTC, ohne Ruecksicht auf Sommer-/Winterzeit (14:00 bzw. 15:00
+# deutscher Zeit). GitHub startet geplante Laeufe ohnehin oft Stunden spaeter.
 on:
   schedule:
-    - cron: "45 15 * * 4"
-    - cron: "45 16 * * 4"
+    - cron: "0 13 * * 4"
   workflow_dispatch:
 
 permissions:
@@ -29,34 +25,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Richtiger Termin fuer die deutsche Zeit?
-        id: termin
-        env:
-          TERMIN: ${{ github.event.schedule }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "laufen=ja" >> "$GITHUB_OUTPUT"; exit 0; fi
-          versatz=$(TZ=Europe/Berlin date +%z)   # +0200 Sommer, +0100 Winter
-          if { [ "$TERMIN" = "45 15 * * 4" ] && [ "$versatz" = "+0200" ]; } || \
-             { [ "$TERMIN" = "45 16 * * 4" ] && [ "$versatz" = "+0100" ]; }; then
-            echo "laufen=ja" >> "$GITHUB_OUTPUT"
-          else
-            echo "Termin $TERMIN passt nicht zu Europe/Berlin $versatz - uebersprungen."
-            echo "laufen=nein" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v7
-        if: steps.termin.outputs.laufen == 'ja'
         with:
           ref: main
 
       - uses: actions/setup-node@v7
-        if: steps.termin.outputs.laufen == 'ja'
         with:
           node-version: 22
 
       - name: Abgleichen, pruefen, committen
         id: abgleich
-        if: steps.termin.outputs.laufen == 'ja'
         env:
           # Eindeutige Kandidaten direkt eintragen: "an" schaltet ein, sonst aus
           TUNERFEST_AUTO: ${{ vars.TUNERFEST_AUTO }}
@@ -113,7 +91,7 @@ jobs:
       # Issue bei Stoerung oeffnen, beim naechsten erfolgreichen Lauf schliessen
       # (.github/scripts/stoerung.sh). Laeuft auch, wenn der Abgleich fehlschlug.
       - name: Stoerung melden oder aufheben
-        if: always() && steps.termin.outputs.laufen == 'ja'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           ERGEBNIS: ${{ steps.abgleich.outcome }}
