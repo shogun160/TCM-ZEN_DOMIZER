@@ -7738,5 +7738,15 @@
     "country": "usa",
     "era": "modern",
     "top_tier": true
+  },
+  {
+    "category": "Hypercar",
+    "bike": false,
+    "brand": "Italdesign",
+    "model": "Zerouno",
+    "year": 2017,
+    "country": "italy",
+    "era": "modern",
+    "top_tier": false
   }
 ]
