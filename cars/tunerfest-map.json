@@ -372,6 +372,15 @@
       "year": 2023
     }
   },
+  "03f3e6cd-8d9b-40a1-b868-a2b0ca72524e|Hypercar": {
+    "tunerfest": "Automobili Pininfarina Battista",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Automobili Pininfarina",
+      "model": "Battista",
+      "year": 2020
+    }
+  },
   "f37b880e-c0fc-4b13-8281-e230f75bbb69|Hypercar": {
     "tunerfest": "Bugatti Atlantic Concept",
     "ref": {
@@ -829,6 +838,15 @@
       "brand": "Hyperion",
       "model": "XP-1 Warp Drive",
       "year": 2022
+    }
+  },
+  "daa28de3-3b95-4f2b-ba9e-1a10a654f7cb|Hypercar": {
+    "tunerfest": "Italdesign Zerouno",
+    "ref": {
+      "category": "Hypercar",
+      "brand": "Italdesign",
+      "model": "Zerouno",
+      "year": 2017
     }
   },
   "377cbf15-4387-4c19-ab43-315a5849ebeb|Hypercar": {
@@ -6125,6 +6143,15 @@
       "brand": "Ivory-Tower",
       "model": "Ogmios Chase Squad Ed.",
       "year": 2024
+    }
+  },
+  "8f2a003f-b626-47a2-8131-eef1be9ee10b|Street Tier 2": {
+    "tunerfest": "Ivory-Tower Ogmios Radiant Edition",
+    "ref": {
+      "category": "Street Tier 2",
+      "brand": "Ivory-Tower",
+      "model": "Ogmios Radiant Edition",
+      "year": 2025
     }
   },
   "7dac7497-ff68-4945-af0c-2d9885d00770|Street Tier 2": {
